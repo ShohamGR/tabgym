@@ -5,6 +5,20 @@ description = "Post-training and evaluation of LLMs for few-shot tabular learnin
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11,<3.14"
+authors = [
+    { name = "Shoham Grunblat" },
+    { name = "Alan Arazi" },
+    { name = "Eilam Shapira" },
+    { name = "Ofir Lindenbaum" },
+    { name = "Roi Reichart" },
+]
+keywords = ["tabular", "few-shot", "in-context learning", "large language models", "benchmark"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 # The core install renders prompts, loads models and reads results.
 dependencies = [
     "datasets",
@@ -50,6 +64,8 @@ dev = ["matplotlib", "nltk>=3.10.3", "pillow", "pytest", "tabicl>=2.1.1"]
 tabgym = "tabgym.post_training.cli:main"
 
 [project.urls]
+Homepage = "https://shohamgr.github.io/tabgym/"
+Repository = "https://github.com/ShohamGR/tabgym"
 Leaderboard = "https://huggingface.co/spaces/TabGym/leaderboard"
 
 [build-system]

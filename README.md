@@ -6,7 +6,7 @@
 
 Code for the paper **TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models**.
 
-![A table, its prompt and the class probabilities that the LLM gives in one forward pass](docs/static/images/method.png)
+![A table, its prompt and the class probabilities that the LLM gives in one forward pass](https://shohamgr.github.io/tabgym/static/images/method.png)
 
 TabGym is a framework for post-training and evaluation of open-weight LLMs on few-shot tabular
 prediction. A table becomes a text prompt that holds the labeled rows and one query row. The model
@@ -22,19 +22,19 @@ numbers at the right are the 95% interval. The first board rates each model over
 rows. The second board covers only 4 to 32 labeled rows, the range of the earlier tabular LLMs, so
 it can include them.
 
-<p align="center"><img src="docs/static/images/leaderboard.png" alt="Elo leaderboard over all tasks, up to 256 labeled rows" width="620"></p>
+<p align="center"><img src="https://shohamgr.github.io/tabgym/static/images/leaderboard.png" alt="Elo leaderboard over all tasks, up to 256 labeled rows" width="620"></p>
 
-<p align="center"><img src="docs/static/images/leaderboard-k32.png" alt="Elo leaderboard over all tasks, up to 32 labeled rows" width="620"></p>
+<p align="center"><img src="https://shohamgr.github.io/tabgym/static/images/leaderboard-k32.png" alt="Elo leaderboard over all tasks, up to 32 labeled rows" width="620"></p>
 
 Classification Elo against the number of training tables (Qwen3.5-2B) and against model size
 (Qwen3.5 models).
 
-![Classification Elo against training tables and model size](docs/static/images/scaling.png)
+![Classification Elo against training tables and model size](https://shohamgr.github.io/tabgym/static/images/scaling.png)
 
 For regression, the model predicts one of 100 bins of the standardized target, and the prediction
 is the expected value of its distribution over the bins.
 
-![Regression with 100 bins of the standardized target](docs/static/images/regression.png)
+![Regression with 100 bins of the standardized target](https://shohamgr.github.io/tabgym/static/images/regression.png)
 
 `results/elo.csv` holds the ratings of each model.
 
