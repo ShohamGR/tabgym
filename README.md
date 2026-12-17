@@ -2,6 +2,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/ShohamGR/tabgym?style=social)](https://github.com/ShohamGR/tabgym/stargazers)
 [![Project page](https://img.shields.io/badge/project-page-1f77b4)](https://shohamgr.github.io/tabgym/)
+[![PyPI](https://img.shields.io/pypi/v/tabgym)](https://pypi.org/project/tabgym/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Code for the paper **TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models**.
@@ -63,6 +64,12 @@ test/                   tests
 The project needs Python 3.11 to 3.13. The core install has 14 direct dependencies.
 
 ```bash
+pip install tabgym
+```
+
+For work on the code, clone the repository and install it in editable mode:
+
+```bash
 pip install -e .
 ```
 
@@ -78,7 +85,7 @@ Each optional group adds the packages of one task. Install only the groups that 
 | `dev` | Tests | `pytest` and the packages that the tests import |
 
 ```bash
-pip install -e ".[train,score]"
+pip install "tabgym[train,score]"
 pip install -e ".[dev]" && pytest
 ```
 
