@@ -64,5 +64,16 @@
     event.target.textContent = "Copied";
     setTimeout(() => (event.target.textContent = "Copy"), 1500);
   });
+  // The star count of the repository, next to the Code button. It stays hidden
+  // when GitHub gives no count (a private repository, or the rate limit).
+  fetch("https://api.github.com/repos/ShohamGR/tabgym")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((repo) => {
+      if (!repo || typeof repo.stargazers_count !== "number") return;
+      const stars = document.getElementById("stars");
+      stars.textContent = `\u2605 ${repo.stargazers_count.toLocaleString()}`;
+      stars.hidden = false;
+    })
+    .catch(() => {});
   draw();
 })();

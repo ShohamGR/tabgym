@@ -17,6 +17,11 @@ The project page is https://shohamgr.github.io/tabgym/ (source in `docs/`).
 
 ## Results
 
+Elo over all tasks: classification and regression, tables with and without text columns, 4 to 256
+labeled rows. The numbers at the right are the 95% interval.
+
+<p align="center"><img src="docs/static/images/leaderboard.png" alt="Elo leaderboard over all tasks" width="620"></p>
+
 Elo by number of labeled rows, for classification and regression on tables with text columns
 (semantic) and tables without them (numeric). TG-Qwen-27B is the best model of the paper.
 
