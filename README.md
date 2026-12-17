@@ -13,7 +13,7 @@ prediction. A table becomes a text prompt that holds the labeled rows and one qu
 gives the answer of the query row in one forward pass: class probabilities for classification, and
 a distribution over 100 bins for regression.
 
-The project page is https://shohamgr.github.io/tabgym/ (source in `docs/`).
+Project page: https://shohamgr.github.io/tabgym/.
 
 ## Results
 
