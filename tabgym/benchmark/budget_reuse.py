@@ -526,7 +526,7 @@ def backfill_evaluation(cell: Path, *, dry_run: bool) -> str:
         # same config file is in this checkout.
         from tabgym.paths import repo_root
 
-        recorded["training_config_path"] = str(repo_root() / "configs" / training_config.name)
+        recorded["training_config_path"] = str(repo_root() / "configs" / "post_training" / training_config.name)
     config = EvaluationJobConfig(**{
         **{key: value for key, value in recorded.items() if key in fields},
         "eval_artifact_dir": str(target_render),

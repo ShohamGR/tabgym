@@ -22,7 +22,9 @@ tabgym/                 the Python package
     preprocessing/      column types, nulls, dates, splits
     baselines/          base class of the fitted models
     utils/              small helpers
-configs/                training recipes and evaluation renders of the paper
+configs/
+    post_training/      training recipes of the paper, renders of the validation set
+    benchmark/          evaluation renders of the paper
 figures/                figure scripts
 tools/                  writers of configs and corpora, analysis scripts
 results/elo.csv         Elo ratings of the paper
@@ -93,14 +95,15 @@ tabgym evaluate --config <evaluation config>     # score a checkpoint
 tabgym aggregate --config <aggregation config>   # metrics for each table
 ```
 
-The configs of the paper are in `configs/`:
+`configs/post_training/` holds the training recipes of the paper:
 
 - `*_scale_end_256k_kmix128.json` and `*_kmix128_nested_wsds.json` are the classification recipes
   for each model.
 - `*_regression_tail100_kmix128_nested_wsds_bins100_chat.json` are the regression recipes.
-- `*_shared*_real_target_*.json` are the evaluation renders. Each query row gets several draws of
-  labeled rows, and the prompt names the real target column.
 - `t4_validation_v2_*.json` are the renders of the validation set.
+
+`configs/benchmark/` holds the evaluation renders (`*_shared*_real_target_*.json`). Each query row
+gets several draws of labeled rows, and the prompt names the real target column.
 
 `tools/make_evaluation_job.py` writes the evaluation config of a checkpoint.
 `python -m tabgym.benchmark.episode_baselines` scores a tabular baseline on the prompts of a

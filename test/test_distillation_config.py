@@ -5,8 +5,8 @@ import pytest
 from tabgym.config import DistillationConfig
 from tabgym.post_training.job import TrainingJobConfig
 
-PLAIN_2B = "configs/qwen35_2b_kmix128_nested_wsds.json"
-PLAIN_4B = "configs/qwen35_4b_kmix128_nested_wsds.json"
+PLAIN_2B = "configs/post_training/qwen35_2b_kmix128_nested_wsds.json"
+PLAIN_4B = "configs/post_training/qwen35_4b_kmix128_nested_wsds.json"
 # Ids computed before the distillation field existed.
 PINNED = {PLAIN_2B: "training-68d0f37749f7203677bd", PLAIN_4B: "training-02433387a355d2386cfd"}
 

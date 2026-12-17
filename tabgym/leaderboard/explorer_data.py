@@ -413,7 +413,7 @@ def _checkpoint_label(model: str, path: Path) -> str:
         if not step:
             return model
         # The recorded path is the checkout of the machine that scored the cell.
-        local = Path(__file__).resolve().parents[2] / "configs" / Path(str(training)).name
+        local = Path(__file__).resolve().parents[2] / "configs" / "post_training" / Path(str(training)).name
         return annealed_label(model, int(step), local)
     return model
 

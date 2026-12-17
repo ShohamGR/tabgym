@@ -18,6 +18,12 @@ tables that got no card) gets no description. The frame follows the authors'
 harness (`benchmark/tabular/tlp/main.py`): a numeric column is numerical and
 every other column is a category of its value's text, with the real column
 names. The fit uses one estimator, as the authors' harness does.
+
+TLP writes each text cell of a query row into the prompt in full. A cell above
+`TLP_MAX_CELL_TOKENS` tokens of the TLP tokenizer keeps only its first
+`TLP_MAX_CELL_TOKENS` tokens, in the support rows and in the query rows, so
+that the prompt of each row fits the card. A cell at or below the cap does not
+change, and the execution version is the same with the cap.
 """
 
 from __future__ import annotations
@@ -35,6 +41,9 @@ TLP_MAX_CLASSES = 8
 TLP_NUM_ESTIMATORS = 1
 #: Query rows per predict call, as in the authors' harness.
 TLP_BATCH_SIZE = 512
+#: The most tokens of one text cell. The longest prompt that fitted a 95 GiB card
+#: before the cap had 69,307 tokens, and the shortest prompt that did not fit had 92,177.
+TLP_MAX_CELL_TOKENS = 65536
 
 REFERENCE = Path(__file__).resolve().parents[1] / "data" / "reference"
 #: {table id prefix: (target-name map file, its content id)}.
@@ -148,6 +157,33 @@ def tlp_frames(frame, feature_ids, support_row_ids, query_row_id):
     return support, query
 
 
+def cap_cell(text: str, tokenizer, max_tokens: int = TLP_MAX_CELL_TOKENS) -> str:
+    """`text` cut after its first `max_tokens` tokens; a shorter text comes back as it is."""
+
+    if len(text) * 4 <= max_tokens:
+        return text
+    offsets = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True,
+                        verbose=False)["offset_mapping"]
+    if len(offsets) <= max_tokens:
+        return text
+    return text[:offsets[max_tokens - 1][1]]
+
+
+def cap_cells(frame, tokenizer, max_tokens: int = TLP_MAX_CELL_TOKENS):
+    """`frame` with each text cell cut by `cap_cell`; the same frame if no cell is above the cap."""
+
+    capped = None
+    for column in frame.columns:
+        if frame[column].dtype != object:
+            continue
+        values = frame[column].tolist()
+        new = [cap_cell(value, tokenizer, max_tokens) if isinstance(value, str) else value for value in values]
+        if any(a is not b for a, b in zip(new, values)):
+            capped = frame.copy() if capped is None else capped
+            capped[column] = type(frame[column])(new, index=frame.index, dtype=object)
+    return frame if capped is None else capped
+
+
 class KumoLabsTLPEstimator:
     """TLP for one support set and its query rows.
 
@@ -198,6 +234,8 @@ class KumoLabsTLPEstimator:
         if target in x_support.columns:
             target = f"{target} (target)"
         description, column_descriptions = table_text(table_id, list(x_support.columns), target)
+        tokenizer = self.model.lm.tokenizer
+        x_support, x_query = cap_cells(x_support, tokenizer), cap_cells(x_query, tokenizer)
         stypes = {column: (sdm.Stype.numerical if pd.api.types.is_float_dtype(x_support[column].dtype)
                            else sdm.Stype.categorical) for column in x_support.columns}
         x = sdm.TableTensor.from_pandas(df=x_support, stypes=stypes, device=self.device)

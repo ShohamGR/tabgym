@@ -15,7 +15,7 @@ with 2 draws (the draws of the full-context k=256 cells).
 
 `scan` writes `full-context/scan.json` in the artifact root: the cut tasks of
 each 64k cell. `write` writes the splits and the render configs
-(`configs/full_context/`) of those tasks and of the k=256 regression
+(`configs/benchmark/full_context/`) of those tasks and of the k=256 regression
 tasks, in parts of 8 or 16 tasks, because one render is one process.
 `pending` prints the part configs whose render does not exist yet. `rest`
 writes the shared-support bins100 regression render of the tasks that the 64k
@@ -40,7 +40,7 @@ from tabgym.manifests import TableSplitManifest  # noqa: E402
 from tabgym.paths import resolve_artifact_path  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-CONFIGS = REPO / "configs"
+CONFIGS = REPO / "configs" / "benchmark"
 FULL_BUDGET = 262000
 #: The tokenizer that counts the full-context budget: the one that Qwen3.5 models score with.
 BUDGET_TOKENIZER = "Qwen/Qwen3.5-9B"

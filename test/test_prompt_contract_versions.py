@@ -18,7 +18,7 @@ import pytest
 
 from tabgym.prompting.render import SUPPORTED_TEMPLATE_VERSIONS, RenderingConfig
 
-CONFIGS = sorted(pathlib.Path("configs").glob("*.json"))
+CONFIGS = sorted(pathlib.Path("configs/benchmark").glob("*.json"))
 
 
 def test_the_supported_set_is_what_the_renderer_implements():

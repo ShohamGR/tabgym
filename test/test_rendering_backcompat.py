@@ -60,7 +60,7 @@ def test_new_fields_at_defaults_are_absent_from_the_hash():
 def test_every_shipped_config_still_validates_and_hashes():
     blocks = [
         (path, json.load(open(path)).get("rendering"))
-        for path in sorted(glob.glob("configs/*.json"))
+        for path in sorted(glob.glob("configs/benchmark/*.json"))
     ]
     shipped = [(path, block) for path, block in blocks if block]
     assert shipped, "no shipped rendering blocks found"

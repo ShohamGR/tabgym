@@ -572,7 +572,7 @@ class ExperimentConfig:
     """LEGACY. The eval-slice CLI surface; not the production training path.
 
     Production runs are described by `tabgym.post_training.job.TrainingJobConfig` over
-    frozen artifacts, and are launched from a JSON config in `configs/`.
+    frozen artifacts, and are launched from a JSON config in `configs/benchmark/`.
     This dataclass predates that and survives only for the `tyro` command line of
     the original evaluation slice.
 

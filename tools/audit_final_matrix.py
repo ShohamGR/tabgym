@@ -717,7 +717,7 @@ def _load_results_cache_path(paths, include_too_wide: bool, transform_proxy: boo
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default="results")
-    parser.add_argument("--coverage", default="configs/benchmark_coverage.json")
+    parser.add_argument("--coverage", default="configs/benchmark/benchmark_coverage.json")
     parser.add_argument(
         "--beyondarena-manifest",
         default="results/corpora/beyondarena-core/manifest.json",

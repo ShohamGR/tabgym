@@ -155,7 +155,7 @@ def _with_runtime(config, **fields):
 
 def test_the_readout_keeps_the_identity_of_a_run_that_exports_its_last_step():
     config = TrainingJobConfig.from_json(
-        "configs/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
+        "configs/post_training/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
     )
     assert config.sft.runtime.load_best_model_at_end is False
     greedy = _with_runtime(config, task_eval_regression_decoding="greedy")
@@ -165,7 +165,7 @@ def test_the_readout_keeps_the_identity_of_a_run_that_exports_its_last_step():
 
 def test_the_readout_enters_the_identity_of_a_run_that_loads_its_best_checkpoint():
     config = TrainingJobConfig.from_json(
-        "configs/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
+        "configs/post_training/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
     )
     runtime = config.sft.runtime
     best = dict(load_best_model_at_end=True, save_steps=runtime.eval_steps)
@@ -176,7 +176,7 @@ def test_the_readout_enters_the_identity_of_a_run_that_loads_its_best_checkpoint
 
 def test_an_unknown_readout_is_refused():
     config = TrainingJobConfig.from_json(
-        "configs/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
+        "configs/post_training/qwen35_9b_regression_tail100_kmix128_nested_wsds_bins100_chat.json"
     )
     with pytest.raises(ValueError, match="task_eval_regression_decoding"):
         _with_runtime(config, task_eval_regression_decoding="sample_median").validate()

@@ -233,7 +233,7 @@ def test_annealed_checkpoint_cells_get_their_own_table_count(tmp_path):
         (cell / "aggregation").mkdir(parents=True)
         (cell / "evaluation.json").write_text(json.dumps({"config": {
             "checkpoint_step": step,
-            "training_config_path": "/elsewhere/tabgym/configs/olmo3_7b_instruct_kmix128_nested_wsds.json",
+            "training_config_path": "/elsewhere/tabgym/configs/post_training/olmo3_7b_instruct_kmix128_nested_wsds.json",
         }}))
         (cell / "aggregation" / "aggregation.json").write_text(json.dumps({
             "model_label": label, "benchmark": "strable-real-target-budget64k", "support_size": 8,

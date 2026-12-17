@@ -420,7 +420,7 @@ def find_render_config(eval_artifact_dir: str) -> Path:
     from tabgym.paths import repo_root
 
     matches = [
-        path for path in sorted((Path(repo_root()) / "configs").glob("multabench_*k[0-9]*.json"))
+        path for path in sorted((Path(repo_root()) / "configs" / "benchmark").glob("multabench_*k[0-9]*.json"))
         if _tail(MaterializationJobConfig.from_json(path).rendered_output_dir) == _tail(eval_artifact_dir)
     ]
     if len(matches) != 1:

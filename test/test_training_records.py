@@ -374,7 +374,7 @@ def test_drop_over_length_keeps_only_rows_that_fit():
 def test_drop_over_length_default_leaves_job_id_unchanged():
     from tabgym.post_training.job import TrainingJobConfig
 
-    path = "configs/olmo3_7b_instruct_kmix128_nested_wsds.json"
+    path = "configs/post_training/olmo3_7b_instruct_kmix128_nested_wsds.json"
     assert TrainingJobConfig.from_json(path).job_id == "training-6c4be9266b973269edbd"
 
 

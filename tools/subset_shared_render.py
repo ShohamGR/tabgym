@@ -9,8 +9,8 @@ config's own manifests. It reads the rendered examples as a stream, so a large
 render does not need to fit in memory.
 
     python tools/subset_shared_render.py \\
-        --from configs/beyondarena_shared8_real_target_budget64k_k64.json \\
-        --to configs/beyondarena_shared4_real_target_budget64k_k64.json
+        --from configs/benchmark/beyondarena_shared8_real_target_budget64k_k64.json \\
+        --to configs/benchmark/beyondarena_shared4_real_target_budget64k_k64.json
 """
 
 from __future__ import annotations

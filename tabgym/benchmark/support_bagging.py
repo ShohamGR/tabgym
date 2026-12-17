@@ -20,11 +20,11 @@ default) give each chunk about the class proportions of the parent's rows.
 Three stages, each a subcommand:
 
   python -m tabgym.benchmark.support_bagging build \\
-      --render-config configs/beyondarena_budget64k_k128.json \\
+      --render-config configs/benchmark/beyondarena_budget64k_k128.json \\
       --output ${TABGYM_ARTIFACT_ROOT}/support-bagging/beyondarena-budget64k-k128-chunk32 \\
       [--chunk 32] [--every 4] [--partition stratified|sequential]
   python -m tabgym.benchmark.support_bagging score \\
-      --training-config configs/qwen35_scale_end_32k.json --bag-dir <output> [--batch-size 2] \\
+      --training-config configs/benchmark/qwen35_scale_end_32k.json --bag-dir <output> [--batch-size 2] \\
       [--shard I --shards N] [--min-chunks 2]
   python -m tabgym.benchmark.support_bagging aggregate \\
       --bag-dir <output> --model-label <label> --benchmark beyondarena-budget64k --support-size 128 \\

@@ -111,7 +111,7 @@ def _prepare_release(output: str, artifact_root: str, repo_root: str) -> None:
                     f"evaluations/{suite}-budget64k/k{k}/evaluation.json").read_text())
                 if evaluation["eval_manifest_id"] != manifest.manifest_id:
                     raise ValueError(f"evaluation manifest mismatch: {suite} k{k} {run}")
-            cfg = MaterializationJobConfig.from_json(repo / f"configs/{suite}_budget64k_k{k}.json")
+            cfg = MaterializationJobConfig.from_json(repo / f"configs/benchmark/{suite}_budget64k_k{k}.json")
             rendering = replace(cfg.rendering, budget_tokenizer_name="Qwen/Qwen3.5-9B",
                                 budget_tokenizer_revision=REVISION)
             if counter is None:

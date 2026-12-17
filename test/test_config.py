@@ -55,7 +55,7 @@ def test_experiment_config_is_marked_legacy_not_the_production_path():
 
     A contributor reading it as the production recipe would take Qwen3-8B and
     llm_benchmark as current, when production runs are TrainingJobConfig over
-    frozen artifacts driven by configs/*.json.
+    frozen artifacts driven by configs/benchmark/*.json.
     """
 
     assert ExperimentConfig.__doc__ is not None

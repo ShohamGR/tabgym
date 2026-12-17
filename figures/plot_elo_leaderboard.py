@@ -132,8 +132,8 @@ ENTRIES = (
     ("tabsieve-8b", "TabSieve-8B", "Other tabular LLM", "tabsieve-8b-native" + _RT, "tabsieve-8b-native" + _PLAIN, ""),
     ("tabxllm-8b", "TabXLLM-8B", "Other tabular LLM", "tabxllm-8b-native" + _RT, "tabxllm-8b-native" + _PLAIN, ""),
     ("tabula-8b", "TabuLa-8B", "Other tabular LLM", "tabula", None, ""),
-    ("jeff-1.1-qwen-4b", "Jeff-1.1-Qwen-4B", "Other tabular LLM", "jeff-1.1-qwen-4b-aligned" + _RT, None, ""),
-    ("jev-1.13", "Jev 1.13", "Other tabular LLM", "jev-1.13-native", None, ""),
+    ("jeff-1.1-qwen-4b", "Jeff-1.1-Qwen-4B", "Typed decision model", "jeff-1.1-qwen-4b-aligned" + _RT, None, ""),
+    ("jev-1.13", "Jev 1.13", "Typed decision model", "jev-1.13-native", None, ""),
     ("kumo-tlp", "Kumo-TLP", "Other tabular LLM", "kumo-tlp", None, ""),
     ("gemini-3.8-flash", "Gemini 3.8 Flash", "Frontier API model", "gemini-3.8-flash-elicited",
      "gemini-3.8-flash-elicited" + _PLAIN, ""),
@@ -154,7 +154,8 @@ ONE_TASK = {"tabula-8b", "kumo-tlp"}
 DRAWN = (OURS, "causilo", "kumo", "tabpfnv3p5", "realmlp", "tabxllm-8b", "tabula-8b")
 #: Model -> (name, kind tag, bar colour).
 COLOURS = {"Tabular LLM (ours)": "tab:blue", "Tabular foundation model": "tab:orange",
-           "Gradient-boosted trees": "tab:green", "Neural network": "tab:purple", "Other tabular LLM": "tab:pink"}
+           "Gradient-boosted trees": "tab:green", "Neural network": "tab:purple", "Other tabular LLM": "tab:pink",
+           "Typed decision model": "tab:brown"}
 ROWS = {entry: (name, f"LLM \u00b7 {NOTES[entry]}" if entry in NOTES else group, COLOURS.get(group, "tab:gray"))
         for entry, name, group, *_ in ENTRIES}
 #: Theme -> (figure face, row face, separator, name colour, muted text, text on a bar).

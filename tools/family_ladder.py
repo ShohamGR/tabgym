@@ -1,7 +1,7 @@
 """The open-weight family ladders: Llama, OLMo, Gemma and Ministral on the k-mix-128 recipe.
 
 Each model gets the recipe of the headline Qwen3.5 runs
-(``configs/qwen35_scale_end_256k_kmix128.json``: the 256k k-mix-128
+(``configs/post_training/qwen35_scale_end_256k_kmix128.json``: the 256k k-mix-128
 corpus at the 32k budget, LoRA r=16 on attention and MLP, 256,000 steps, lr
 5e-5, the ``validation-kmix-4-32-e5`` pool). Only the weights, the LoRA module
 exclusion of the multimodal checkpoints and ``max_length`` change. The corpus
@@ -33,7 +33,7 @@ from pathlib import Path
 
 from tabgym.config import ATTENTION_AND_MLP, MULTIMODAL_TOWERS
 
-TEMPLATE = Path("configs/qwen35_scale_end_256k_kmix128.json")
+TEMPLATE = Path("configs/post_training/qwen35_scale_end_256k_kmix128.json")
 AUDITS = Path("results/family-token-audit")
 QWEN_MAX_LENGTH = 35840
 
@@ -50,7 +50,7 @@ class Model:
 
     @property
     def config_path(self) -> Path:
-        return Path(f"configs/{self.config_stem}_scale_end_256k_kmix128.json")
+        return Path(f"configs/post_training/{self.config_stem}_scale_end_256k_kmix128.json")
 
     @property
     def run(self) -> str:
@@ -178,7 +178,7 @@ def write_wsds_configs() -> None:
 
     template = json.loads(TEMPLATE.read_text())
     for model in (m for m in MODELS if m.slug in WSDS_MODELS):
-        path = Path(f"configs/{model.config_stem}_kmix128_nested_wsds.json")
+        path = Path(f"configs/post_training/{model.config_stem}_kmix128_nested_wsds.json")
         if path.exists():
             # A written config is the identity of a run that may be training; the template moves on.
             print(f"{path}: exists, kept")
