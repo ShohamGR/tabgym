@@ -1,0 +1,73 @@
+suite,our_dataset,matched_source_name,source_collection,match_type,confidence,note
+beyondarena,amazon_employee_access,train_2749_amazon_employee_access,tpberta-pretrain,normalized_name,high,same name; 9/10 columns; same 32769 rows
+beyondarena,bad_customer_detection,is-this-a-good-customer,gtl-train,schema,high,13/14 columns; same 1723 rows
+beyondarena,bad_customer_detection,train_1635_Is-this-a-good-customer,tpberta-eval,schema,high,same table also in TP-BERTa downstream
+beyondarena,bank_customer_churn,Bank Customer Churn Prediction,tpberta-pretrain,schema,high,11/11 columns; 10000 rows
+beyondarena,bank_customer_churn,bank-customer-churn,gtl-train,exact_name,medium,same name and 10000 rows; column names differ (other Kaggle copy of the same bank churn data)
+beyondarena,bank_marketing,bank-marketing,gtl-train,exact_name,high,45211 rows; 13/14 columns
+beyondarena,bank_marketing,Bank Marketing,tpberta-pretrain,exact_name,high,"45211 rows; also Bank_marketing_data_set_UCI, train_2181, train_1832"
+beyondarena,blood_transfusion,blood-transfusion-dataset,gtl-train,normalized_name,high,"UCI blood transfusion, 748 rows; BeyondArena renamed the columns"
+beyondarena,concrete_compressive_strength,yeh-concret-data,gtl-train,schema,high,"1030 rows; also frp-bond-strength and regression-with-neural-networking in gtl-train (same 9 columns, 1030 rows)"
+beyondarena,concrete_compressive_strength,train_2644_concrete_compressive_strength,tpberta-eval,exact_name,high,"also train_1564_Concrete, train_1640_Calculate-Concrete-Strength"
+beyondarena,credit_card_clients_default,default-of-credit-card-clients-data-set,gtl-train,normalized_name,high,30000 rows; 23/24 columns
+beyondarena,credit_card_clients_default,train_1630_Default-of-Credit-Card-Clients-Dataset,tpberta-pretrain,normalized_name,high,30000 rows
+beyondarena,customer_satisfaction_in_airline,customer-satisfaction-in-airline,gtl-train,exact_name,high,129880 rows; 21/22 columns
+beyondarena,customer_satisfaction_in_airline,airline_passenger_satisfaction,tpberta-pretrain,schema,high,"same survey data (100000-row sample), 19/22 columns"
+beyondarena,diabetes_130_us,train_2687_Diabetes130US,tpberta-pretrain,normalized_name,high,"same UCI source, 71090 vs 71518 rows; also train_1919/1934 Diabetes-130-Hospitals (Fairlearn)"
+beyondarena,diamonds,diamonds,gtl-train,exact_name,high,53940 rows; also diamonds-price-dataset
+beyondarena,diamonds,diamonds,tpberta-pretrain,exact_name,high,53940 rows; also train_2664_diamonds
+beyondarena,ecommerce_shipping,shipping-ecommerce,gtl-train,schema,high,10998 vs 10999 rows; 9/11 columns
+beyondarena,ecommerce_shipping,Warehouse_block,tpberta-pretrain,schema,high,10999 rows; also train_2736_Shipping
+beyondarena,give_me_some_credit,train_1465_credit,tpberta-pretrain,schema,high,OpenML 'credit' = 16714-row subsample of Give Me Some Credit; 10/11 columns; also train_1550_credit
+beyondarena,healthcare_insurance_expenses,medical-insurance-costs,gtl-train,schema,high,1338 rows; 7/7 columns
+beyondarena,houses,houses,tpberta-pretrain,exact_name,high,"OpenML houses (California housing), 20640 rows; also train_0474/2131_houses"
+beyondarena,houses,california-housing-data,gtl-train,schema,medium,"raw California housing, 20640 rows, different target encoding"
+beyondarena,hr_analytics,hr-analytics-job-change-of-data-scientists,gtl-train,schema,high,19158 rows; 12/13 columns
+beyondarena,miami_housing,MiamiHousing2016,tpberta-pretrain,normalized_name,high,13932 vs 13776 rows; 16/16 columns; also train_2140
+beyondarena,sdss_17,star_classification,tpberta-pretrain,schema,medium,SDSS17 stellar classification (100000 rows). Same table is in GTL holdout as stellar-classification-dataset-sdss17; TabSieve's name-based removal may or may not have caught it
+beyondarena,sdss_17,stellar-classification-dataset-sdss17,gtl-eval,schema,high,GTL holdout
+beyondarena,sdss_17,sloan-digital-sky-survey-dr16,gtl-train,fuzzy,low,"related SDSS DR16 release, different rows"
+beyondarena,wine_quality,wine-quality,gtl-train,exact_name,high,"6497 rows (red+white); also red-and-white-wine-quality, wne-qualty-by-uci, wine-quality-data-set-red-white-wine"
+beyondarena,wine_quality,train_1736_combined-wine-data,tpberta-eval,schema,high,also train_1759_Red--White-wine-Dataset
+beyondarena,biomechanical_orthopaedic_prediction,vertebralcolumndataset,gtl-train,schema,high,"UCI vertebral column, 310 rows, 7/7 columns"
+beyondarena,cirrhosis_patient_survival_prediction,cirrhosis-patient-survival-prediction,gtl-train,exact_name,high,Mayo PBC 418 rows; BeyondArena uses a 161-row subset; also cirrhosis-prediction-dataset
+beyondarena,early_stage_diabetes_risk_prediction,early-diabetes-classification,gtl-train,schema,high,"520 rows, 17/17 columns (BeyondArena 251 rows after dedup)"
+beyondarena,early_stage_diabetes_risk_prediction,train_1774_Early-Stage-Diabetes-Risk-Prediction-Dataset,tpberta-eval,exact_name,high,"also diabetes_data_upload, train_1451"
+beyondarena,forensic_glass_identification,glass-identification-data-set,gtl-train,normalized_name,high,"214 rows, 10/10 columns"
+beyondarena,forest_fires,forest-fire-area,gtl-train,schema,high,"517 rows, 13/13 columns"
+beyondarena,forest_fires,train_0911_forest_fires,tpberta-eval,exact_name,high,
+beyondarena,heart_disease_cleveland,heart-disease-from-cleveland,gtl-train,normalized_name,high,303 rows; also heart-attack and heart-disease-prediction-using-differenttechniques (both 303-row Cleveland)
+beyondarena,heart_disease_cleveland,cholesterol,gtl-eval,schema,high,same 303 Cleveland rows with chol as target
+beyondarena,heart_disease_hungary,heart-disease-from-cleveland,gtl-train,fuzzy,low,"same UCI 14-column schema, but source is the Cleveland site only (303 rows); Hungary rows not seen"
+beyondarena,heart_disease_va_long_beach,heart-disease-from-cleveland,gtl-train,fuzzy,low,"same UCI 14-column schema, Cleveland rows only"
+beyondarena,heart_failure_followup_survival,train_1461_heart-failure,tpberta-eval,schema,high,299 rows
+beyondarena,hepatitis_survival_prediction,"train_0079_BNG(hepatitis,nominal,1000000)",tpberta-pretrain,schema,medium,"BNG = synthetic Bayesian-network sample generated from UCI hepatitis; same 20 columns, no real rows; also train_0160_BNG(hepatitis)"
+beyondarena,horse_colic_survival,horse-survival-dataset,gtl-train,schema,medium,UCI horse colic (299-row Kaggle copy vs 344); 15/21 columns
+beyondarena,indian_liver_patient_dataset,1607 Indian-Liver,tpberta-eval,normalized_name,medium,"TP-BERTa multiclass downstream (paper Table 12), 583 rows; not in the released finetune tarball"
+beyondarena,ljubljana_breast_cancer,breast-cancer-data,gtl-eval,schema,high,"UCI breast-cancer, 286 rows"
+beyondarena,ljubljana_breast_cancer,"train_0050_BNG(breast-cancer,nominal,1000000)",tpberta-pretrain,schema,medium,"synthetic BNG sample of the same table, same 10 columns"
+beyondarena,ljubljana_breast_cancer,train_0130_breastTumor,tpberta-eval,schema,medium,"same 286 rows, tumor-size as target"
+beyondarena,maternal_health_risk,maternal-health-risk-data,gtl-eval,normalized_name,high,"1014 rows, 7/7 columns"
+beyondarena,airfoil_self_noise,airfoil-selfnoise-dataset,gtl-eval,normalized_name,high,1503 rows; columns renamed
+beyondarena,churn,telecom-churn-datasets,gtl-eval,schema,high,same telecom churn schema (3333-row Kaggle part of the 5000-row OpenML churn)
+beyondarena,body_density_prediction,body-fat-extended-dataset,gtl-eval,schema,medium,extended body-fat (436 rows) contains the 252-row original
+beyondarena,fiat_500,train_1900_Another-Dataset-on-used-Fiat-500-(1538-rows),tpberta-eval,schema,high,"1538 rows, 8/8 columns"
+beyondarena,thyroid_discordant,train_1142_Sick_numeric,tpberta-eval,schema,medium,"same Garavan thyroid records (3772 rows), different target; also thyroidDF"
+beyondarena,garments_worker_productivity,train_1449_garments-worker-productivity,tpberta-eval,exact_name,high,1197 rows
+beyondarena,student_portuguese_performance,student-performance-data-set,gtl-train,schema,high,649 rows = Portuguese course; 31/31 columns
+beyondarena,student_portuguese_performance,alcohol-effects-on-study,gtl-eval,schema,high,1044 rows = math+Portuguese merged
+beyondarena,student_portuguese_performance,train_0907_UCI-student-performance-mat,tpberta-eval,schema,medium,"math course (395 rows), same schema, different rows"
+beyondarena,obesity_estimation,obesity-or-cvd-risk-classifyregressorcluster,gtl-train,schema,high,UCI obesity levels (2111 rows) vs 498; 14/15 columns
+beyondarena,kick,car-kick,gtl-train,schema,high,"Don't Get Kicked, 67211 vs 72983 rows, 30/33 columns"
+beyondarena,hotel_booking_demand,hotel-booking,gtl-train,schema,high,hotel booking demand 119390 rows (BeyondArena 81418 after dedup); 30/32 columns
+beyondarena,telemonitoring_parkinsons_biomedical_voice_measurements,unlocking-clues-to-parkinson-s-disease-progressi,gtl-train,schema,high,UCI Parkinsons telemonitoring 5875 rows; 21/21 columns (BeyondArena 502 rows)
+beyondarena,video_transcoding_time_prediction,train_2659_video_transcoding,tpberta-pretrain,exact_name,high,68784 rows
+beyondarena,video_game_fps_prediction,fps-benchmark,gtl-train,schema,high,24624 rows vs 12288; 38/40 columns
+beyondarena,kickstarter,kickstarter-projects,gtl-train,fuzzy,low,"different Kickstarter scrape (374853 rows, 11 columns, no blurb text)"
+beyondarena,lending_club_1m,lending-club-loan-preprocessed-dataset,gtl-eval,fuzzy,low,LendingClub 396030-row subset; same row set also in gtl-train as loantap-logisticregression
+beyondarena,lending_club_1m,loantap-logisticregression,gtl-train,fuzzy,low,"LendingClub 396030-row subset, different column set (16/97 columns overlap)"
+strable,aijob_ai-ml-ds-salaries,data-science-salaries-2023,gtl-train,schema,medium,"same ai-jobs.net salary feed, earlier snapshot (3755 vs 5672 rows), 9/9 columns; rows likely overlap"
+strable,kickstarter-projects,kickstarter-projects,gtl-train,exact_name,low,"same name, different Kickstarter scrape (374853 vs 75000 rows; 6/19 columns)"
+strable,lending-club-loan,lending-club-loan-preprocessed-dataset,gtl-eval,fuzzy,low,"LendingClub, different period/subset (396030 vs 38577 rows), 23/34 columns"
+strable,lending-club-loan,loantap-logisticregression,gtl-train,fuzzy,low,same LendingClub rows as the gtl-eval table above
+multabench,kickstarter-funding,kickstarter-projects,gtl-train,fuzzy,low,different Kickstarter scrape

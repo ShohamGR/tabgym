@@ -1,0 +1,79 @@
+:root {
+  --text: #1c2430;
+  --muted: #5b6676;
+  --line: #e3e7ed;
+  --accent: #1f77b4;
+  --soft: #f5f7fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.container.wide { max-width: 1080px; }
+main > section.container { margin-top: 64px; margin-bottom: 64px; }
+.hero + main > section.container:first-child { margin-top: 36px; }
+
+.hero { padding: 72px 0 8px; text-align: center; background: linear-gradient(180deg, var(--soft), #fff); }
+.hero .container { max-width: 960px; }
+.title { margin: 0 0 24px; font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 750; letter-spacing: -0.02em; }
+.accent { color: var(--accent); }
+.authors { margin: 0 0 6px; font-size: 1.15rem; }
+.authors span, .affiliations span { display: inline-block; margin: 0 10px; }
+.affiliations { margin: 0 0 26px; color: var(--muted); }
+sup { font-size: 0.65em; }
+
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.button {
+  display: inline-block; padding: 9px 22px; border-radius: 999px;
+  background: var(--text); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  transition: background 0.15s;
+}
+.button:hover { background: var(--accent); }
+.button.disabled { background: #aab2bd; cursor: default; }
+
+h2 { margin: 0 0 18px; font-size: 1.55rem; letter-spacing: -0.01em; text-align: center; }
+.abstract { text-align: justify; hyphens: auto; }
+.note { margin: -6px 0 18px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+figcaption { max-width: 800px; margin: 14px auto 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; text-align: center; }
+figcaption strong { color: var(--text); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.segmented button {
+  padding: 7px 18px; border: 0; background: #fff; color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer;
+}
+.segmented button.active { background: var(--text); color: #fff; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+thead th { position: sticky; top: 0; background: var(--soft); border-bottom: 1px solid var(--line); font-weight: 650; }
+thead th.sortable { cursor: pointer; }
+thead th.sorted { color: var(--accent); }
+tbody tr + tr td { border-top: 1px solid var(--line); }
+tbody tr.ours td:first-child { font-weight: 700; color: var(--accent); }
+td.group { color: var(--muted); font-size: 0.85rem; }
+td.empty { color: #b6bdc7; }
+
+.bibtex { position: relative; }
+.bibtex pre { margin: 0; padding: 18px 20px; overflow-x: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; font: 0.85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bibtex button { position: absolute; top: 10px; right: 10px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; font-size: 0.8rem; cursor: pointer; }
+
+footer { margin: 72px auto 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .pair { grid-template-columns: 1fr; }
+  .hero { padding-top: 48px; }
+}

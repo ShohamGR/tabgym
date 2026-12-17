@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models</title>
+<meta name="description" content="TabGym is a unified framework for post-training and evaluation of open-weight LLMs for few-shot tabular learning.">
+<meta property="og:title" content="TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models">
+<meta property="og:description" content="A unified framework for post-training and evaluation of open-weight LLMs for few-shot tabular learning.">
+<meta property="og:image" content="static/images/method.png">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1 class="title"><span class="accent">TabGym</span>: Advancing Few-Shot Tabular Learning with Tabular Language Models</h1>
+    <p class="authors">
+      <span>Shoham Grunblat<sup>1</sup></span>
+      <span>Alan Arazi<sup>1</sup></span>
+      <span>Eilam Shapira<sup>1</sup></span>
+      <span>Ofir Lindenbaum<sup>2</sup></span>
+      <span>Roi Reichart<sup>1</sup></span>
+    </p>
+    <p class="affiliations"><span><sup>1</sup>Technion</span> <span><sup>2</sup>Bar-Ilan University</span></p>
+    <nav class="links">
+      <!-- Set the four addresses below when the paper, the code and the models are public. -->
+      <a class="button disabled" aria-disabled="true">Paper (soon)</a>
+      <a class="button" href="https://github.com/tabgym/tabgym">Code</a>
+      <a class="button" href="https://huggingface.co/TabGym">Models</a>
+      <a class="button" href="https://huggingface.co/spaces/TabGym/leaderboard">Leaderboard</a>
+      <a class="button" href="#citation">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="container wide">
+  <figure>
+    <img src="static/images/method.png" alt="A table, its prompt with a generated description and labeled rows, and the class probabilities that the LLM gives in one forward pass.">
+    <figcaption><strong>Classification from tabular prompts.</strong> The table becomes a prompt: a description written from the header alone, the task, the labeled rows and the query row. The model reads the probabilities of the answer symbols in one forward pass, without generating text.</figcaption>
+  </figure>
+</section>
+
+<section class="container">
+  <h2>Abstract</h2>
+  <p class="abstract">Tabular foundation models (TFMs) are developed and usually evaluated on tables with thousands of labeled rows (shots). Leading TFMs do not natively use the table's header (feature names), which can be crucial to complement the scarce statistical evidence in few-shot tasks. Large language models (LLMs) post-trained on tables can use this information, yet existing approaches have so far been limited to small models and shown gains mostly in classification tasks with up to 32 shots, failing to scale and struggling with regression. We introduce <strong>TabGym</strong>, a unified framework for post-training and evaluation of open-weight LLMs for tabular few-shot learning. Using the framework we study tabular post-training across four LLM families, developing scaling laws and showing that model size matters more than any other factor we vary. Equipped with our novel regression approach and a method for self-generating high-level dataset descriptions, our best model, TG-Qwen-27B, outperforms state-of-the-art TFMs in both classification and regression with up to 256 shots for tables with text columns and up to 64 for purely numerical tables. We release our code, models and benchmark, and maintain TabGym as a living leaderboard.</p>
+</section>
+
+<section class="container wide">
+  <h2>Results</h2>
+  <figure>
+    <img src="static/images/results.png" alt="Elo by number of labeled examples in four panels: semantic and numeric tables, classification and regression.">
+    <figcaption><strong>Elo by number of shots <em>k</em>, shown separately for classification and regression on semantic and numeric tables.</strong> The best TFM and GBDT can change with <em>k</em>. The best prior TLM is TabuLa-8B.</figcaption>
+  </figure>
+</section>
+
+<section class="container wide">
+  <h2>Regression with discretized targets</h2>
+  <figure>
+    <img src="static/images/regression.png" alt="A regression target is standardized, assigned to one of 100 bins, and predicted as the expected value of the bin distribution.">
+    <figcaption><strong>Regression from tabular prompts.</strong> A target is standardized with the median and interquartile range of the labeled targets, then assigned to the nearest of 100 bin centers. The prediction is the expected value of the model's distribution over the bins.</figcaption>
+  </figure>
+</section>
+
+<section class="container wide">
+  <h2>Model size and training data</h2>
+  <figure>
+    <img src="static/images/scaling.png" alt="Classification Elo against the number of training tables and against model size.">
+    <figcaption><strong>Effects of training-data scale and model size on classification Elo.</strong> (a) Qwen3.5-2B as the number of training tables increases; the point at zero is the model before post-training. (b) Qwen3.5 models of different sizes.</figcaption>
+  </figure>
+</section>
+
+<section class="container wide">
+  <h2>What the model reads</h2>
+  <div class="pair">
+    <figure>
+      <img src="static/images/description-gain.png" alt="Elo gain from a generated table description, by number of shots.">
+      <figcaption><strong>Effect of adding a model-generated table description to the prompt.</strong> Descriptions are generated by Gemini 3.8 Flash and Base-Qwen-27B, respectively, and fed to TG-Qwen-27B.</figcaption>
+    </figure>
+    <figure>
+      <img src="static/images/wrong-names.png" alt="Elo change when class names are replaced, by number of shots.">
+      <figcaption><strong>Effect of incorrect class names, by number of shots.</strong> Class names are replaced cyclically.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="container wide" id="leaderboard">
+  <h2>Leaderboard</h2>
+  <p class="note">Elo by number of labeled rows <em>k</em>. The mean of seven tabular baselines is 1000. Select a column to sort by it.</p>
+  <div class="controls">
+    <div class="segmented" id="kind" role="group" aria-label="Table type">
+      <button data-value="semantic" class="active">Semantic tables</button>
+      <button data-value="numeric">Numeric tables</button>
+    </div>
+    <div class="segmented" id="task" role="group" aria-label="Task">
+      <button data-value="classification" class="active">Classification</button>
+      <button data-value="regression">Regression</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table id="board"></table></div>
+</section>
+
+<section class="container" id="citation">
+  <h2>BibTeX</h2>
+  <div class="bibtex">
+    <button id="copy" type="button">Copy</button>
+<pre id="bibtex">@article{grunblat2026tabgym,
+  title   = {TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models},
+  author  = {Grunblat, Shoham and Arazi, Alan and Shapira, Eilam and Lindenbaum, Ofir and Reichart, Roi},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer class="container">
+  <p>TabGym. The code is under the MIT License.</p>
+</footer>
+
+<script src="static/data/leaderboard.js"></script>
+<script src="static/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+{
+  "upstream_repo": "alanarazi7/MulTaBench",
+  "upstream_commit": "3eec2eb2679f734403ca3b2b54e258071a0b54af",
+  "datasets": [
+    {
+      "slug": "multabench-fake-job-posting",
+      "modality": "text",
+      "dataset_id": "BIN_TEXT_PROFESSIONAL_FAKE_JOB_POSTING",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46655",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_TEXT_FAKE_JOB_POSTING.py",
+      "evidence_sha256": "4f4ea303a13101f1636ec0e4d634b05cce4eb21df5be08564a72807e89ec6d9c",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-jigsaw-toxicity",
+      "modality": "text",
+      "dataset_id": "BIN_TEXT_SOCIAL_JIGSAW_TOXICITY",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46654",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_TEXT_JIGSAW_TOXICITY.py",
+      "evidence_sha256": "7be766860c48c3bd76cad1c582223b6e192bed124cfc24f8bb76f4dd3bbdc6cf",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-kickstarter-funding",
+      "modality": "text",
+      "dataset_id": "BIN_TEXT_PROFESSIONAL_KICKSTARTER_FUNDING",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46668",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_TEXT_KICKSTARTER_FUNDING.py",
+      "evidence_sha256": "38c8eca726c2e8b5b858776f30c1ae1d31e55c1f791ff86dfd9a7f9c2256e204",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-data-scientist-salary",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_PROFESSIONAL_DATA_SCIENTIST_SALARY",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46664",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_DATA_SCIENTIST_SALARY.py",
+      "evidence_sha256": "f2f08a060bc9c1505cbbf852253ed141759791b33f8657640e3ff72192d8402b",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-michelin-restaurants",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_FOOD_MICHELIN_GUIDE_RESTAURANTS",
+      "reported_eligible": true,
+      "curation_source": "ngshiheng/michelin-guide-restaurants-2021",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_MICHELIN_RESTAURANTS.py",
+      "evidence_sha256": "0d9840f024df73b782a88ce15403993948d1813c5f0cd163063a0c43f4361cad",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-product-sentiment",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_CONSUMER_PRODUCT_SENTIMENT",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46651",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_PRODUCT_SENTIMENT.py",
+      "evidence_sha256": "58a11fb4310a802327b1ee1eaa2cc33f13e298590e66010d73eaf815f7eeda5b",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-spotify-genres",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_SOCIAL_SPOTIFY_GENRES",
+      "reported_eligible": false,
+      "curation_source": "maharshipandya/-spotify-tracks-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_SPOTIFY_GENRES.py",
+      "evidence_sha256": "306ab07542822b9eab7d33f2cf988ca9cbf72b50b49822511be6f50b8a7455d5",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-us-accidents",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_TRANSPORTATION_US_ACCIDENTS_MARCH23",
+      "reported_eligible": true,
+      "curation_source": "sobhanmoosavi/us-accidents",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_US_ACCIDENTS.py",
+      "evidence_sha256": "7b1f3b742c2cc7fdd2ecf9be3ffe0702226856f0b24ef3ff167f419f1ed57c26",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-wine-review",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_FOOD_WINE_REVIEW",
+      "reported_eligible": false,
+      "curation_source": "https://www.openml.org/search?type=data&id=46653",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_WINE_REVIEW.py",
+      "evidence_sha256": "a9e19d561f4643478e71cfa1df04197b5cb44eacc48fa6b705fbab5bd673823a",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-women-clothing-review",
+      "modality": "text",
+      "dataset_id": "MUL_TEXT_CONSUMER_WOMEN_ECOMMERCE_CLOTHING_REVIEW",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46659",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_TEXT_WOMEN_CLOTHING_REVIEW.py",
+      "evidence_sha256": "5281b21ff2c1d88844da70a0e7ef44be7911632040fd10c11c5523b3bd024fcd",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-babies-prices",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_CONSUMER_BABIES_R_US_PRICES",
+      "reported_eligible": true,
+      "curation_source": "http://pages.cs.wisc.edu/~anhai/data/784_data/baby_products/csv_files/babies_r_us.csv",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_BABIES_PRICES.py",
+      "evidence_sha256": "a3db72d7a6e6dac6fa0a02d3e598067b2613125d14e1760fbdcad578aa789dcb",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-book-price",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_CONSUMER_BOOK_PRICE_PREDICTION",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46663",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_BOOK_PRICE.py",
+      "evidence_sha256": "543deeceae5c864e973bdd303eabd73108077e968c42f082a1790668aac49f32",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-book-readability",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_SOCIAL_BOOK_READABILITY_CLEAR",
+      "reported_eligible": true,
+      "curation_source": "verracodeguacas/clear-corpus",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_BOOK_READABILITY.py",
+      "evidence_sha256": "7ae6fea73a805656e2f7e9fc81bc2d30ddd2db6140956b4c9d55afac096107da",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-mercari-marketplace",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_CONSUMER_MERCARI_ONLINE_MARKETPLACE",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=46660",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_MERCARI_MARKETPLACE.py",
+      "evidence_sha256": "6f2de95d7a001ee100be696d8bcef1e42ebcc9247def93d6efae2ec5c7aac5cb",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-montgomery-salaries",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_PROFESSIONAL_EMPLOYEE_SALARY_MONTGOMERY",
+      "reported_eligible": true,
+      "curation_source": "https://www.openml.org/search?type=data&id=42125",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_MONTGOMERY_SALARIES.py",
+      "evidence_sha256": "78989f07cde35f207b8dd97262e4f5d62cbe8605cd933e254cd76bde97d00c31",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-scimagojr-impact",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_PROFESSIONAL_SCIMAGOJR_ACADEMIC_IMPACT",
+      "reported_eligible": true,
+      "curation_source": "https://www.scimagojr.com/journalrank.php?out=xls",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_SCIMAGOJR_IMPACT.py",
+      "evidence_sha256": "b66d2b6c0f3634f7f72d14cff39a236fc34faba8f79792f9284511f1f81d6d31",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-rotten-tomatoes",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_SOCIAL_MOVIES_ROTTEN_TOMATOES",
+      "reported_eligible": true,
+      "curation_source": "http://pages.cs.wisc.edu/~anhai/data/784_data/movies1/csv_files/rotten_tomatoes.csv",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_ROTTEN_TOMATOES.py",
+      "evidence_sha256": "e7c8f0d11423198800145b9cf4ab324674734c66bd0b82bd72f86cd5cb4e225b",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-vancouver-salaries",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_PROFESSIONAL_EMPLOYEE_RENUMERATION_VANCOUBER",
+      "reported_eligible": true,
+      "curation_source": "https://opendata.vancouver.ca/api/records/1.0/download/?dataset=employee-remuneration-and-expenses-earning-over-75000&format=csv",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_VANCOUVER_SALARIES.py",
+      "evidence_sha256": "378d0c5595ff36b3b381577bdd4dd1b24387afc4093b6abf0221cbac5ecd6e85",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-video-games-sales",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_SOCIAL_VIDEO_GAMES_SALES",
+      "reported_eligible": true,
+      "curation_source": "gregorut/videogamesales",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_VIDEO_GAMES_SALES.py",
+      "evidence_sha256": "b52bccabb815ab99ad67758e30293ccda625d065d7642ba3e7f75d92e5f76108",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-zomato-restaurants",
+      "modality": "text",
+      "dataset_id": "REG_TEXT_FOOD_ZOMATO_RESTAURANTS",
+      "reported_eligible": true,
+      "curation_source": "himanshupoddar/zomato-bangalore-restaurants",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_TEXT_ZOMATO_RESTAURANTS.py",
+      "evidence_sha256": "f7ab2b4ffb6e1f78ff3b611209b7a6696a2682821926b61797105d42d59e8eea",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-amazon-bestseller",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_AMAZON_BEST_SELLER",
+      "reported_eligible": true,
+      "curation_source": "amankumar20d/amazon-best-seller-all-departments-us",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_AMAZON_BEST_SELLER.py",
+      "evidence_sha256": "2fcaf50a6de23d76dbe0c31afa235a575f71cab9a8f1651a6d03e9b79161bc54",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-amazon-packages",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_AMAZON_PACKAGES",
+      "reported_eligible": true,
+      "curation_source": "dhruvildave/amazon-bin-image-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_AMAZON_PACKAGES.py",
+      "evidence_sha256": "7d0574baf2c070aa307e14a6c8cea6fd2719d69133a2a47f005af6cd9274256d",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-cbis-ddsm",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_BREAST_CANCER_CBIS_DDSM",
+      "reported_eligible": true,
+      "curation_source": "awsaf49/cbis-ddsm-breast-cancer-image-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_CBIS_DDSM.py",
+      "evidence_sha256": "19a2ee9d263a5370494fb295c8bf7d7cb20cc16ef4e0921a3ff3b0f8eb384bea",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-celeb-attractiveness",
+      "modality": "image",
+      "dataset_id": "BIN_IMAGE_CELEB_ATTRACTIVENESS",
+      "reported_eligible": true,
+      "curation_source": "jessicali9530/celeba-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_IMAGE_CELEB_ATTRACTIVENESS.py",
+      "evidence_sha256": "9749e4f0af86275fa5433e632cb697897b9af4790ea8e1fae401c9b8f7bf60d7",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-chexpert",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_CHEXPERT_X_RAY_CHEST",
+      "reported_eligible": true,
+      "curation_source": "ashery/chexpert",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_CHEXPERT.py",
+      "evidence_sha256": "7689cc9109a45f71aad9fde23f03dbe6555a86c1563187e75cbbb148e776ff40",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-csgo-skin",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_CSGO_SKIN_PRICE",
+      "reported_eligible": true,
+      "curation_source": "https://figshare.com/articles/dataset/21454413",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_CSGO_SKIN_PRICE.py",
+      "evidence_sha256": "7e92b50a662929eac55347827d6719a3f9d02711042a2a6915a3a3babb25c6a0",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-flower-bouquets",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_FLOWER_BOUQUETS",
+      "reported_eligible": true,
+      "curation_source": "samoilovmikhail/floral-bouquets-images-and-girlfriend-scores",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_FLOWER_BOUQUETS.py",
+      "evidence_sha256": "a54cbf670b544b0e5552b1bdae732ccab6735dbcffaca7191b964d0a4ad62db8",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-glaucoma-smdg",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_GLAUCOMA_SMDG",
+      "reported_eligible": true,
+      "curation_source": "deathtrooper/multichannel-glaucoma-benchmark-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_GLAUCOMA_SMDG.py",
+      "evidence_sha256": "6d2a05aed45b865b6954d35c6980704f6c86b87c5d341e8e10ea1558db608db1",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-hateful-meme",
+      "modality": "image",
+      "dataset_id": "BIN_IMAGE_HATEFUL_MEME",
+      "reported_eligible": true,
+      "curation_source": "parthplc/facebook-hateful-meme-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_IMAGE_HATEFUL_MEME.py",
+      "evidence_sha256": "32da143c37dde91ca12f55b881f6bc555fbbc80bf614d3ce8039a45945581d1e",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-hnm-fashion",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_HNM_FASHION",
+      "reported_eligible": true,
+      "curation_source": "odins0n/handm-dataset-128x128",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_HNM_FASHION.py",
+      "evidence_sha256": "aab5dbde66c36a2fc25f1796852670761db5e0753bbe04d37091e25bac566482",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-hubmap-hpa",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_HUBMAP_HPA_HACKING_HUMAN_BODY",
+      "reported_eligible": true,
+      "curation_source": "miquel0/hubmaphba-tiled-dataset-512x512",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_HUBMAP_HPA.py",
+      "evidence_sha256": "440dc67a1c5999c32226fe383f4794ee7745b5f6a0655c11a33e7f3e7e4ca2b6",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-justin-instagram",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_JUSTIN_INSTAGRAM",
+      "reported_eligible": true,
+      "curation_source": "aldiandyainf/which-justin-posted-that",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_JUSTIN_INSTAGRAM.py",
+      "evidence_sha256": "423a412f51bbb91110c84dcd88f8fb1261dc475be9a000c28ab2d7e202ad9d31",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-khaadi-clothes",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_KHAADI_CLOTHES",
+      "reported_eligible": true,
+      "curation_source": "usman8/khaadis-clothes-data-with-images",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_KHAADI_CLOTHES.py",
+      "evidence_sha256": "3a5df36323a8c1476f46cdf6df4292af35409e63a044ce2e143aab309daf5530",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-letterboxd-movies",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_LETTERBOXD_MOVIES",
+      "reported_eligible": true,
+      "curation_source": "gsimonx37/letterboxd",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_LETTERBOXD_MOVIES.py",
+      "evidence_sha256": "fe01b221c926084fac8603ff4383b9e52d9472eb12cd74c84debf61922957593",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-mammography-cmmd",
+      "modality": "image",
+      "dataset_id": "BIN_IMAGE_MAMMOGRAPHY_CMMD",
+      "reported_eligible": true,
+      "curation_source": "nguynththanhho/cmmd-mammography",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/BIN_IMAGE_MAMMOGRAPHY_CMMD.py",
+      "evidence_sha256": "a6f90de0309150b403d5e73e7b4096f80d334b849f5e2322603e87b2d29f29e9",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-mango-mass",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_MANGO_MASS",
+      "reported_eligible": true,
+      "curation_source": "mypapit/mangomassnet552-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_MANGO_MASS.py",
+      "evidence_sha256": "da5ccae406e3b265ea64aca9f39175cb072ea3a71b34ed4ae59bb0993a47ac09",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-mkphoto-bots",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_MKPHOTO_BOT_DETECTIONS",
+      "reported_eligible": true,
+      "curation_source": "guardeec/mkphoto2023",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_MKPHOTO_BOTS.py",
+      "evidence_sha256": "44823b005e9e90589627e5f64c7f96e6cb5c3c194d88531a03875937ef4055f2",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-painting-price",
+      "modality": "image",
+      "dataset_id": "REG_IMAGE_PAINTING_PRICE",
+      "reported_eligible": true,
+      "curation_source": "denozavrus/paintings-price-prediction",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/REG_IMAGE_PAINTING_PRICE.py",
+      "evidence_sha256": "2518cd985e6d7c6a9f4612bde8c0a6f9de9294662b86b73abdf0bfe25a9c623f",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-petfinder",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_PETFINDER",
+      "reported_eligible": true,
+      "curation_source": "c/petfinder-adoption-prediction",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_PETFINDER.py",
+      "evidence_sha256": "041c356212566e2c141e1147f3a510e40230384d457246c7386872cd6b4fb971",
+      "provenance_depth": "curation source; original source may require further tracing"
+    },
+    {
+      "slug": "multabench-zooscan-zooplankton",
+      "modality": "image",
+      "dataset_id": "MUL_IMAGE_ZOOSCAN_ZOOPLANKTON",
+      "reported_eligible": true,
+      "curation_source": "raghavdharwal/pelgass-bay-of-biscay-zooscan-zooplankton-dataset",
+      "evidence_url": "https://raw.githubusercontent.com/alanarazi7/MulTaBench/3eec2eb2679f734403ca3b2b54e258071a0b54af/multabench/benchmark/datasets/MUL_IMAGE_ZOOSCAN_ZOOPLANKTON.py",
+      "evidence_sha256": "40c0da67877594e974007f2d4c8d849737547e15a8c0a074090d81cbddcc2938",
+      "provenance_depth": "curation source; original source may require further tracing"
+    }
+  ],
+  "candidate_source_decisions": {
+    "amazon-reviews-2023": {
+      "status": "quarantined",
+      "source_family_id": "amazon-products",
+      "conflicts": [
+        "multabench-amazon-bestseller",
+        "multabench-amazon-packages"
+      ],
+      "reason": "Amazon product family is already held out. Separate release does not establish independence; no training export."
+    },
+    "hm-fashion": {
+      "status": "excluded",
+      "source_family_id": "hm-fashion",
+      "conflicts": [
+        "multabench-hnm-fashion"
+      ],
+      "reason": "Same H&M product catalog family."
+    }
+  }
+}
