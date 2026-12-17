@@ -10,7 +10,7 @@ import pytest
 torch = pytest.importorskip("torch")
 qwen = pytest.importorskip("transformers.models.qwen3_5.modeling_qwen3_5")
 
-from icllm.training import trl_trainers
+from tabgym.post_training import trl_trainers
 
 
 def _mixer(device):

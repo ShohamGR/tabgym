@@ -4,8 +4,8 @@ import json
 
 import pandas as pd
 
-from icllm.evaluation.episode_baselines import EXECUTION_CONTRACTS
-from icllm.reporting.masked_arm import (
+from tabgym.benchmark.episode_baselines import EXECUTION_CONTRACTS
+from tabgym.leaderboard.masked_arm import (
     ARM_MASK_TOKENS,
     drop_fully_masked,
     fully_masked_datasets,
@@ -91,8 +91,8 @@ def test_a_masked_artifact_is_read_despite_the_failures_the_mask_causes(tmp_path
     tables the model could not answer are left out."""
 
     import json
-    from icllm.evaluation.episode_baselines import TEXT_MASKED_PREPROCESSING_VERSION
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.benchmark.episode_baselines import TEXT_MASKED_PREPROCESSING_VERSION
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     predictions = [
         _prediction("e0", "mt-ok-f0"), _prediction("e1", "mt-ok-f0"),
@@ -110,8 +110,8 @@ def test_a_masked_artifact_is_read_despite_the_failures_the_mask_causes(tmp_path
 
 def test_an_unmasked_artifact_with_errors_is_still_rejected(tmp_path):
     import json
-    from icllm.evaluation.episode_baselines import PREPROCESSING_VERSION
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.benchmark.episode_baselines import PREPROCESSING_VERSION
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     predictions = [_prediction("e0", "mt-ok-f0"), _prediction("e1", "mt-ok-f0", error="boom")]
     path = tmp_path / "multabench-k32-xgb.json"
@@ -124,8 +124,8 @@ def test_a_removed_baseline_gives_no_rows(tmp_path):
     """TabFM is not reported: a complete cell of the current contract gives no rows."""
 
     import json
-    from icllm.evaluation.episode_baselines import PREPROCESSING_VERSION, TABFM_EXECUTION_VERSION
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.benchmark.episode_baselines import PREPROCESSING_VERSION, TABFM_EXECUTION_VERSION
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     predictions = [_prediction("e0", "mt-ok-f0"), _prediction("e1", "mt-ok-f0")]
     path = tmp_path / "multabench-k32-tabfm.json"

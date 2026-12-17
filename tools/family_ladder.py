@@ -1,7 +1,7 @@
 """The open-weight family ladders: Llama, OLMo, Gemma and Ministral on the k-mix-128 recipe.
 
 Each model gets the recipe of the headline Qwen3.5 runs
-(``configs/icllm/qwen35_scale_end_256k_kmix128.json``: the 256k k-mix-128
+(``configs/qwen35_scale_end_256k_kmix128.json``: the 256k k-mix-128
 corpus at the 32k budget, LoRA r=16 on attention and MLP, 256,000 steps, lr
 5e-5, the ``validation-kmix-4-32-e5`` pool). Only the weights, the LoRA module
 exclusion of the multimodal checkpoints and ``max_length`` change. The corpus
@@ -31,9 +31,9 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from icllm.config import ATTENTION_AND_MLP, MULTIMODAL_TOWERS
+from tabgym.config import ATTENTION_AND_MLP, MULTIMODAL_TOWERS
 
-TEMPLATE = Path("configs/icllm/qwen35_scale_end_256k_kmix128.json")
+TEMPLATE = Path("configs/qwen35_scale_end_256k_kmix128.json")
 AUDITS = Path("results/family-token-audit")
 QWEN_MAX_LENGTH = 35840
 
@@ -50,7 +50,7 @@ class Model:
 
     @property
     def config_path(self) -> Path:
-        return Path(f"configs/icllm/{self.config_stem}_scale_end_256k_kmix128.json")
+        return Path(f"configs/{self.config_stem}_scale_end_256k_kmix128.json")
 
     @property
     def run(self) -> str:
@@ -126,7 +126,7 @@ def config_for(model: Model, template: dict) -> dict:
             adapter["exclude_modules"] = MULTIMODAL_TOWERS
         config["adapter"] = adapter
     if model.family == "gemma":
-        # 40 of the 48 layers of Gemma 4 12B are sliding-window layers; see icllm/sliding_flex_attention.py.
+        # 40 of the 48 layers of Gemma 4 12B are sliding-window layers; see tabgym/sliding_flex_attention.py.
         config["sft"]["runtime"]["attn_implementation"] = "sdpa_sliding_flex"
     if model.family == "olmo":
         # 24 of the 32 layers of OLMo 3 7B are sliding-window layers. The kernel is 2.1x faster at 16k tokens.
@@ -163,7 +163,7 @@ def wsds_config_for(model: Model, template: dict) -> dict:
 
 
 def write_configs() -> None:
-    from icllm.training.job import TrainingJobConfig
+    from tabgym.post_training.job import TrainingJobConfig
 
     template = json.loads(TEMPLATE.read_text())
     for model in MODELS:
@@ -174,11 +174,11 @@ def write_configs() -> None:
 
 
 def write_wsds_configs() -> None:
-    from icllm.training.job import TrainingJobConfig
+    from tabgym.post_training.job import TrainingJobConfig
 
     template = json.loads(TEMPLATE.read_text())
     for model in (m for m in MODELS if m.slug in WSDS_MODELS):
-        path = Path(f"configs/icllm/{model.config_stem}_kmix128_nested_wsds.json")
+        path = Path(f"configs/{model.config_stem}_kmix128_nested_wsds.json")
         if path.exists():
             # A written config is the identity of a run that may be training; the template moves on.
             print(f"{path}: exists, kept")

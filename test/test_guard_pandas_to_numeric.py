@@ -5,7 +5,7 @@ import sys
 
 SCRIPT = """
 import pandas as pd
-from icllm.evaluation.episode_baselines import guard_pandas_to_numeric
+from tabgym.benchmark.episode_baselines import guard_pandas_to_numeric
 guard_pandas_to_numeric()
 try:
     pd.to_numeric(pd.Series(["9e0489621039826745bb4bced46ce356", None], dtype=object))

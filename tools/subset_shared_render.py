@@ -9,8 +9,8 @@ config's own manifests. It reads the rendered examples as a stream, so a large
 render does not need to fit in memory.
 
     python tools/subset_shared_render.py \\
-        --from configs/icllm/beyondarena_shared8_real_target_budget64k_k64.json \\
-        --to configs/icllm/beyondarena_shared4_real_target_budget64k_k64.json
+        --from configs/beyondarena_shared8_real_target_budget64k_k64.json \\
+        --to configs/beyondarena_shared4_real_target_budget64k_k64.json
 """
 
 from __future__ import annotations
@@ -30,13 +30,13 @@ def main() -> None:
 
     from dataclasses import replace
 
-    from icllm.artifacts import load_typed_json, write_json_atomic
-    from icllm.evaluation.budget_reuse import SUBSET_RECORD
-    from icllm.data.materialize import iter_source_episodes, materialize_source_episodes
-    from icllm.data.pipeline import MaterializationJobConfig
-    from icllm.ids import stable_seed
-    from icllm.manifests import TableSplitManifest
-    from icllm.training.materialize import (
+    from tabgym.artifacts import load_typed_json, write_json_atomic
+    from tabgym.benchmark.budget_reuse import SUBSET_RECORD
+    from tabgym.data.materialize import iter_source_episodes, materialize_source_episodes
+    from tabgym.data.pipeline import MaterializationJobConfig
+    from tabgym.ids import stable_seed
+    from tabgym.manifests import TableSplitManifest
+    from tabgym.post_training.materialize import (
         iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
     )
 
@@ -74,7 +74,7 @@ def main() -> None:
         rendering_contract_id=target.rendering.contract_id, shard_size=target.shard_size,
     )
     # The record lets budget_reuse copy predictions between the corpora of
-    # one family (icllm/evaluation/budget_reuse.py, SUBSET_RECORD).
+    # one family (tabgym/benchmark/budget_reuse.py, SUBSET_RECORD).
     write_json_atomic(Path(target.rendered_output_dir).parent / SUBSET_RECORD, {
         "source_episode_manifest_id": manifest.source_episode_manifest_id,
         "rendered_manifest_id": manifest.manifest_id,

@@ -1,8 +1,8 @@
 import json
 
-from icllm.evaluation.episode_baselines import completed_output_reason
-from icllm.evaluation.episode_llm import completed_payload
-from icllm.finished_index import build, finished_header, read_index, stub_payload
+from tabgym.benchmark.episode_baselines import completed_output_reason
+from tabgym.benchmark.episode_llm import completed_payload
+from tabgym.finished_index import build, finished_header, read_index, stub_payload
 
 
 class Episode:

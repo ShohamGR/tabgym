@@ -27,7 +27,7 @@ Usage:
   python tools/compose_classification_scale_ladder.py compose --output DIR --sizes 256000 --base classification-128k
 
 ``prepare --row-copy-cap 2`` keeps at most two tables per row-copy group, each
-with its own target name (``icllm/data/t4/row_dedup.py``). The frozen rungs up
+with its own target name (``tabgym/data/t4/row_dedup.py``). The frozen rungs up
 to 512k did not use it; about 6% of their tables are row copies.
 """
 
@@ -39,13 +39,13 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from icllm.artifacts import write_json_atomic
-from icllm.data.t4 import content_overlap as overlap_constants
-from icllm.ids import stable_id
-from icllm.manifests import TableRecord, TableSplitManifest
-from icllm.targets import TaskType
-from icllm.data.t4.select_corpus import build_overlap_index
-from icllm.training.materialize import (
+from tabgym.artifacts import write_json_atomic
+from tabgym.data.t4 import content_overlap as overlap_constants
+from tabgym.ids import stable_id
+from tabgym.manifests import TableRecord, TableSplitManifest
+from tabgym.targets import TaskType
+from tabgym.data.t4.select_corpus import build_overlap_index
+from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )
 from tools.compose_classification_scale_end import rendered_paths, _original_path, _table_id
@@ -113,7 +113,7 @@ def over_max_length(examples, max_length: int = TRAIN_MAX_LENGTH) -> dict[str, i
     """
 
     from transformers import AutoTokenizer
-    from icllm.prompting.prompt_format import build_prompt_formatter
+    from tabgym.prompting.prompt_format import build_prompt_formatter
     tokenizer = AutoTokenizer.from_pretrained(TRAIN_TOKENIZER[0], revision=TRAIN_TOKENIZER[1])
     formatters = [build_prompt_formatter("plain", tokenizer), build_prompt_formatter("chat", tokenizer)]
     over = {}
@@ -202,7 +202,7 @@ def cap_row_copies(ranked: list[dict], cap: int, workers: int) -> list[dict]:
     name is new to the group.
     """
 
-    from icllm.data.t4 import row_dedup
+    from tabgym.data.t4 import row_dedup
 
     _, _, fixed_targets = taken_tables()
     fixed = sorted(p for p in fixed_targets if Path(p).exists())
@@ -348,7 +348,7 @@ def prepare(output: Path, sizes: list[int], dry_run: bool, base_dir: Path = BASE
 
     if shards == 1:
         path = write_materialization(chosen, "")
-        how = f"run python do_icllm.py materialize --config {path}"
+        how = f"run tabgym materialize --config {path}"
     else:
         # Contiguous rank slices, so the reserve sits in the last shard and each
         # shard loads only its own slice of the table manifest.
@@ -459,7 +459,7 @@ def main() -> int:
             p.add_argument("--shards", type=int, default=1, help="independent render jobs")
             p.add_argument("--row-copy-cap", type=int, default=0,
                            help="keep at most this many tables per row-copy group, each with its own "
-                                "target name (icllm/data/t4/row_dedup.py); 0 keeps every copy")
+                                "target name (tabgym/data/t4/row_dedup.py); 0 keeps every copy")
             p.add_argument("--workers", type=int, default=32, help="processes that hash table rows")
         else:
             p.add_argument("--drop", type=Path, default=None,

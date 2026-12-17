@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from icllm.reporting.aggregate_suites import pool_suites
+from tabgym.leaderboard.aggregate_suites import pool_suites
 
 METRIC = {"binary": "roc_auc", "regression": "normalized_rmse"}
 

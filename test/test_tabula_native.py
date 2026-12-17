@@ -1,7 +1,7 @@
 
-from icllm.evaluation.tabula_native import TabulaFormatter, native_example, serialize_row
-from icllm.prompting.render import RenderingConfig, render_training_example
-from test.test_icllm_answer_only_loss import _episode
+from tabgym.benchmark.tabula_native import TabulaFormatter, native_example, serialize_row
+from tabgym.prompting.render import RenderingConfig, render_training_example
+from test.test_answer_only_loss import _episode
 
 
 def test_native_serializer_matches_rtfm_v2_conventions():

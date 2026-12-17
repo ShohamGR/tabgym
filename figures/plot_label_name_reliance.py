@@ -2,7 +2,7 @@
 
 Upstream ``mt-product-sentiment`` swaps the class names "Positive" and "No
 Sentiment" against the tweets (upstream data and MachineHack's code book), so in
-the predictions scored before ``icllm/data/label_corrections.py`` the class
+the predictions scored before ``tabgym/data/label_corrections.py`` the class
 names and the labeled support rows point in opposite directions. The
 correction renders the same episodes again with the right names, so every
 query has a swapped and a corrected prediction from the same model.
@@ -30,7 +30,7 @@ the two renders.
 
 from __future__ import annotations
 
-from icllm.artifacts import list_shards, open_shard_text
+from tabgym.artifacts import list_shards, open_shard_text
 
 import argparse
 import json

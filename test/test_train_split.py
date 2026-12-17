@@ -2,7 +2,7 @@
 
 import pytest
 
-from icllm.training import runner
+from tabgym.post_training import runner
 
 
 def test_no_split_without_the_variable(monkeypatch):

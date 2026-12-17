@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-CONFIGS = REPO / "configs/icllm"
+CONFIGS = REPO / "configs"
 SETS = 8
 SHOTS = (4, 8, 16, 32, 64, 128)
 #: Support sets per k of the reported shared-support arm:

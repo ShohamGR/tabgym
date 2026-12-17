@@ -1,10 +1,10 @@
-"""Tests of the CSV template (icllm.prompting.csv_template) and the code that reads its prompts."""
+"""Tests of the CSV template (tabgym.prompting.csv_template) and the code that reads its prompts."""
 
 import pytest
 
-from icllm.evaluation.vllm_scoring import split_query
-from icllm.prompting.csv_template import CSV_ANSWER, convert_natural_v2, is_csv_prompt
-from icllm.training.records import require_prompt_ending
+from tabgym.benchmark.vllm_scoring import split_query
+from tabgym.prompting.csv_template import CSV_ANSWER, convert_natural_v2, is_csv_prompt
+from tabgym.post_training.records import require_prompt_ending
 
 NATURAL = '''A tabular prediction task drawn from web tables.
 
@@ -87,7 +87,7 @@ def test_shared_prefix_split_is_before_the_query_line():
 
 
 def test_renderer_refuses_the_csv_template():
-    from icllm.prompting.render import RenderingConfig, render_training_example
+    from tabgym.prompting.render import RenderingConfig, render_training_example
 
     with pytest.raises(ValueError, match="tabgym-csv-v1"):
         render_training_example(None, None, RenderingConfig(template_version="tabgym-csv-v1"))

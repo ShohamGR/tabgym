@@ -139,11 +139,11 @@ def baseline_rows():
 @functools.cache
 def _baseline_rows():
 
-    from icllm.reporting.aggregate_suites import pool_multabench_binned
-    from icllm.reporting.explorer_data import (
-        combine, load_episode_baselines, load_icllm_aggregations, load_llmtabbench_baselines, resolve_full_multabench,
+    from tabgym.leaderboard.aggregate_suites import pool_multabench_binned
+    from tabgym.leaderboard.explorer_data import (
+        combine, load_episode_baselines, load_tabgym_aggregations, load_llmtabbench_baselines, resolve_full_multabench,
     )
-    from icllm.reporting.wide_tables import too_wide_datasets
+    from tabgym.leaderboard.wide_tables import too_wide_datasets
 
     groups: dict[str, list[Path]] = {}
     skipped = 0
@@ -160,12 +160,12 @@ def _baseline_rows():
         groups.setdefault("multabench-full" if match["corpus"] == "full" else match["suite"], []).append(path)
     frames = []
     for label, paths in groups.items():
-        rows = combine(load_episode_baselines(paths), load_llmtabbench_baselines([]), load_icllm_aggregations([]))
+        rows = combine(load_episode_baselines(paths), load_llmtabbench_baselines([]), load_tabgym_aggregations([]))
         rows["benchmark"] = [resolve_full_multabench(label, table) for table in rows["dataset"]]
         frames.append(rows)
     if not frames:
         raise SystemExit(f"no baseline cell in {SHARED_BASELINES}")
-    from icllm.evaluation.table_scales import rescale_normalized_rmse
+    from tabgym.benchmark.table_scales import rescale_normalized_rmse
 
     # RMSE over the table scale, as in the LLM rows of load_results.
     rows = pool_multabench_binned(prefer_tuned_gbdts(fit_rows(rescale_normalized_rmse(pd.concat(frames, ignore_index=True)))))

@@ -2,8 +2,8 @@ import pytest
 import torch
 from transformers.modeling_layers import GradientCheckpointingLayer
 
-from icllm.training import trl_trainers
-from icllm.training.trl_trainers import (
+from tabgym.post_training import trl_trainers
+from tabgym.post_training.trl_trainers import (
     CHECKPOINT_ABOVE_TOKENS_ENV,
     UNCHECKPOINTED_LAYER_TOKENS_ENV,
     selective_checkpointing,

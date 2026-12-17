@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from icllm.evaluation import episode_baselines as eb
-from icllm.evaluation.gbdt_portfolio_cv import PortfolioCVGBDT, inner_folds
+from tabgym.benchmark import episode_baselines as eb
+from tabgym.benchmark.gbdt_portfolio_cv import PortfolioCVGBDT, inner_folds
 
 SHALLOW = {"n_estimators": 10, "max_depth": 1, "learning_rate": 0.3, "min_child_weight": 0}
 DEEP = {"n_estimators": 50, "max_depth": 4, "learning_rate": 0.3, "min_child_weight": 0}

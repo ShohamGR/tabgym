@@ -2,8 +2,8 @@ from pathlib import Path
 
 import torch
 
-from icllm.training.job import TrainingJobConfig
-from icllm.training.runner import _weight_dtype
+from tabgym.post_training.job import TrainingJobConfig
+from tabgym.post_training.runner import _weight_dtype
 
 
 def _runtime(path):
@@ -11,11 +11,11 @@ def _runtime(path):
 
 
 def test_bf16_runs_keep_bfloat16_weights():
-    assert _weight_dtype(_runtime("configs/icllm/olmo3_7b_instruct_kmix128_nested_wsds.json")) is torch.bfloat16
+    assert _weight_dtype(_runtime("configs/olmo3_7b_instruct_kmix128_nested_wsds.json")) is torch.bfloat16
 
 
 def test_gemma_wsds_loads_float32_weights_under_autocast():
-    runtime = _runtime("configs/icllm/gemma4_12b_it_kmix128_nested_wsds.json")
+    runtime = _runtime("configs/gemma4_12b_it_kmix128_nested_wsds.json")
     assert runtime.bf16 and _weight_dtype(runtime) is torch.float32
 
 

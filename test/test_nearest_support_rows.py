@@ -2,11 +2,11 @@
 
 import pandas as pd
 
-from icllm.data.source_episodes import SourceEpisode
-from icllm.data.tables import NormalizedTable
-from icllm.evaluation.vllm_scoring import NEAREST_MARKER, QUERY_MARKER, split_query
-from icllm.prompting.render import RenderingConfig, nearest_support_order, render_training_example
-from icllm.targets import TaskType
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.data.tables import NormalizedTable
+from tabgym.benchmark.vllm_scoring import NEAREST_MARKER, QUERY_MARKER, split_query
+from tabgym.prompting.render import RenderingConfig, nearest_support_order, render_training_example
+from tabgym.targets import TaskType
 
 
 def _table_and_episode(query="r5"):

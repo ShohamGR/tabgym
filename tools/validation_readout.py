@@ -45,13 +45,13 @@ DEFAULT_READOUTS = ("expected_bin", "greedy")
 
 
 def _config(path: str):
-    from icllm.training.job import TrainingJobConfig
+    from tabgym.post_training.job import TrainingJobConfig
 
     return TrainingJobConfig.from_json(path)
 
 
 def _run_dir(config) -> Path:
-    from icllm.paths import resolve_artifact_path
+    from tabgym.paths import resolve_artifact_path
 
     return Path(resolve_artifact_path(config.output_dir))
 
@@ -78,8 +78,8 @@ def ensure_scoring_vllm(argv: list[str]) -> None:
 
     from importlib.metadata import PackageNotFoundError, version
 
-    from icllm.evaluation.engines import SCORING_VLLM_VERSION
-    from icllm.evaluation.episode_llm import scoring_python
+    from tabgym.benchmark.engines import SCORING_VLLM_VERSION
+    from tabgym.benchmark.episode_llm import scoring_python
 
     try:
         current = version("vllm").split("+")[0]
@@ -124,8 +124,8 @@ def validation_examples(config, all_tables: bool = False):
     ``task_eval_max_tables`` tables of each task type.
     """
 
-    from icllm.training.materialize import iter_rendered_examples, load_rendered_manifest
-    from icllm.training.runner import _runtime, monitoring_examples, select_task_types
+    from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
+    from tabgym.post_training.runner import _runtime, monitoring_examples, select_task_types
 
     manifest = load_rendered_manifest(config.eval_artifact_dir)
     examples = select_task_types(
@@ -141,13 +141,13 @@ def score(args) -> int:
 
     from importlib.metadata import version
 
-    from icllm.artifacts import read_json, write_json_atomic
-    from icllm.evaluation.job import evaluate_with_vllm, load_vllm_scorer
-    from icllm.evaluation.reference_pool import (
+    from tabgym.artifacts import read_json, write_json_atomic
+    from tabgym.benchmark.job import evaluate_with_vllm, load_vllm_scorer
+    from tabgym.benchmark.reference_pool import (
         load_reference_pool, rating_metrics, verify_pool_against_corpus,
     )
-    from icllm.evaluation.regression_decoding import RegressionDecoding
-    from icllm.prompting.prompt_format import build_prompt_formatter
+    from tabgym.benchmark.regression_decoding import RegressionDecoding
+    from tabgym.prompting.prompt_format import build_prompt_formatter
 
     config = _other_validation(_config(args.training_config), args)
     run_dir = _run_dir(config)

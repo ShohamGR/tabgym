@@ -4,8 +4,8 @@ import types
 
 import pandas as pd
 
-from icllm.data.t4.tables import load_packaged_table
-from icllm.evaluation.episode_baselines import episodes_match_table
+from tabgym.data.t4.tables import load_packaged_table
+from tabgym.benchmark.episode_baselines import episodes_match_table
 
 
 def _episode(query, support, labels):

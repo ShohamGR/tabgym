@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from icllm.data.t4.target_audit import (
+from tabgym.data.t4.target_audit import (
     LEAK_AUC, column_auc, eligible_columns, judge_prompt, summarize,
 )
 
@@ -68,7 +68,7 @@ def test_summary_reports_agreement_and_learnability(tmp_path):
 
 def test_arm_targets_follow_the_audit():
     import random
-    from icllm.data.t4.target_audit import ARMS, arm_targets
+    from tabgym.data.t4.target_audit import ARMS, arm_targets
 
     record = {"selected": "y", "columns": [
         {"column": "y", "auc": 0.8}, {"column": "leak", "auc": 1.0}, {"column": "coin", "auc": 0.5},

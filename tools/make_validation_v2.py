@@ -55,9 +55,9 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from icllm.artifacts import write_json_atomic  # noqa: E402
-from icllm.manifests import TableRecord, TableSplitManifest  # noqa: E402
-from icllm.targets import TaskType  # noqa: E402
+from tabgym.artifacts import write_json_atomic  # noqa: E402
+from tabgym.manifests import TableRecord, TableSplitManifest  # noqa: E402
+from tabgym.targets import TaskType  # noqa: E402
 from tools.compose_classification_scale_ladder import EVAL_FINGERPRINTS  # noqa: E402
 from tools.regression_target_tails import TAIL_CAP, tail_ratio  # noqa: E402
 
@@ -210,7 +210,7 @@ _OVERLAP = None
 def _overlap():
     global _OVERLAP
     if _OVERLAP is None:
-        from icllm.data.t4.select_corpus import build_overlap_index
+        from tabgym.data.t4.select_corpus import build_overlap_index
 
         missing = [str(p) for p in EVAL_FINGERPRINTS if not (REPO / p).exists()]
         if missing:
@@ -245,8 +245,8 @@ def check_table(item: dict) -> dict:
 
     import pandas as pd
 
-    from icllm.data.t4.select_corpus import BIN_COUNT, _fallback_target, inspect
-    from icllm.data.t4.tables import load_packaged_table
+    from tabgym.data.t4.select_corpus import BIN_COUNT, _fallback_target, inspect
+    from tabgym.data.t4.tables import load_packaged_table
 
     path, kind, task_type, target = item["path"], item["kind"], item["task_type"], item.get("target")
     for name in FALLBACK_ENV.values():
@@ -521,7 +521,7 @@ def report(work: Path, workers: int) -> None:
         "matches": len(matches), "matched_tables": matches,
         "checks": {
             "evaluation_overlap": {
-                "method": "schema hash and column sketches (icllm/data/t4/content_overlap.py)",
+                "method": "schema hash and column sketches (tabgym/data/t4/content_overlap.py)",
                 "fingerprint_files": {str(p): _digest(REPO / p) for p in EVAL_FINGERPRINTS},
                 "evaluation_column_sketches": _overlap().size,
                 "matches": sum("evaluation_overlap" in m["problems"] for m in matches)},

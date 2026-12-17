@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from figures.figure_paths import output_path  # noqa: E402
 from figures.paper_style import column_size, paper_fonts  # noqa: E402
-from icllm.evaluation.table_scales import table_scales  # noqa: E402
+from tabgym.benchmark.table_scales import table_scales  # noqa: E402
 
 NAME = "regression-mantissa-tail.png"
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "episode-llm"

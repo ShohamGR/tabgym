@@ -31,9 +31,9 @@ from figures.plot_elo_dotplot import rated_models
 from figures.plot_elo_vs_k import (
     ARM_ONLY_RATED, ARM_SEPARATOR, base_model, fold_arm, restore_full_support,
 )
-from icllm.reporting.aggregate_suites import pool_suites
-from icllm.reporting.masked_arm import drop_fully_masked
-from icllm.reporting.rating_table import elo_bootstrap, elo_table
+from tabgym.leaderboard.aggregate_suites import pool_suites
+from tabgym.leaderboard.masked_arm import drop_fully_masked
+from tabgym.leaderboard.rating_table import elo_bootstrap, elo_table
 from figures.plot_baseline_leaderboard import ELO_ANCHOR_MODELS, FULL_DATASET_MODEL
 
 BENCHMARK, ARM, SCOPE = "aggregate", "budget64k", "classification"

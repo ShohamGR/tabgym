@@ -7,8 +7,8 @@ import torch
 from torch.utils.checkpoint import checkpoint
 from transformers.modeling_layers import GradientCheckpointingLayer
 
-from icllm.training import trl_trainers
-from icllm.training.trl_trainers import TILED_MLP_TOKENS_ENV, tile_mlps
+from tabgym.post_training import trl_trainers
+from tabgym.post_training.trl_trainers import TILED_MLP_TOKENS_ENV, tile_mlps
 
 
 class CountingMLP(torch.nn.Module):

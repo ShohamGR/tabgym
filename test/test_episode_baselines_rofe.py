@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from icllm.evaluation import episode_baselines as eb
+from tabgym.benchmark import episode_baselines as eb
 
 
 def test_rofe_scores_width_and_geometry():

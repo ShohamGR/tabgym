@@ -1,8 +1,8 @@
 import json
 import pytest
 
-from icllm.data import label_guard
-from icllm.data.label_guard import ALLOW_ENV, corrected_prediction_rows, refuse_uncorrected_render, uncorrected_tables
+from tabgym.data import label_guard
+from tabgym.data.label_guard import ALLOW_ENV, corrected_prediction_rows, refuse_uncorrected_render, uncorrected_tables
 
 OLD = sorted(label_guard.UNCORRECTED_RENDER_MANIFEST_IDS)[0]
 

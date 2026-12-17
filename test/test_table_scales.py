@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from icllm.evaluation import table_scales
-from icllm.reporting.explorer_data import TIDY_COLUMNS
+from tabgym.benchmark import table_scales
+from tabgym.leaderboard.explorer_data import TIDY_COLUMNS
 
 
 def test_target_scale_prefers_iqr_then_std():
@@ -15,7 +15,7 @@ def test_target_scale_prefers_iqr_then_std():
 def _row(model, metric, value, dataset="st-x-f0"):
     return {"benchmark": "strable-budget64k", "task_type": "regression", "class_kind": "regression",
             "model": model, "dataset": dataset, "fold": None, "shot": 4, "seed": None,
-            "metric": metric, "value": value, "source": "icllm", "dataset_group": "st-x"}
+            "metric": metric, "value": value, "source": "tabgym", "dataset_group": "st-x"}
 
 
 def test_rescale_uses_table_rmse_over_table_scale(monkeypatch):

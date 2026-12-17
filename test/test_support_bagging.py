@@ -1,7 +1,7 @@
 """Support-subset bagging: chunking a long episode and averaging its chunk rows."""
 
-from icllm.data.source_episodes import SourceEpisode
-from icllm.evaluation.support_bagging import average_rows, chunk_episode
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.benchmark.support_bagging import average_rows, chunk_episode
 
 
 def _episode(n: int) -> SourceEpisode:
@@ -89,7 +89,7 @@ def test_geometric_combine_normalizes_the_mean_log_probability():
 def test_shard_tables_balances_chunk_counts_and_covers_every_table():
     from types import SimpleNamespace
 
-    from icllm.evaluation.support_bagging import shard_tables
+    from tabgym.benchmark.support_bagging import shard_tables
 
     sizes = {"a": 50, "b": 30, "c": 20, "d": 20, "e": 10}
     examples = [SimpleNamespace(source_episode=SimpleNamespace(table_id=t)) for t, n in sizes.items() for _ in range(n)]
@@ -100,7 +100,7 @@ def test_shard_tables_balances_chunk_counts_and_covers_every_table():
 
 
 def test_chunks_to_score_drops_parents_below_min_chunks():
-    from icllm.evaluation.support_bagging import chunks_to_score
+    from tabgym.benchmark.support_bagging import chunks_to_score
 
     bag = {"chunk_to_parent": {"a1": "a", "a2": "a", "b1": "b", "c1": "c", "c2": "c", "c3": "c"}}
     assert chunks_to_score(bag, 2) == {"a1", "a2", "c1", "c2", "c3"}
@@ -108,7 +108,7 @@ def test_chunks_to_score_drops_parents_below_min_chunks():
 
 
 def test_union_episode_holds_the_rows_of_the_first_chunks_in_parent_order():
-    from icllm.evaluation.support_bagging import union_episode
+    from tabgym.benchmark.support_bagging import union_episode
 
     parent = _episode(128)
     pieces = chunk_episode(parent, realized=128, chunk=32, stratified=True)

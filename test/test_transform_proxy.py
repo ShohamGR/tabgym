@@ -5,7 +5,7 @@ import math
 
 import pandas as pd
 
-from icllm.evaluation import transform_proxy as tp
+from tabgym.benchmark import transform_proxy as tp
 
 TABLE = "st-financial-management-f1"  # asinh target
 
@@ -43,7 +43,7 @@ def test_table_proxy_counts_the_corrected_rows():
 
 def test_apply_proxy_replaces_only_strable_rmse_rows():
     base = {"benchmark": "strable-budget64k", "task_type": "regression", "class_kind": "regression",
-            "model": "m", "fold": None, "shot": 4, "seed": None, "source": "icllm", "dataset_group": "g"}
+            "model": "m", "fold": None, "shot": 4, "seed": None, "source": "tabgym", "dataset_group": "g"}
     frame = pd.DataFrame([
         {**base, "dataset": TABLE, "metric": "rmse", "value": 1e7},
         {**base, "dataset": TABLE, "metric": tp.PROXY_METRIC, "value": 1.5},
@@ -54,7 +54,7 @@ def test_apply_proxy_replaces_only_strable_rmse_rows():
 
 
 def test_the_aggregation_loader_reads_the_sidecar(tmp_path):
-    from icllm.reporting.explorer_data import load_icllm_aggregations
+    from tabgym.leaderboard.explorer_data import load_tabgym_aggregations
 
     agg = tmp_path / "aggregation"
     agg.mkdir()
@@ -64,6 +64,6 @@ def test_the_aggregation_loader_reads_the_sidecar(tmp_path):
                            "metrics": {"rmse": 1e7}}]}))
     (agg / tp.SIDECAR_NAME).write_text(json.dumps({"rule": tp.RULE_VERSION,
                                                    "proxy_tables": {TABLE: {"rmse": 1.5, "corrected": 1, "rows": 2}}}))
-    frame = load_icllm_aggregations([agg / "aggregation.json", agg / tp.SIDECAR_NAME])
+    frame = load_tabgym_aggregations([agg / "aggregation.json", agg / tp.SIDECAR_NAME])
     values = dict(zip(frame["metric"], frame["value"]))
     assert values == {"rmse": 1e7, tp.PROXY_METRIC: 1.5}

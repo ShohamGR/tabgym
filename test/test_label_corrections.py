@@ -1,15 +1,15 @@
 import pandas as pd
 import pytest
 
-from icllm.data.label_corrections import (
+from tabgym.data.label_corrections import (
     _corrected_table,
     correct_episode,
     merge_episode_file,
     merged_aggregation,
 )
-from icllm.data.source_episodes import SourceEpisode
-from icllm.data.tables import NormalizedTable
-from icllm.targets import TaskType
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.data.tables import NormalizedTable
+from tabgym.targets import TaskType
 
 FAMILY = "mt-product-sentiment"
 CHOICES = ("Cannot Say", "Negative", "No Sentiment", "Positive")
@@ -99,7 +99,7 @@ def test_merge_episode_file_is_idempotent(tmp_path):
 def test_rename_baseline_labels_keeps_scores_and_is_idempotent(tmp_path):
     import json
 
-    from icllm.data.label_corrections import rename_baseline_labels
+    from tabgym.data.label_corrections import rename_baseline_labels
 
     path = tmp_path / "base.json"
     path.write_text(json.dumps({"predictions": [{

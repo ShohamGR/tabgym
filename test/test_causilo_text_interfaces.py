@@ -1,4 +1,4 @@
-"""`causilo-tile` and `causilo-case` in icllm/evaluation/episode_baselines.py, with stub caches."""
+"""`causilo-tile` and `causilo-case` in tabgym/benchmark/episode_baselines.py, with stub caches."""
 
 import sys
 from types import SimpleNamespace
@@ -9,9 +9,9 @@ import pytest
 
 pytest.importorskip("tile")
 
-from icllm.evaluation import episode_baselines as eb  # noqa: E402
-from icllm.evaluation import tile_features as tf  # noqa: E402
-from icllm.evaluation.case_features import CaseCache  # noqa: E402
+from tabgym.benchmark import episode_baselines as eb  # noqa: E402
+from tabgym.benchmark import tile_features as tf  # noqa: E402
+from tabgym.benchmark.case_features import CaseCache  # noqa: E402
 
 
 def table(text=True):

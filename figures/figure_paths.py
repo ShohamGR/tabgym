@@ -52,7 +52,7 @@ _SUITE_TOKEN = re.compile(r"(?:^|-)(" + "|".join((IMAGE_SUITE, *SUITES, AGGREGAT
 GROUPS: tuple[tuple[str, str, str], ...] = (
     ("baseline-leaderboard", "leaderboard", CROSS_SUITE),
     ("leaderboard_scaling_", "leaderboard-cache", LEGACY),
-    ("icllm_", "icllm-eval-slice", LEGACY),
+    ("tabgym_", "tabgym-eval-slice", LEGACY),
     ("elo-vs-k-", "elo-vs-k", CROSS_SUITE),
     ("auc-vs-k-", "elo-vs-k", CROSS_SUITE),
     ("llm-lead-", "elo-vs-k", CROSS_SUITE),

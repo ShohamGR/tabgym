@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from icllm.evaluation.episode_baselines import (
+from tabgym.benchmark.episode_baselines import (
     EXECUTION_CONTRACTS,
     NO_REALIZED_SUPPORT_MESSAGE,
     PREPROCESSING_VERSION,
@@ -109,8 +109,8 @@ def _prediction(episode_id, table_id, error=None):
 
 
 def test_a_realized_artifact_takes_the_suite_label_and_drops_tables_it_could_not_fit(tmp_path, monkeypatch):
-    from icllm.reporting import explorer_data
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard import explorer_data
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     monkeypatch.setattr(explorer_data, "REPORTED_BASELINE_SUPPORT", "realized")
 
@@ -131,8 +131,8 @@ def test_a_realized_artifact_takes_the_suite_label_and_drops_tables_it_could_not
 
 
 def test_a_realized_artifact_moves_its_cells_full_support_rows_to_their_own_label(tmp_path, monkeypatch):
-    from icllm.reporting import explorer_data
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard import explorer_data
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     monkeypatch.setattr(explorer_data, "REPORTED_BASELINE_SUPPORT", "realized")
 
@@ -155,7 +155,7 @@ def test_a_realized_artifact_moves_its_cells_full_support_rows_to_their_own_labe
 
 
 def test_a_realized_artifact_with_any_other_error_is_rejected(tmp_path):
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     predictions = [_prediction("e0", "ba-ok-s0"), _prediction("e1", "ba-ok-s0", error="boom")]
     path = tmp_path / "beyondarena-k32-xgb-realized.json"
@@ -164,7 +164,7 @@ def test_a_realized_artifact_with_any_other_error_is_rejected(tmp_path):
 
 
 def test_a_truncated_episodes_failure_drops_only_its_table(tmp_path):
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     # A support set cut from 4 rows to 2 can leave every feature constant,
     # which TabPFN v3 refuses; an untruncated failure still condemns the run.
@@ -182,7 +182,7 @@ def test_a_truncated_episodes_failure_drops_only_its_table(tmp_path):
 
 
 def test_by_default_full_support_is_reported_and_realized_is_its_own_label(tmp_path):
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     predictions = [_prediction("e0", "ba-churn-s0"), _prediction("e1", "ba-churn-s0")]
     realized = tmp_path / "beyondarena-k32-xgb-realized.json"
@@ -195,7 +195,7 @@ def test_by_default_full_support_is_reported_and_realized_is_its_own_label(tmp_p
 
 
 def test_realized_support_maps_label_corrected_episode_ids(tmp_path):
-    from icllm.evaluation.episode_baselines import load_realized_support
+    from tabgym.benchmark.episode_baselines import load_realized_support
 
     rendered = tmp_path / "k4" / "rendered"
     rendered.mkdir(parents=True)

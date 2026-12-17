@@ -7,7 +7,7 @@ pytest.importorskip("transformers")
 
 from transformers.integrations.sdpa_attention import sdpa_attention_forward  # noqa: E402
 
-import icllm.evaluation.fork_scoring as fork  # noqa: E402
+import tabgym.benchmark.fork_scoring as fork  # noqa: E402
 
 
 class _Layer(torch.nn.Module):

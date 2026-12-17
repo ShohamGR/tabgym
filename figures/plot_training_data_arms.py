@@ -3,7 +3,7 @@
 
 Seven 9B runs, each 1,000 episodes (one optimizer step each) and scored at the
 last step on the 64k renders. Five share the 1,000 T4 tables of the 1k rung and
-change only the target column (``icllm/data/t4/target_audit.py arms``): the
+change only the target column (``tabgym/data/t4/target_audit.py arms``): the
 TabuLa scorer's choice (the reference, which the ladder uses), a random
 eligible column, Gemini's choice, and the eligible column that a 5-fold XGBoost
 on the other columns predicts best or worst. Two take 340 tables in three
@@ -48,7 +48,7 @@ from figures.paper_style import SMALL, column_size, paper_fonts, text_size
 from figures.plot_elo_dotplot import GRID, INK, MUTED
 from figures.plot_elo_vs_k import ARM_SEPARATOR
 from tools.support_bagging_elo import ARM, paper_frame
-from icllm.reporting.rating_table import elo_bootstrap, protocol_scores
+from tabgym.leaderboard.rating_table import elo_bootstrap, protocol_scores
 from figures.plot_baseline_leaderboard import ELO_ANCHOR_MODELS
 
 SURFACE = "white"

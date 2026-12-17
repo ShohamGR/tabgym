@@ -14,7 +14,7 @@ runs scored. The table sidecar gives the paired difference of each
 full-finetune run from LoRA, pooled over k. The script takes the mean over the
 tables and k of a dataset, then the mean over the datasets. The 95% interval
 comes from a bootstrap over datasets. A positive difference means that the
-full-finetune run is better (``icllm.evaluation.utility.contrast``).
+full-finetune run is better (``tabgym.benchmark.utility.contrast``).
 
 Usage:
     python figures/plot_lora_vs_full_finetune.py
@@ -35,8 +35,8 @@ import pandas as pd
 from figures.figure_paths import figure_path
 from figures.legend_order import strongest_first
 from figures.paper_style import paper_fonts, text_size
-from icllm.data.label_guard import uncorrected_tables
-from icllm.evaluation.utility import contrast
+from tabgym.data.label_guard import uncorrected_tables
+from tabgym.benchmark.utility import contrast
 
 RUNS = Path("results/aggregations/scale-end-v1/runs")
 STEP = 16000

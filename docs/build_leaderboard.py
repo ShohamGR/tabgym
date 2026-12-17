@@ -2,7 +2,7 @@
 
     python docs/build_leaderboard.py
 
-The script reads `results/leaderboard/elo.csv` and writes
+The script reads `results/elo.csv` and writes
 `docs/static/data/leaderboard.js`. It uses only the standard library.
 """
 
@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "results" / "leaderboard" / "elo.csv"
+SOURCE = ROOT / "results" / "elo.csv"
 OUTPUT = ROOT / "docs" / "static" / "data" / "leaderboard.js"
 #: Groups of the CSV that the page does not show.
 HIDDEN_GROUPS = {"Full training split"}

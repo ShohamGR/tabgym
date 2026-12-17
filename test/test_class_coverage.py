@@ -96,8 +96,8 @@ def test_native_and_baseline_match_by_rows_across_corpus_identities(tmp_path, mo
 
 def test_old_split_metadata_requires_the_full_saved_episode_hash(tmp_path, monkeypatch):
     from dataclasses import replace
-    from icllm.data.source_episodes import SourceEpisode
-    import icllm.data.materialize as materialize
+    from tabgym.data.source_episodes import SourceEpisode
+    import tabgym.data.materialize as materialize
     from tools.class_coverage_analysis import source_metadata
 
     original = SourceEpisode.build(split_manifest_id="original-split", table_id="t", source_family_id="t",

@@ -5,16 +5,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from icllm.artifacts import write_json_atomic
-from icllm.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
-from icllm.data.source_episodes import SourceEpisode
-from icllm.evaluation import dataset_shards, job
-from icllm.evaluation.job import EvaluationJobConfig, run_evaluation_job, run_evaluation_shard
-from icllm.evaluation.predictions import iter_prediction_rows
-from icllm.targets import TaskType
-from icllm.training.job import TrainingJobConfig
-from icllm.training.materialize import materialize_rendered_examples
-from icllm.training.records import RenderedTrainingExample
+from tabgym.artifacts import write_json_atomic
+from tabgym.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.benchmark import dataset_shards, job
+from tabgym.benchmark.job import EvaluationJobConfig, run_evaluation_job, run_evaluation_shard
+from tabgym.benchmark.predictions import iter_prediction_rows
+from tabgym.targets import TaskType
+from tabgym.post_training.job import TrainingJobConfig
+from tabgym.post_training.materialize import materialize_rendered_examples
+from tabgym.post_training.records import RenderedTrainingExample
 
 
 def _episodes():
@@ -155,7 +155,7 @@ def test_part_file_skips_a_cut_line(tmp_path):
 
 def test_shared_support_sets_go_set_by_set():
     from types import SimpleNamespace as N
-    from icllm.evaluation.job import _scoring_order
+    from tabgym.benchmark.job import _scoring_order
 
     def ex(table, seed, n):
         return N(prompt="x" * n, source_episode=N(table_id=table, episode_seed=seed, task_type="classification"))
@@ -167,7 +167,7 @@ def test_shared_support_sets_go_set_by_set():
 
 def test_plain_corpus_keeps_the_length_order():
     from types import SimpleNamespace as N
-    from icllm.evaluation.job import _scoring_order
+    from tabgym.benchmark.job import _scoring_order
 
     examples = [N(prompt="x" * n, source_episode=N(table_id="t", episode_seed=s, task_type="classification"))
                 for s, n in ((1, 30), (2, 10), (3, 20))]

@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from icllm.training.run_claim import (
+from tabgym.post_training.run_claim import (
     RUN_CLAIM,
     RunClaim,
     RunOwnedElsewhere,
@@ -209,7 +209,7 @@ def test_release_stops_the_heartbeat_thread(tmp_path):
 
 
 def test_acquire_read_back_of_a_vanished_claim_is_a_refusal(tmp_path, monkeypatch):
-    from icllm.training import run_claim
+    from tabgym.post_training import run_claim
 
     calls = []
     real = run_claim.read_run_claim

@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from icllm.evaluation.episode_aggregate import NAME, aggregation_dir, scored_row
+from tabgym.benchmark.episode_aggregate import NAME, aggregation_dir, scored_row
 from pathlib import Path
 
 
@@ -42,7 +42,7 @@ def _render(directory, manifest):
 
 
 def test_a_render_recorded_under_the_cluster_project_root_resolves_here(tmp_path, monkeypatch):
-    from icllm.evaluation.episode_aggregate import local_render
+    from tabgym.benchmark.episode_aggregate import local_render
     monkeypatch.setenv("TABGYM_ARTIFACT_ROOT", str(tmp_path))
     _render(tmp_path / "suite" / "k32" / "rendered", {"manifest_id": "m1"})
     found = local_render("/rg/prj/user/tabgym-artifacts/suite/k32/rendered", "m1")
@@ -51,8 +51,8 @@ def test_a_render_recorded_under_the_cluster_project_root_resolves_here(tmp_path
 
 def test_the_corrected_render_replaces_an_uncorrected_render_at_its_path(tmp_path, monkeypatch):
     import pytest
-    from icllm.data.label_guard import UNCORRECTED_RENDER_MANIFEST_IDS
-    from icllm.evaluation.episode_aggregate import local_render
+    from tabgym.data.label_guard import UNCORRECTED_RENDER_MANIFEST_IDS
+    from tabgym.benchmark.episode_aggregate import local_render
     monkeypatch.setenv("TABGYM_ARTIFACT_ROOT", str(tmp_path))
     old = sorted(UNCORRECTED_RENDER_MANIFEST_IDS)[0]
     _render(tmp_path / "suite" / "k4" / "rendered",

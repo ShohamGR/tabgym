@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from icllm.evaluation import episode_baselines as eb
+from tabgym.benchmark import episode_baselines as eb
 
 
 def _table(n=200):

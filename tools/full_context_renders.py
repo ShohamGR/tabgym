@@ -15,7 +15,7 @@ with 2 draws (the draws of the full-context k=256 cells).
 
 `scan` writes `full-context/scan.json` in the artifact root: the cut tasks of
 each 64k cell. `write` writes the splits and the render configs
-(`configs/icllm/full_context/`) of those tasks and of the k=256 regression
+(`configs/full_context/`) of those tasks and of the k=256 regression
 tasks, in parts of 8 or 16 tasks, because one render is one process.
 `pending` prints the part configs whose render does not exist yet. `rest`
 writes the shared-support bins100 regression render of the tasks that the 64k
@@ -25,7 +25,7 @@ evaluation scores each task one time.
 
 from __future__ import annotations
 
-from icllm.artifacts import open_shard_text
+from tabgym.artifacts import open_shard_text
 
 import argparse
 import json
@@ -35,12 +35,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from icllm.data.hf_shared_release import SHOTS, SUITES, support_sets  # noqa: E402
-from icllm.manifests import TableSplitManifest  # noqa: E402
-from icllm.paths import resolve_artifact_path  # noqa: E402
+from tabgym.data.hf_shared_release import SHOTS, SUITES, support_sets  # noqa: E402
+from tabgym.manifests import TableSplitManifest  # noqa: E402
+from tabgym.paths import resolve_artifact_path  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-CONFIGS = REPO / "configs" / "icllm"
+CONFIGS = REPO / "configs"
 FULL_BUDGET = 262000
 #: The tokenizer that counts the full-context budget: the one that Qwen3.5 models score with.
 BUDGET_TOKENIZER = "Qwen/Qwen3.5-9B"
@@ -293,11 +293,11 @@ def rest(suite: str, k: int) -> Path:
     without the cut tasks and without the classification tasks. The episodes,
     the prompts and the episode ids are those of the 64k render.
     """
-    from icllm.artifacts import load_typed_json, write_json_atomic
-    from icllm.data.materialize import materialize_source_episodes
-    from icllm.data.pipeline import MaterializationJobConfig
-    from icllm.ids import stable_seed
-    from icllm.training.materialize import (
+    from tabgym.artifacts import load_typed_json, write_json_atomic
+    from tabgym.data.materialize import materialize_source_episodes
+    from tabgym.data.pipeline import MaterializationJobConfig
+    from tabgym.ids import stable_seed
+    from tabgym.post_training.materialize import (
         iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
     )
 

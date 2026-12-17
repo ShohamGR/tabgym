@@ -54,7 +54,7 @@ from figures.figure_paths import REPO, figure_path, output_path
 from figures.paper_style import paper_fonts, text_size
 from figures.plot_label_name_reliance import _end_labels
 from figures.plot_scale_ladder import MUTED, SURFACE, _finish, _style
-from icllm.data.label_corrections import LABEL_CORRECTIONS
+from tabgym.data.label_corrections import LABEL_CORRECTIONS
 
 SUITES = ("beyondarena", "strable", "multabench")
 SHOTS = (0, 4, 8, 16, 32, 64)
@@ -249,7 +249,7 @@ def elo(args) -> None:
     """
 
     import figures.plot_elo_vs_k as P
-    from icllm.reporting.rating_table import BENCHMARK_PROTOCOLS, elo_bootstrap, protocol_family
+    from tabgym.leaderboard.rating_table import BENCHMARK_PROTOCOLS, elo_bootstrap, protocol_family
     from tools.export_model_explorer import dataset_key, memorized_datasets
 
     frame = P.load_results(REPO / "results")

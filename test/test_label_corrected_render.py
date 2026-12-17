@@ -5,12 +5,12 @@ import json
 import pandas as pd
 import pytest
 
-from icllm.data.label_corrections import compose_corrected_render, correct_episode
-from icllm.data.source_episodes import SourceEpisode
-from icllm.data.tables import NormalizedTable
-from icllm.prompting.render import RenderingConfig, render_training_example
-from icllm.targets import TaskType
-from icllm.training.materialize import (
+from tabgym.data.label_corrections import compose_corrected_render, correct_episode
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.data.tables import NormalizedTable
+from tabgym.prompting.render import RenderingConfig, render_training_example
+from tabgym.targets import TaskType
+from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )
 

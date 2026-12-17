@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from icllm.evaluation import job
-from icllm.evaluation.job import _evaluate_resumably
+from tabgym.benchmark import job
+from tabgym.benchmark.job import _evaluate_resumably
 
 
 def _examples(counts):

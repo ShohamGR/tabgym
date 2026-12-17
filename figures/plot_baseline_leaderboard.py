@@ -39,8 +39,8 @@ from tools.audit_final_matrix import (
     SHOTS,
     load_results,
 )
-from icllm.evaluation.protocols import BENCHMARK_PROTOCOLS
-from icllm.reporting.rating_table import (
+from tabgym.benchmark.protocols import BENCHMARK_PROTOCOLS
+from tabgym.leaderboard.rating_table import (
     ALL_SHOTS, PLOT_BOOTSTRAP_REPLICATES, SCOPES as ELO_SCOPES, elo_table, elo_wide,
 )
 

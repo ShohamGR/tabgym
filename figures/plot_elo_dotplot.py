@@ -22,7 +22,7 @@ a standing rests on the scoring route. It is a side analysis; the reported
 figure is the protocol one.
 
 ``--bootstrap N`` adds a 95% interval per dot from a cluster bootstrap over
-datasets (``icllm.reporting.rating_table.EloBootstrap`` says what it covers).
+datasets (``tabgym.leaderboard.rating_table.EloBootstrap`` says what it covers).
 It refits the whole board N times, about 0.35 s a fit, so 500 replicates take
 a few minutes.
 
@@ -50,9 +50,9 @@ from tools.audit_final_matrix import LEADERBOARD_SHOTS, SHOTS, load_results
 from figures.figure_options import SHOW_INTERVALS
 from figures.legend_order import strongest_first
 from figures.figure_paths import output_path
-from icllm.evaluation.protocols import is_aggregate, protocol_description
-from icllm.reporting.aggregate_suites import pool_suites
-from icllm.reporting.rating_table import (
+from tabgym.benchmark.protocols import is_aggregate, protocol_description
+from tabgym.leaderboard.aggregate_suites import pool_suites
+from tabgym.leaderboard.rating_table import (
     ALL_SHOTS, PLOT_BOOTSTRAP_REPLICATES, elo_bootstrap, elo_table, elo_wide,
 )
 from figures.plot_baseline_leaderboard import (

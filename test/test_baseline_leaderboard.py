@@ -1,7 +1,7 @@
 import pandas as pd
 
 from tools.audit_final_matrix import SHOTS
-from icllm.reporting.explorer_data import TIDY_COLUMNS
+from tabgym.leaderboard.explorer_data import TIDY_COLUMNS
 import figures.plot_baseline_leaderboard as plot_baseline_leaderboard
 from figures.plot_baseline_leaderboard import (
     MODELS,

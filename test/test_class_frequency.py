@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from icllm.evaluation.class_frequency import frequency_log_loss
+from tabgym.benchmark.class_frequency import frequency_log_loss
 
 
 def prediction(gold, a, b):

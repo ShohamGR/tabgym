@@ -175,7 +175,7 @@ def pair_metrics(entries: dict, partner: str, weight: float) -> dict[str, dict]:
 def analyse() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Per-dataset scores of every pair, weight and set, and the error correlations with TabPFN v3.5."""
 
-    from icllm.data.text_tables import is_text_table
+    from tabgym.data.text_tables import is_text_table
 
     score_rows, corr_rows = [], []
     for suite in SUITES:

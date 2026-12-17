@@ -35,7 +35,7 @@ def test_strable_v2_cells_are_transform_named_points():
 
 
 def test_strable_v2_episode_dir_has_its_own_label():
-    from icllm.reporting.explorer_data import benchmark_from_episode_dir
+    from tabgym.leaderboard.explorer_data import benchmark_from_episode_dir
 
     assert benchmark_from_episode_dir(
         "/rg/x/strable-core-real-target-v2-budget64k/k16-5digit-qwen35-bins100/rendered") == "strable-real-target-v2-budget64k"

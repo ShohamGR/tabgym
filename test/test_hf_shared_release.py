@@ -1,7 +1,7 @@
 """The shared-support release takes the reported draw counts, the right renders and three versions."""
 from pathlib import Path
 
-from icllm.data import hf_shared_release as release
+from tabgym.data import hf_shared_release as release
 
 
 def test_reported_draw_counts():

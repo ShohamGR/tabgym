@@ -30,8 +30,8 @@ sys.path.insert(0, str(REPO))
 import numpy as np
 import pandas as pd
 
-from icllm.artifacts import write_json_atomic
-from icllm.paths import artifact_root, resolve_artifact_path
+from tabgym.artifacts import write_json_atomic
+from tabgym.paths import artifact_root, resolve_artifact_path
 from tools.class_frequency_robustness import read_predictions
 
 GROUPS = ("all", "all_classes_represented", "some_class_absent", "query_class_absent",
@@ -54,7 +54,7 @@ def local_artifact(path):
 @lru_cache(maxsize=3)
 def source_metadata(directory, recorded_split):
     from dataclasses import replace
-    from icllm.data.materialize import iter_source_episodes
+    from tabgym.data.materialize import iter_source_episodes
 
     result = {}
     for episode in iter_source_episodes(directory):
@@ -201,8 +201,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     from tools.export_model_explorer import dataset_key, memorized_datasets
-    from icllm.reporting.explorer_data import dataset_group_for
-    from icllm.data.cross_suite_duplicates import same_task_key
+    from tabgym.leaderboard.explorer_data import dataset_group_for
+    from tabgym.data.cross_suite_duplicates import same_task_key
 
     known = {key for keys in memorized_datasets().values() for key in keys}
     spec = json.loads(args.spec.read_text())

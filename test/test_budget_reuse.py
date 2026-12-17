@@ -5,20 +5,20 @@ from pathlib import Path
 
 import pytest
 
-from icllm.artifacts import write_json_atomic
-from icllm.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
-from icllm.data.source_episodes import SourceEpisode
-from icllm.evaluation.budget_reuse import (
+from tabgym.artifacts import write_json_atomic
+from tabgym.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.benchmark.budget_reuse import (
     PartialReuse,
     backfill_evaluation,
     budget64k_render,
 )
-from icllm.evaluation.job import EvaluationJobConfig, run_evaluation_job
-from icllm.evaluation.predictions import iter_prediction_rows
-from icllm.targets import TaskType
-from icllm.training.job import TrainingJobConfig
-from icllm.training.materialize import materialize_rendered_examples
-from icllm.training.records import RenderedTrainingExample
+from tabgym.benchmark.job import EvaluationJobConfig, run_evaluation_job
+from tabgym.benchmark.predictions import iter_prediction_rows
+from tabgym.targets import TaskType
+from tabgym.post_training.job import TrainingJobConfig
+from tabgym.post_training.materialize import materialize_rendered_examples
+from tabgym.post_training.records import RenderedTrainingExample
 
 
 def _episodes(split="split"):
@@ -232,8 +232,8 @@ def test_budget64k_render_names_the_twin(tmp_path):
 
 
 def test_budget_reuse_copies_nothing_between_plain_and_latent_renders(cells, tmp_path):
-    from icllm.evaluation.budget_reuse import matching_episodes, target_keys
-    from icllm.training.materialize import iter_rendered_examples, load_rendered_manifest
+    from tabgym.benchmark.budget_reuse import matching_episodes, target_keys
+    from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     source, _ = cells
     latent_render = tmp_path / "latent-budget64k" / "k4" / "rendered"
@@ -248,9 +248,9 @@ def test_budget_reuse_copies_nothing_between_plain_and_latent_renders(cells, tmp
 
 
 def test_budget_reuse_never_crosses_scorers(tmp_path):
-    from icllm.evaluation.budget_reuse import reusable_episode_records
-    from icllm.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
-    from icllm.training.materialize import iter_rendered_examples, load_rendered_manifest
+    from tabgym.benchmark.budget_reuse import reusable_episode_records
+    from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
+    from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     episodes = _episodes()
     render16 = tmp_path / "strable-core" / "k4" / "rendered"
@@ -293,9 +293,9 @@ def test_budget_reuse_never_crosses_scorers(tmp_path):
 
 
 def test_backfill_writes_no_64k_twin_of_a_diffusion_file(tmp_path):
-    from icllm.evaluation.budget_reuse import backfill_episode_file
-    from icllm.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
-    from icllm.training.materialize import iter_rendered_examples, load_rendered_manifest
+    from tabgym.benchmark.budget_reuse import backfill_episode_file
+    from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
+    from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     episodes = _episodes()
     render16 = tmp_path / "strable-core" / "k4" / "rendered"
@@ -334,7 +334,7 @@ def test_shared_support_subsets_of_one_corpus_reuse_each_other(cells, tmp_path, 
     record lets the shared4 cell copy the shared1 predictions; without it the
     manifests differ and the cell scores every episode."""
 
-    from icllm.evaluation.budget_reuse import SUBSET_RECORD
+    from tabgym.benchmark.budget_reuse import SUBSET_RECORD
 
     source16, _ = cells
     episodes = _episodes()
@@ -373,9 +373,9 @@ def test_shared_support_subsets_of_one_corpus_reuse_each_other(cells, tmp_path, 
 
 
 def test_episode_records_cross_engines_only_with_the_flag(tmp_path):
-    from icllm.evaluation.budget_reuse import reusable_episode_records
-    from icllm.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
-    from icllm.training.materialize import iter_rendered_examples, load_rendered_manifest
+    from tabgym.benchmark.budget_reuse import reusable_episode_records
+    from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
+    from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     episodes = _episodes()
     render64 = tmp_path / "strable-core-budget64k" / "k4" / "rendered"

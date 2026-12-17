@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from icllm.data.t4 import row_dedup
+from tabgym.data.t4 import row_dedup
 
 
 def _write(tmp_path, name, frame):

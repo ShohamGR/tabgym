@@ -22,7 +22,7 @@ has one joint Elo fit over every exported player at each k.
 
 The absolute Elo (``eloAbs``) is one fit per benchmark and split in which every
 (model, k) is a player and players meet across k
-(``icllm.reporting.rating_table.absolute_elo_bootstrap``). Its curves over k
+(``tabgym.leaderboard.rating_table.absolute_elo_bootstrap``). Its curves over k
 share one origin, so a rise means a gain against the whole board.
 
 BeyondArena and the aggregate also have one fit on the text tables only and
@@ -64,7 +64,7 @@ player keeps the truncated 64k rows for comparison. The page draws the 64k
 player like a prompt-card line, with the card kind ``budget64k``.
 The untruncated fits (``eloUntrunc``, ``eloAbsUntrunc``) leave out, for every
 player, each (table, k) game whose 64k prompts lost support rows
-(``drop_truncated``, list in ``icllm.reporting.truncated_prompts``); a regression
+(``drop_truncated``, list in ``tabgym.leaderboard.truncated_prompts``); a regression
 board also rates its answer-format players. ``truncGroups``
 names the datasets with a truncated table at each k, for the metric axis.
 The LLM + TabPFN v3.5 ensembles (``tools/explorer_ensemble.py``) have one
@@ -120,10 +120,10 @@ from tools.explorer_ensemble import PREFIX as ENSEMBLE_PREFIX, frame_at as ensem
 from tools.ensemble_controls import LLM_RUNS as CONTROL_LLMS, PARTNERS as ALL_PARTNERS, SOLO_PLAYERS
 from tools.ensemble_controls import frame_at as control_frame_at
 from figures.plot_elo_vs_k import ARM_SEPARATOR, base_model, fold_arm, restore_full_support
-from icllm.data.text_tables import is_text_table
-from icllm.evaluation.protocols import AGGREGATE, is_aggregate
-from icllm.reporting.aggregate_suites import AGGREGATE_SUITES, pool_suites
-from icllm.reporting.rating_table import absolute_elo_bootstrap, elo_bootstrap, elo_table, protocol_scores, subset_elo_tables
+from tabgym.data.text_tables import is_text_table
+from tabgym.benchmark.protocols import AGGREGATE, is_aggregate
+from tabgym.leaderboard.aggregate_suites import AGGREGATE_SUITES, pool_suites
+from tabgym.leaderboard.rating_table import absolute_elo_bootstrap, elo_bootstrap, elo_table, protocol_scores, subset_elo_tables
 from figures.plot_scale_ladder import ARM_RUNG_ALIASES
 from figures.plot_baseline_leaderboard import (
     API_MODELS, ELO_ANCHOR_MODELS, FULL_DATASET_MODEL, UNTRAINED_MODELS, display_name, scale_label, scale_size_of,
@@ -152,7 +152,7 @@ FULL_CONTEXT_LLM = re.compile(
     r"-budget256k-(?:cls|reg-p\d+|rest)$")
 #: Labels of the full-context cells of single tasks: ``-trunc[-pNN]`` holds the
 #: tasks whose 64k prompts lost support rows, ``-wide[-pNN]`` the too-wide
-#: datasets (``icllm.reporting.wide_tables``) with all k rows. Groups as in
+#: datasets (``tabgym.leaderboard.wide_tables``) with all k rows. Groups as in
 #: ``FULL_CONTEXT_LLM``.
 TRUNCATED_TASKS_LLM = re.compile(
     rf"^{_FULL_CONTEXT_SUITES}-shared\d+-(bins100-expected-)?real-target(-v2)?"
@@ -212,7 +212,7 @@ SPLIT_BENCHMARKS = ("beyondarena", AGGREGATE)
 #: ``mean`` and ``median`` are the regression constants: the support mean and
 #: the support median, which read no feature.
 #: The GBDTs tuned on each support set as TabSTAR tunes them (``<model>-opt``,
-#: ``icllm/evaluation/gbdt_inner_cv.py``). They have cells at k=256 only, and
+#: ``tabgym/benchmark/gbdt_inner_cv.py``). They have cells at k=256 only, and
 #: they are players of their own beside the default and few-shot-tuned GBDTs.
 OPT_GBDTS = ("xgb-opt", "light-opt", "cat-opt")
 BASELINES = ("majority", "mean", "median", "logreg", "realmlp", *GBDTS, *OPT_GBDTS, *FOUNDATIONS)
@@ -491,7 +491,7 @@ def board_rows(frame, benchmark):
     The pooled label also reads the rows of the too-wide tables of each suite
     (``restore_wide_full_k``)."""
 
-    from icllm.reporting.wide_tables import FULL_K_ARM, WIDE_FULL_K_SUFFIX
+    from tabgym.leaderboard.wide_tables import FULL_K_ARM, WIDE_FULL_K_SUFFIX
 
     labels = frame["benchmark"]
     wanted = {label for label in labels.dropna().unique()
@@ -557,7 +557,7 @@ def with_binned_multabench(frame):
     MulTaBench classification table, scored like the other multiclass tables by
     macro one-vs-rest ROC AUC. A model without binned cells keeps its native
     MulTaBench tables and plays fewer games. The paper's aggregate
-    (``icllm.reporting.aggregate_suites``) does not include the binned tables."""
+    (``tabgym.leaderboard.aggregate_suites``) does not include the binned tables."""
 
     labels = frame["benchmark"].astype(str)
     binned = labels.eq(BINNED) | labels.str.startswith(f"{BINNED}-")
@@ -1231,9 +1231,9 @@ def drop_truncated(frame):
     """``frame`` without the rows of each (table, k) whose 64k prompts lost support rows.
 
     Every player loses the same games, so the fit compares models only on prompts that
-    hold all k labeled rows (``icllm.reporting.truncated_prompts``)."""
+    hold all k labeled rows (``tabgym.leaderboard.truncated_prompts``)."""
 
-    from icllm.reporting.truncated_prompts import truncated_cells
+    from tabgym.leaderboard.truncated_prompts import truncated_cells
 
     cells = truncated_cells()
     shots = pd.to_numeric(frame["shot"], errors="coerce").fillna(-1).astype(int)
@@ -1246,8 +1246,8 @@ def drop_truncated(frame):
 def truncated_groups() -> dict[str, list[str]]:
     """``{k: [dataset groups]}``: the datasets with one or more truncated tables at k, for the page's metric axis."""
 
-    from icllm.reporting.explorer_data import dataset_group_for
-    from icllm.reporting.truncated_prompts import truncated_cells
+    from tabgym.leaderboard.explorer_data import dataset_group_for
+    from tabgym.leaderboard.truncated_prompts import truncated_cells
 
     groups: dict[str, set[str]] = {}
     for table, shot in truncated_cells():
@@ -1682,7 +1682,7 @@ def full_context_rows(frame, extra_dir=None, extra_models=()):
     cells of the same directory. Shared-support cells measure the
     same quantity as plain cells (cross-set ROC AUC, per-row log loss), so
     they enter the same fits. The too-wide datasets
-    (``icllm.reporting.wide_tables``) leave these rows, as they leave every
+    (``tabgym.leaderboard.wide_tables``) leave these rows, as they leave every
     fit at k=128: their 64k render gives the full k only at k <= 16.
 
     A ``-rest`` cell holds the tasks that the 64k budget did not cut. With the
@@ -1698,9 +1698,9 @@ def full_context_rows(frame, extra_dir=None, extra_models=()):
     import pandas as pd
 
     from tools.audit_final_matrix import prefer_tuned_gbdts
-    from icllm.reporting.aggregate_suites import pool_multabench_binned
-    from icllm.reporting.explorer_data import (
-        combine, load_episode_baselines, load_icllm_aggregations, load_llmtabbench_baselines,
+    from tabgym.leaderboard.aggregate_suites import pool_multabench_binned
+    from tabgym.leaderboard.explorer_data import (
+        combine, load_episode_baselines, load_tabgym_aggregations, load_llmtabbench_baselines,
         resolve_full_multabench,
     )
 
@@ -1712,7 +1712,7 @@ def full_context_rows(frame, extra_dir=None, extra_models=()):
     replaced = set(zip(frame.loc[full, "model"], frame.loc[full, "shot"], target))
     truncated = pd.Series([key in replaced for key in zip(frame["model"], frame["shot"], labels)],
                           index=frame.index)
-    from icllm.reporting.wide_tables import too_wide_datasets
+    from tabgym.leaderboard.wide_tables import too_wide_datasets
 
     wide = pd.Series([str(group) in too_wide_datasets(str(label)) for group, label in
                       zip(frame["dataset_group"], labels)], index=frame.index)
@@ -1742,7 +1742,7 @@ def full_context_rows(frame, extra_dir=None, extra_models=()):
         if SHARED_ONLY_DRAWS[task].get(int(cell["k"])) != int(cell["draws"]):
             continue
         label = "multabench-full" if cell["corpus"] == "full" else cell["suite"]
-        rows = combine(load_episode_baselines([path]), load_llmtabbench_baselines([]), load_icllm_aggregations([]))
+        rows = combine(load_episode_baselines([path]), load_llmtabbench_baselines([]), load_tabgym_aggregations([]))
         rows["benchmark"] = [resolve_full_multabench(label, table) for table in rows["dataset"]]
         baselines.append(rows)
     for path in paths:
@@ -1750,11 +1750,11 @@ def full_context_rows(frame, extra_dir=None, extra_models=()):
         corpus = part["corpus"] if part else path.name.split("-cls-k256-", 1)[0]
         if corpus not in FULL_CONTEXT_CORPORA:
             continue
-        rows = combine(load_episode_baselines([path]), load_llmtabbench_baselines([]), load_icllm_aggregations([]))
+        rows = combine(load_episode_baselines([path]), load_llmtabbench_baselines([]), load_tabgym_aggregations([]))
         rows["benchmark"] = [resolve_full_multabench(FULL_CONTEXT_CORPORA[corpus], table) for table in rows["dataset"]]
         baselines.append(rows)
     if baselines:
-        from icllm.evaluation.table_scales import rescale_normalized_rmse
+        from tabgym.benchmark.table_scales import rescale_normalized_rmse
 
         # The rows of load_results carry RMSE over the table scale; these rows
         # come from the files, so they get the same metric here.
@@ -1783,11 +1783,11 @@ def full_context_points(frame) -> list[str]:
 
     A point is a full-context result when each table that the model played at
     that k either kept all k support rows in its 64k prompts (not in
-    ``icllm.reporting.truncated_prompts``) or comes from a full-context cell
+    ``tabgym.leaderboard.truncated_prompts``) or comes from a full-context cell
     (``FULLCTX_ROW``). The fitted baselines always read all k rows and get no
     flag. The page marks these points."""
 
-    from icllm.reporting.truncated_prompts import truncated_cells
+    from tabgym.leaderboard.truncated_prompts import truncated_cells
 
     cut = truncated_cells()
     llm = frame["benchmark"].astype(str).str.contains("budget")

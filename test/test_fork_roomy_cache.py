@@ -1,4 +1,4 @@
-"""The key and value buffers with room of the fork scorer (icllm/evaluation/fork_scoring.py)."""
+"""The key and value buffers with room of the fork scorer (tabgym/benchmark/fork_scoring.py)."""
 
 import gc
 import weakref
@@ -10,7 +10,7 @@ pytest.importorskip("transformers")
 
 from transformers.cache_utils import DynamicCache, DynamicLayer  # noqa: E402
 
-from icllm.evaluation.fork_scoring import fork_cache, make_roomy  # noqa: E402
+from tabgym.benchmark.fork_scoring import fork_cache, make_roomy  # noqa: E402
 
 
 def _cache(tokens: int) -> DynamicCache:
@@ -78,7 +78,7 @@ def test_make_roomy_grows_a_buffer_that_is_too_small_and_keeps_the_states():
 
 
 def test_prefix_cache_runs_a_prefix_once_until_the_prefix_changes():
-    from icllm.evaluation.fork_scoring import ForkScorer
+    from tabgym.benchmark.fork_scoring import ForkScorer
 
     scorer = object.__new__(ForkScorer)
     scorer._held_prefix = None

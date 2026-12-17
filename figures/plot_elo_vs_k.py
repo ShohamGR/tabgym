@@ -14,7 +14,7 @@ puts Gemini's elicited probability vector on the same footing as a next-token
 distribution. It is a side analysis; the reported figure is the protocol one.
 
 ``--datasets text`` (or ``no-text``) fits BeyondArena on the datasets that
-upstream flags (or does not flag) ``has_text`` only (``icllm/data/text_tables.py``).
+upstream flags (or does not flag) ``has_text`` only (``tabgym/data/text_tables.py``).
 With ``--benchmark aggregate``, text is those BeyondArena datasets plus every
 STRABLE and MulTaBench dataset, the two text suites. The fit is then a separate
 fit, so compare a model with the baselines inside one figure, not one Elo
@@ -40,7 +40,7 @@ from tools.audit_final_matrix import LEADERBOARD_SHOTS, load_results
 from figures.figure_options import SHOW_INTERVALS, SHOW_MARKERS, marker
 from figures.legend_order import column_major, strongest_first
 from figures.figure_paths import output_path
-from icllm.data.text_tables import beyondarena_text_datasets, is_text_table
+from tabgym.data.text_tables import beyondarena_text_datasets, is_text_table
 from figures.paper_style import column_size, paper_fonts
 from figures.plot_elo_dotplot import (
     FOUNDATIONS, GBDTS, GRID, INK, MUTED, QWEN_128K_MODEL,
@@ -48,12 +48,12 @@ from figures.plot_elo_dotplot import (
     QWEN_CHAT_128K_MODEL, QWEN_CHAT_256K_MODEL, SURFACE,
     effective_anchors, group_of, metric_phrase_for, rated_models, short_name,
 )
-from icllm.evaluation.protocols import (
+from tabgym.benchmark.protocols import (
     AGGREGATE, AGGREGATE_SUITES, BENCHMARK_PROTOCOLS, is_aggregate, protocol_description, protocol_family,
 )
-from icllm.reporting.aggregate_suites import POOLED_CAPTION, pool_suites
-from icllm.reporting.masked_arm import drop_fully_masked
-from icllm.reporting.rating_table import PLOT_BOOTSTRAP_REPLICATES, elo_table
+from tabgym.leaderboard.aggregate_suites import POOLED_CAPTION, pool_suites
+from tabgym.leaderboard.masked_arm import drop_fully_masked
+from tabgym.leaderboard.rating_table import PLOT_BOOTSTRAP_REPLICATES, elo_table
 from figures.plot_baseline_leaderboard import (
     API_MODELS, BASE_MODEL, COLORS, ELO_ANCHOR_MODELS, ELO_BENCHMARK_TITLES, FULL_DATASET_MODEL, GEMINI38_ELICITED_MODEL, JEV_NATIVE_MODEL,
     QWEN_CHAT_BASE_MODEL, QWEN_KMIX128_256K_MODEL, UNTRAINED_MODELS, display_name, drawable,
@@ -245,7 +245,7 @@ def restore_full_support(frame: pd.DataFrame, benchmark: str) -> pd.DataFrame:
     ``<benchmark>-full-support``). A 64k-budget LLM point sees nearly every
     support row, so its opponents are the baselines fitted on all of them."""
 
-    from icllm.reporting.explorer_data import FULL_SUPPORT_LABEL_SUFFIX
+    from tabgym.leaderboard.explorer_data import FULL_SUPPORT_LABEL_SUFFIX
 
     frame = restore_wide_full_k(frame, benchmark)
     full = frame["benchmark"].eq(f"{benchmark}{FULL_SUPPORT_LABEL_SUFFIX}")
@@ -269,7 +269,7 @@ def restore_wide_full_k(frame: pd.DataFrame, benchmark: str) -> pd.DataFrame:
     (model, shot) cell joins only where the pooled label already has it, as in
     ``pool_suites``."""
 
-    from icllm.reporting.wide_tables import FULL_K_ARM, WIDE_FULL_K_SUFFIX
+    from tabgym.leaderboard.wide_tables import FULL_K_ARM, WIDE_FULL_K_SUFFIX
 
     targets = {WIDE_FULL_K_SUFFIX: "", f"{FULL_K_ARM}{WIDE_FULL_K_SUFFIX}": FULL_K_ARM}
     if not is_aggregate(benchmark):
@@ -298,7 +298,7 @@ def restore_wide_full_k(frame: pd.DataFrame, benchmark: str) -> pd.DataFrame:
 def realized_support_caption(frame: pd.DataFrame, benchmark: str) -> str:
     """How the reported fit's baselines were scored, and the cells still on full support."""
 
-    from icllm.reporting.explorer_data import FULL_SUPPORT_LABEL_SUFFIX, REPORTED_BASELINE_SUPPORT
+    from tabgym.leaderboard.explorer_data import FULL_SUPPORT_LABEL_SUFFIX, REPORTED_BASELINE_SUPPORT
 
     if REPORTED_BASELINE_SUPPORT == "full":
         return " Baselines are fitted on all k support rows."
@@ -342,7 +342,7 @@ def realized_support_note(results: Path, benchmark: str) -> str:
     """Mean support rows the 16,384-token render keeps at k=16 and 32, the points
     a continuing arm's line takes from the main render, on the reported datasets."""
 
-    from icllm.reporting.wide_tables import too_wide_datasets
+    from tabgym.leaderboard.wide_tables import too_wide_datasets
 
     path = results / "realized_support_by_dataset.csv"
     if not path.exists():
@@ -815,12 +815,12 @@ def main() -> int:
                "other figures; a model missing a k has no point there."
                + (POOLED_CAPTION if is_aggregate(args.benchmark) else "")
                + (f" Datasets: only the BeyondArena datasets that upstream flags has_text "
-                  f"({', '.join(sorted(beyondarena_text_datasets()))}; icllm/data/text_tables.py)"
+                  f"({', '.join(sorted(beyondarena_text_datasets()))}; tabgym/data/text_tables.py)"
                   + (", and every STRABLE and MulTaBench dataset" if is_aggregate(args.benchmark) else "")
                   + "; a separate fit from the full-suite figure."
                   if args.datasets == "text" else
                   f" Datasets: every BeyondArena dataset except the {len(beyondarena_text_datasets())} that upstream "
-                  "flags has_text (icllm/data/text_tables.py); a separate fit from the full-suite figure."
+                  "flags has_text (tabgym/data/text_tables.py); a separate fit from the full-suite figure."
                   if args.datasets == "no-text" else "")
                + (f" Drawn: the {TOP_LINES} tabular baselines and the {TOP_LINES} LLMs with the "
                   f"highest Elo at k={SELECTION_SHOT} (a model without a k={SELECTION_SHOT} point takes its Elo "

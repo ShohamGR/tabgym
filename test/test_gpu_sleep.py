@@ -1,10 +1,10 @@
-"""Sleep mode of a vLLM scorer (icllm/evaluation/gpu_sleep.py) with a fake engine."""
+"""Sleep mode of a vLLM scorer (tabgym/benchmark/gpu_sleep.py) with a fake engine."""
 import threading
 import time
 from pathlib import Path
 
-from icllm import safe_stop
-from icllm.evaluation import gpu_sleep
+from tabgym import safe_stop
+from tabgym.benchmark import gpu_sleep
 
 
 class FakeLLM:

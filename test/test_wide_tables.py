@@ -7,7 +7,7 @@ import csv
 import pandas as pd
 
 from figures.plot_elo_vs_k import restore_full_support
-from icllm.reporting.wide_tables import (
+from tabgym.leaderboard.wide_tables import (
     build_full_k, build_too_wide, drop_too_wide, full_k_shots, too_wide_datasets,
 )
 
@@ -48,7 +48,7 @@ def test_vendored_list_covers_the_zero_support_tables():
 def test_arms_share_their_suites_list_and_unknown_labels_keep_everything():
     assert too_wide_datasets("beyondarena-budget64k") == too_wide_datasets("beyondarena")
     assert too_wide_datasets("beyondarena-structural") == too_wide_datasets("beyondarena")
-    assert too_wide_datasets("icllm-internal") == frozenset()
+    assert too_wide_datasets("tabgym-internal") == frozenset()
 
 
 def test_drop_removes_every_model_and_shot_on_the_dataset():

@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from icllm.evaluation import episode_baselines as eb
+from tabgym.benchmark import episode_baselines as eb
 
 
 class _FakeModel:

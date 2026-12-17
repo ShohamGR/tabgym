@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from icllm.evaluation.episode_baselines import (
+from tabgym.benchmark.episode_baselines import (
     EXECUTION_CONTRACTS,
     TEXT_EMBEDDED_MODELS,
     build_model,

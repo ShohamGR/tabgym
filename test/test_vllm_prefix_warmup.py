@@ -1,7 +1,7 @@
 """VllmScorer scores one request of each shared-prefix group first when TABGYM_VLLM_PREFIX_WARMUP=1."""
 
-from icllm.evaluation import vllm_scoring
-from icllm.evaluation.vllm_scoring import PREFIX_KEY_TOKENS, VllmScorer, prefix_groups
+from tabgym.benchmark import vllm_scoring
+from tabgym.benchmark.vllm_scoring import PREFIX_KEY_TOKENS, VllmScorer, prefix_groups
 
 
 def _prompts():

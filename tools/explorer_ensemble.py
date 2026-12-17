@@ -29,7 +29,7 @@ sampled again after the label fix and have none, so they read the
 The other TabPFN v3.5 predictions are the cells that ``load_results`` reads
 (``one_file_per_cell``). The product-sentiment episodes of the core MulTaBench
 cells use the label-corrected LLM predictions
-(``icllm.data.label_corrections``), as the committed scores do.
+(``tabgym.data.label_corrections``), as the committed scores do.
 
 ``frame_at`` refuses to give rows if the LLM alone (w=1) does not give the
 LLM's committed protocol metric on every table.
@@ -47,7 +47,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from tools.audit_final_matrix import one_file_per_cell
-from icllm.data.label_corrections import correction_output_dir
+from tabgym.data.label_corrections import correction_output_dir
 
 ROOT = Path(os.environ.get("TABGYM_ARTIFACT_ROOT", Path.home() / "tabgym-artifacts"))
 INPUTS = ROOT / "ensemble-inputs"
@@ -198,7 +198,7 @@ def _llm(run: str, label: str, k: int, benchmark: str) -> tuple[dict, ...]:
 
 
 def _table_metrics(rows, tabpfn, weight):
-    """{table_id: {"roc_auc": ..., "log_loss": ...}}, as icllm.evaluation.aggregate scores them.
+    """{table_id: {"roc_auc": ..., "log_loss": ...}}, as tabgym.benchmark.aggregate scores them.
 
     A multiclass table's macro one-vs-rest AUC is filed as ``roc_auc``, as
     ``load_results`` files it."""
@@ -238,7 +238,7 @@ def frame_at(frame: pd.DataFrame, weight: float, ensembles: dict | None = None) 
     stand-ins apply unchanged. Only ``roc_auc`` and ``log_loss`` rows are given:
     the protocol metrics of every suite."""
 
-    from icllm.reporting.aggregate_suites import pool_multabench_binned
+    from tabgym.leaderboard.aggregate_suites import pool_multabench_binned
 
     ensembles = available() if ensembles is None else ensembles
     parts = []

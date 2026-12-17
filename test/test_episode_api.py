@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from icllm.evaluation import episode_api
-from icllm.evaluation.episode_api import (
+from tabgym.benchmark import episode_api
+from tabgym.benchmark.episode_api import (
     parse_probability_vector,
     probability_prompt,
     request_probabilities,

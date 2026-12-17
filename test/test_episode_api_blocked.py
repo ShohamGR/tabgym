@@ -1,5 +1,5 @@
 import pytest
-from icllm.evaluation.episode_api import BlockedPrompt, _response_text
+from tabgym.benchmark.episode_api import BlockedPrompt, _response_text
 
 def test_block_reason_raises_blocked_prompt():
     payload = {"promptFeedback": {"blockReason": "PROHIBITED_CONTENT"}}

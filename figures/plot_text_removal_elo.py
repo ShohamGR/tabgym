@@ -30,7 +30,7 @@ from tools.audit_final_matrix import load_results
 from figures.figure_paths import figure_path
 from figures.legend_order import ordered_legend, strongest_first
 from figures.paper_style import paper_fonts, text_size
-from icllm.reporting.rating_table import PLOT_BOOTSTRAP_REPLICATES, elo_bootstrap
+from tabgym.leaderboard.rating_table import PLOT_BOOTSTRAP_REPLICATES, elo_bootstrap
 from figures.plot_baseline_leaderboard import ELO_ANCHOR_MODELS, models_for
 
 #: run -> (finetuned model, untrained model, benchmark suffix, support sizes, file tag)

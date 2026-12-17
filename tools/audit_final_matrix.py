@@ -11,13 +11,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-from icllm.artifacts import write_json_atomic
-from icllm.ids import stable_id
-from icllm.reporting.wide_tables import drop_too_wide
-from icllm.reporting.explorer_data import (
+from tabgym.artifacts import write_json_atomic
+from tabgym.ids import stable_id
+from tabgym.leaderboard.wide_tables import drop_too_wide
+from tabgym.leaderboard.explorer_data import (
     combine,
     load_episode_baselines,
-    load_icllm_aggregations,
+    load_tabgym_aggregations,
     load_llmtabbench_baselines,
 )
 
@@ -296,7 +296,7 @@ def one_file_per_cell(paths: list[Path]) -> list[Path]:
     The copy holding the current execution contract wins, then the newest.
     """
 
-    from icllm.evaluation.episode_baselines import EXECUTION_CONTRACTS
+    from tabgym.benchmark.episode_baselines import EXECUTION_CONTRACTS
 
     def rank(path: Path):
         current = 0
@@ -360,7 +360,7 @@ def prefer_tuned_gbdts(frame):
     """Put each tuned GBDT cell in the place of its default cell.
 
     ``xgb-tuned``, ``light-tuned`` and ``cat-tuned`` use the few-shot settings in
-    ``icllm/evaluation/gbdt_fewshot_params.json``, chosen per task type. They
+    ``tabgym/benchmark/gbdt_fewshot_params.json``, chosen per task type. They
     exist on the plain suites only. In each (benchmark, shot, GBDT, task type)
     cell that has a tuned result, this removes the rows of the default model and
     gives the tuned rows the default name. A cell with no tuned result keeps the
@@ -445,7 +445,7 @@ def load_results(root: Path, *, include_too_wide: bool = False, transform_proxy:
     coverage evidence nor leaderboard input.
 
     Datasets too wide for a 4-shot prompt under the 16k budget are dropped
-    unless ``include_too_wide`` is set (``icllm.reporting.wide_tables``), except
+    unless ``include_too_wide`` is set (``tabgym.leaderboard.wide_tables``), except
     at the shots where the 64k render gives them the full k: there the 64k LLM
     cells stay and the fitted baselines move to ``<suite>-wide-full-k``.
     The tuned GBDTs take the place of the default GBDTs (``prefer_tuned_gbdts``).
@@ -455,12 +455,12 @@ def load_results(root: Path, *, include_too_wide: bool = False, transform_proxy:
     (``pool_multabench_binned``). The 16k cells in ``BUDGET64K_STAND_INS`` also
     count as 64k cells (``budget64k_stand_ins``). The normalized RMSE of a
     regression table is its RMSE over one scale per task
-    (``icllm.evaluation.table_scales``), not the per-row value the cells store.
+    (``tabgym.benchmark.table_scales``), not the per-row value the cells store.
     With ``transform_proxy``, each STRABLE table reports its RMSE under the
-    transform proxy (``icllm.evaluation.transform_proxy``) in place of the RMSE
+    transform proxy (``tabgym.benchmark.transform_proxy``) in place of the RMSE
     as scored.
     A classification task has rows only at the shots that are not below its
-    number of classes (``icllm.reporting.class_count_rule``), unless
+    number of classes (``tabgym.leaderboard.class_count_rule``), unless
     ``shots_cover_classes`` is off.
     """
     sources = _result_files(root)
@@ -487,7 +487,7 @@ def _shared_baselines(frame, include_too_wide: bool, shots_cover_classes: bool =
 
         frame = with_shared_baselines(frame)
     if shots_cover_classes:
-        from icllm.reporting.class_count_rule import drop_fewer_shots_than_classes
+        from tabgym.leaderboard.class_count_rule import drop_fewer_shots_than_classes
 
         frame, _ = drop_fewer_shots_than_classes(frame)
     return frame
@@ -561,7 +561,7 @@ def drop_double_episode_rows(frame):
         return frame
     source = frame["source"].astype(str)
     files = frame[source.eq("episode-baseline").to_numpy()]
-    copies = source.eq("icllm").to_numpy() & frame["model"].isin(files["model"].unique()).to_numpy()
+    copies = source.eq("tabgym").to_numpy() & frame["model"].isin(files["model"].unique()).to_numpy()
     if not copies.any():
         return frame
     key = ["model", "benchmark", "shot", "dataset", "fold", "seed", "metric"]
@@ -602,14 +602,14 @@ def _read_result_files(episodes, llmtabbench, aggregations, parallel: bool = Fal
         return drop_double_episode_rows(combine(
             load_episode_baselines(episodes),
             load_llmtabbench_baselines(llmtabbench),
-            load_icllm_aggregations(aggregations),
+            load_tabgym_aggregations(aggregations),
         ))
     import multiprocessing
 
     pool = multiprocessing.get_context("fork").Pool(1)
     pending = pool.apply_async(load_episode_baselines, (episodes,))
     pool.close()
-    rest = (load_llmtabbench_baselines(llmtabbench), load_icllm_aggregations(aggregations))
+    rest = (load_llmtabbench_baselines(llmtabbench), load_tabgym_aggregations(aggregations))
     try:
         baselines = pending.get()
     except Exception:
@@ -622,10 +622,10 @@ def _finish_results(frame, paths, include_too_wide: bool, transform_proxy: bool)
     """``frame`` under the rules of ``load_results``, also written to the cache."""
 
     cache = _load_results_cache_path(paths, include_too_wide, transform_proxy)
-    from icllm.evaluation.table_scales import rescale_normalized_rmse
+    from tabgym.benchmark.table_scales import rescale_normalized_rmse
 
     if transform_proxy:
-        from icllm.evaluation.transform_proxy import apply_proxy
+        from tabgym.benchmark.transform_proxy import apply_proxy
 
         frame = apply_proxy(frame)
     frame = rescale_normalized_rmse(frame)
@@ -634,7 +634,7 @@ def _finish_results(frame, paths, include_too_wide: bool, transform_proxy: bool)
         frame, _ = drop_too_wide(frame, fitted=FITTED_BASELINES)
     import pandas as pd
 
-    from icllm.reporting.aggregate_suites import pooled_multabench_rows
+    from tabgym.leaderboard.aggregate_suites import pooled_multabench_rows
 
     # One join for the rows of both rules: each join copies the whole frame. The
     # pooled rows read only MulTaBench labels, which the stand-in rows do not have.
@@ -683,12 +683,12 @@ def _prune_load_results_cache(directory: Path) -> None:
 
 
 #: The modules whose code decides what load_results returns.
-_LOADER_SOURCES = ("tools/audit_final_matrix.py", "icllm/reporting/explorer_data.py",
-                   "icllm/reporting/wide_tables.py", "icllm/data/reference/too_wide_datasets.json", "icllm/evaluation/episode_baselines.py",
-                   "icllm/evaluation/protocols.py", "icllm/reporting/aggregate_suites.py",
-                   "icllm/evaluation/table_scales.py", "icllm/data/reference/regression_table_scales.json",
-                   "icllm/evaluation/transform_proxy.py", "icllm/data/reference/strable_target_ranges.json",
-                   "icllm/data/reference/STRABLE_target_transforms.json")
+_LOADER_SOURCES = ("tools/audit_final_matrix.py", "tabgym/leaderboard/explorer_data.py",
+                   "tabgym/leaderboard/wide_tables.py", "tabgym/data/reference/too_wide_datasets.json", "tabgym/benchmark/episode_baselines.py",
+                   "tabgym/benchmark/protocols.py", "tabgym/leaderboard/aggregate_suites.py",
+                   "tabgym/benchmark/table_scales.py", "tabgym/data/reference/regression_table_scales.json",
+                   "tabgym/benchmark/transform_proxy.py", "tabgym/data/reference/strable_target_ranges.json",
+                   "tabgym/data/reference/STRABLE_target_transforms.json")
 
 
 def _load_results_cache_path(paths, include_too_wide: bool, transform_proxy: bool = False) -> Path | None:
@@ -717,7 +717,7 @@ def _load_results_cache_path(paths, include_too_wide: bool, transform_proxy: boo
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default="results")
-    parser.add_argument("--coverage", default="configs/icllm/benchmark_coverage.json")
+    parser.add_argument("--coverage", default="configs/benchmark_coverage.json")
     parser.add_argument(
         "--beyondarena-manifest",
         default="results/corpora/beyondarena-core/manifest.json",

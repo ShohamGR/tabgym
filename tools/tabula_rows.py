@@ -3,8 +3,8 @@ context, the support-class-prior (majority baseline) prediction elsewhere."""
 import json
 from pathlib import Path
 import pandas as pd
-from icllm.evaluation.predictions import load_prediction_manifest, iter_prediction_rows
-from icllm.reporting.explorer_data import _baseline_rows_for_path
+from tabgym.benchmark.predictions import load_prediction_manifest, iter_prediction_rows
+from tabgym.leaderboard.explorer_data import _baseline_rows_for_path
 
 ROOT = Path.home() / "tabgym-artifacts/sft-evidence-v1/baselines/tabula"
 KEEP = ("episode_id", "table_id", "task_type", "gold", "prediction", "probabilities", "support_size")

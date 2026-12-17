@@ -7,9 +7,9 @@ the baselines lose exactly the same values on exactly the same episodes.
 
 import pandas as pd
 
-from icllm.data.source_episodes import SourceEpisode
-from icllm.data.tables import NormalizedTable
-from icllm.evaluation.episode_baselines import (
+from tabgym.data.source_episodes import SourceEpisode
+from tabgym.data.tables import NormalizedTable
+from tabgym.benchmark.episode_baselines import (
     MASKED_PREPROCESSING_VERSION,
     PREPROCESSING_VERSION,
     TEXT_MASKED_PREPROCESSING_VERSION,
@@ -17,9 +17,9 @@ from icllm.evaluation.episode_baselines import (
     mask_text_features,
     preprocessing_version,
 )
-from icllm.prompting.render import TEXT_MASK_TOKEN, RenderingConfig, render_training_example
-from icllm.targets import TaskType
-from icllm.evaluation.episode_baselines import EXECUTION_CONTRACTS
+from tabgym.prompting.render import TEXT_MASK_TOKEN, RenderingConfig, render_training_example
+from tabgym.targets import TaskType
+from tabgym.benchmark.episode_baselines import EXECUTION_CONTRACTS
 
 ROW_IDS = tuple(f"r{i}" for i in range(4))
 
@@ -138,7 +138,7 @@ def test_a_masked_artifact_is_filed_under_the_arm_whatever_path_it_came_from(tmp
     scored against either directory. The contract, not the path, decides."""
 
     import json
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     def payload(preprocessing, episode_dir):
         return {
@@ -164,7 +164,7 @@ def test_a_masked_artifact_is_filed_under_the_arm_whatever_path_it_came_from(tmp
 
 def test_an_arm_is_titled_and_scored_on_its_suite_protocol():
     from figures.plot_elo_vs_k import benchmark_title
-    from icllm.evaluation.protocols import protocol_metric
+    from tabgym.benchmark.protocols import protocol_metric
 
     assert benchmark_title("multabench-no-text") == "MulTaBench (text masked)"
     assert protocol_metric("multabench-no-text", "binary") == protocol_metric("multabench", "binary")

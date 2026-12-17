@@ -2,7 +2,7 @@
 
 The two models are the Qwen3.5-2B max-k runs of the template screen: training-37ef11cd
 (natural-v2 prompts) and training-5219f986 (the same prompts as one CSV table,
-``icllm/prompting/csv_template.py``), each after the same number of training tables.
+``tabgym/prompting/csv_template.py``), each after the same number of training tables.
 The ratings are the absolute Elo of the clean-data explorer export
 (``tools/export_clean_explorer.py --bootstrap N``), on all datasets, with the export's
 95% bootstrap interval as a band. TabPFN v3.5 is the dashed reference. One panel for

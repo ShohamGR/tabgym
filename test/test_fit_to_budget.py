@@ -1,6 +1,6 @@
 import random
 
-from icllm.prompting.render import _fit_to_budget
+from tabgym.prompting.render import _fit_to_budget
 
 
 def test_fit_to_budget_finds_the_largest_fitting_prefix():

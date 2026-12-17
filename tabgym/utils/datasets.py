@@ -3,7 +3,7 @@ from typing import List
 
 from pandas import DataFrame, read_csv
 
-from tabgym.datasets.all_datasets import TabularDatasetID, ALL_DATASETS
+from tabgym.registry.all_datasets import TabularDatasetID, ALL_DATASETS
 
 
 def only_cls(datasets: List[TabularDatasetID]) -> List[TabularDatasetID]:

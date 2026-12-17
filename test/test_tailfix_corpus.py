@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-CONFIGS = Path(__file__).resolve().parents[1] / "configs" / "icllm"
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 OLD_CORPUS = re.compile(r"regression-256k-maxk512-[a-z0-9-]+-tail100-final-nested-bins100$")
 OLD_CORPUS_CONFIGS = {
     "qwen35_2b_regression_tail100_maxk512_262k_gbs4_blocks_wsds_bins100_chat.json",

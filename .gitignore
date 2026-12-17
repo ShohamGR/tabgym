@@ -4,3 +4,4 @@ __pycache__/
 .env
 .pytest_cache/
 wandb/
+EXPORT_MANIFEST.json

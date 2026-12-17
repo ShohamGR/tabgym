@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--engine", choices=("transformers", "vllm", "fork"), default=None,
                         help="scoring engine. transformers is refused. fork scores a shared-support "
                              "corpus (classification and bins100 expected_bin) with "
-                             "icllm/evaluation/fork_scoring.py. A finished cell keeps the engine of its "
+                             "tabgym/benchmark/fork_scoring.py. A finished cell keeps the engine of its "
                              "result, and an existing --config-out keeps its engine; every other cell "
                              "takes --engine, or vllm.")
     parser.add_argument("--checkpoint-step", type=int, default=None,
@@ -75,11 +75,11 @@ def main(argv: list[str] | None = None) -> int:
                              "into the config so a later rewrite of the directory fails loudly")
     parser.add_argument("--regression-decoding", choices=("greedy", "sample_median", "expected_bin"),
                         default="greedy",
-                        help="the regression point estimate (icllm.evaluation.regression_decoding); "
+                        help="the regression point estimate (tabgym.benchmark.regression_decoding); "
                              "a sampled readout needs the vllm engine and enters the evaluation id")
     parser.add_argument("--cross-engine-reuse", action="store_true",
                         help="let budget reuse copy the predictions of a finished cell of the same "
-                             "weights that another engine scored (icllm.evaluation.budget_reuse); "
+                             "weights that another engine scored (tabgym.benchmark.budget_reuse); "
                              "does not enter the evaluation id")
     parser.add_argument("--content-match-source", action="append", default=[],
                         help="output directory of a finished cell of the same weights whose rows budget "
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         state = json.loads((checkpoint / "trainer_state.json").read_text())
         if state["global_step"] != args.checkpoint_step:
             raise SystemExit(f"{checkpoint} is at step {state['global_step']}")
-        from icllm.artifacts import checkpoint_weights_sha256
+        from tabgym.artifacts import checkpoint_weights_sha256
 
         checkpoint_sha256 = checkpoint_weights_sha256(checkpoint)
 
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cross_engine_reuse:
         payload["cross_engine_reuse"] = True
     if args.content_match_source:
-        from icllm.paths import portable_artifact_path
+        from tabgym.paths import portable_artifact_path
 
         payload["content_match_sources"] = tuple(
             portable_artifact_path(str(Path(source).resolve())) for source in args.content_match_source)
@@ -199,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
         payload["checkpoint_step"] = args.checkpoint_step
         payload["checkpoint_sha256"] = checkpoint_sha256
 
-    from icllm.evaluation.job import EvaluationJobConfig
+    from tabgym.benchmark.job import EvaluationJobConfig
 
     config = EvaluationJobConfig(**payload)
     config.validate()

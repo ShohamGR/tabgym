@@ -59,10 +59,10 @@ from figures.plot_elo_dotplot import effective_anchors, metric_phrase_for
 from figures.plot_elo_vs_k import AGGREGATE_TITLE, ARM_CONTINUES, ARM_NAMES, ARM_SEPARATOR, arm_of, base_model, fold_arm, restore_full_support
 from figures.figure_paths import output_path
 from figures.paper_style import SMALL, column_size, paper_fonts
-from icllm.evaluation.protocols import is_aggregate, protocol_description
-from icllm.reporting.aggregate_suites import POOLED_CAPTION, pool_suites, pooled_rows, shared_suffixes
-from icllm.reporting.wide_tables import MIN_SUPPORT_AT_K4, too_wide_datasets
-from icllm.reporting.rating_table import (BOOTSTRAP_SEED, PLOT_BOOTSTRAP_REPLICATES, protocol_scores,
+from tabgym.benchmark.protocols import is_aggregate, protocol_description
+from tabgym.leaderboard.aggregate_suites import POOLED_CAPTION, pool_suites, pooled_rows, shared_suffixes
+from tabgym.leaderboard.wide_tables import MIN_SUPPORT_AT_K4, too_wide_datasets
+from tabgym.leaderboard.rating_table import (BOOTSTRAP_SEED, PLOT_BOOTSTRAP_REPLICATES, protocol_scores,
     elo_bootstrap, elo_table)
 from figures.plot_baseline_leaderboard import (
     BASE_MODEL, ELO_ANCHOR_MODELS, ELO_BENCHMARK_TITLES, LLAMA_BASE_MODEL, LLAMA_INSTRUCT_CHAT_BASE_MODEL,

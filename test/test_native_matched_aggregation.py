@@ -3,11 +3,11 @@ import json
 
 import pytest
 
-from icllm.evaluation.base_job import aggregate_native_matched
-from icllm.evaluation.predictions import materialize_prediction_rows, iter_prediction_rows
-from icllm.prompting.render import RenderingConfig, render_training_example
-from icllm.training.materialize import materialize_rendered_examples
-from test.test_icllm_answer_only_loss import _episode
+from tabgym.benchmark.base_job import aggregate_native_matched
+from tabgym.benchmark.predictions import materialize_prediction_rows, iter_prediction_rows
+from tabgym.prompting.render import RenderingConfig, render_training_example
+from tabgym.post_training.materialize import materialize_rendered_examples
+from test.test_answer_only_loss import _episode
 
 
 def artifacts(tmp_path):
@@ -34,7 +34,7 @@ def artifacts(tmp_path):
 
 def test_matched_aggregation_uses_only_shared_queries(monkeypatch, tmp_path):
     parent, candidate, baseline, rows = artifacts(tmp_path)
-    monkeypatch.setattr("icllm.evaluation.base_job.run_aggregation_job", lambda cfg: cfg)
+    monkeypatch.setattr("tabgym.benchmark.base_job.run_aggregation_job", lambda cfg: cfg)
     out = tmp_path / "matched"
     cfg = aggregate_native_matched(baseline, candidate, parent, out,
         benchmark="beyondarena", support_size=32, model_label="candidate")

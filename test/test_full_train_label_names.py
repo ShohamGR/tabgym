@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import icllm.evaluation.episode_baselines as eb
-from icllm.data.label_corrections import CORRECTION_VERSION
-from icllm.data.tables import NormalizedTable
-from icllm.targets import TaskType
+import tabgym.benchmark.episode_baselines as eb
+from tabgym.data.label_corrections import CORRECTION_VERSION
+from tabgym.data.tables import NormalizedTable
+from tabgym.targets import TaskType
 
 FAMILY = "mt-product-sentiment"
 TABLE = "mt-product-sentiment-f0"

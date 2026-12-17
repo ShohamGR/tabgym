@@ -3,7 +3,7 @@
 import pandas as pd
 
 from tools.export_model_explorer import FIT_METRICS, board_rows, fit_rows
-from icllm.evaluation.protocols import AGGREGATE
+from tabgym.benchmark.protocols import AGGREGATE
 
 
 def _frame():

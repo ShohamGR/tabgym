@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from icllm.evaluation.episode_baselines import (
+from tabgym.benchmark.episode_baselines import (
     FULL_TRAIN_PREPROCESSING_VERSION,
     full_train_sample,
     preprocessing_version,
@@ -32,7 +32,7 @@ def test_full_train_sample_keeps_small_splits_and_samples_large_ones_reproducibl
 
 
 def test_loader_files_full_train_rows_under_their_own_model(tmp_path):
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     episode_dir = tmp_path / "multabench-core" / "k4" / "source"
     episode_dir.mkdir(parents=True)
@@ -42,7 +42,7 @@ def test_loader_files_full_train_rows_under_their_own_model(tmp_path):
            "preprocessing_version": FULL_TRAIN_PREPROCESSING_VERSION}
     failed = {"episode_id": "e2", "table_id": "mt-b-f0", "task_type": "classification",
               "model": "tabpfnv3p5", "error": "RuntimeError: out of memory"}
-    from icllm.evaluation.episode_baselines import TABPFNV35_EXECUTION_VERSION
+    from tabgym.benchmark.episode_baselines import TABPFNV35_EXECUTION_VERSION
 
     payload = {"format_version": "episode-baselines-v1", "model": "tabpfnv3p5",
                "preprocessing_version": FULL_TRAIN_PREPROCESSING_VERSION,
@@ -59,7 +59,7 @@ def test_loader_files_full_train_rows_under_their_own_model(tmp_path):
 def test_tabpfn_takes_the_raw_frame_with_text_as_string_dtype():
     import pandas as pd
 
-    from icllm.evaluation.episode_baselines import (
+    from tabgym.benchmark.episode_baselines import (
         ENCODED_TABPFN_EXECUTION_VERSIONS,
         EXECUTION_CONTRACTS,
         TABPFN_RAW_FRAME_DATES_SUFFIX,
@@ -74,7 +74,7 @@ def test_tabpfn_takes_the_raw_frame_with_text_as_string_dtype():
     assert query["f0"].tolist() == ["third"] and support["f1"].tolist() == [1.5, 2.0]
     encoded, _ = features_for("majority", frame, ["text", "n"], ["r0", "r1"], "r2")
     assert encoded["f0"].tolist() == [0.0, 1.0]
-    from icllm.evaluation.episode_baselines import TEXT_EMBEDDING_SUFFIX
+    from tabgym.benchmark.episode_baselines import TEXT_EMBEDDING_SUFFIX
 
     for model, old in ENCODED_TABPFN_EXECUTION_VERSIONS.items():
         suffix = TABPFN_RAW_FRAME_SUFFIX if model == "tabpfnv3p5" else TABPFN_RAW_FRAME_DATES_SUFFIX
@@ -82,7 +82,7 @@ def test_tabpfn_takes_the_raw_frame_with_text_as_string_dtype():
 
 
 def test_full_train_split_is_its_own_contract():
-    from icllm.evaluation.episode_baselines import FULL_TRAIN_SPLIT_PREPROCESSING_VERSION
+    from tabgym.benchmark.episode_baselines import FULL_TRAIN_SPLIT_PREPROCESSING_VERSION
 
     assert preprocessing_version(False, full_train=True, full_train_split=True) == FULL_TRAIN_SPLIT_PREPROCESSING_VERSION
     assert FULL_TRAIN_SPLIT_PREPROCESSING_VERSION != FULL_TRAIN_PREPROCESSING_VERSION
@@ -93,7 +93,7 @@ def test_full_train_split_is_its_own_contract():
 def test_full_train_sidecar_loads_like_a_pool_with_its_own_row_ids(tmp_path):
     import pandas as pd
 
-    from icllm.data.t4.tables import load_full_train_sidecar, load_packaged_table
+    from tabgym.data.t4.tables import load_full_train_sidecar, load_packaged_table
 
     (tmp_path / "tasks").mkdir()
     pool = pd.DataFrame({"text": ["a", "b", "c", "d"], "n": [1.0, 2.0, 3.0, 4.0],
@@ -117,11 +117,11 @@ def test_full_train_sidecar_loads_like_a_pool_with_its_own_row_ids(tmp_path):
 
 
 def test_loader_files_both_full_train_contracts_under_the_full_model(tmp_path):
-    from icllm.evaluation.episode_baselines import (
+    from tabgym.benchmark.episode_baselines import (
         FULL_TRAIN_SPLIT_PREPROCESSING_VERSION,
         TABPFNV35_EXECUTION_VERSION,
     )
-    from icllm.reporting.explorer_data import load_episode_baselines
+    from tabgym.leaderboard.explorer_data import load_episode_baselines
 
     episode_dir = tmp_path / "multabench-core" / "k4" / "source"
     episode_dir.mkdir(parents=True)

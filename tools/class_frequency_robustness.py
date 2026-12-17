@@ -38,14 +38,14 @@ sys.path.insert(0, str(REPO))
 import numpy as np
 import pandas as pd
 
-from icllm.artifacts import open_shard_text, write_json_atomic
-from icllm.evaluation.class_frequency import frequency_log_loss
-from icllm.paths import artifact_root, resolve_artifact_path
+from tabgym.artifacts import open_shard_text, write_json_atomic
+from tabgym.benchmark.class_frequency import frequency_log_loss
+from tabgym.paths import artifact_root, resolve_artifact_path
 
 
 def source_test_labels(suite, manifest, entry, cache):
     """Original test labels and their positions, with pinned source provenance."""
-    from icllm.data import beyondarena_corpus as B, strable_corpus as S, multabench_corpus as M
+    from tabgym.data import beyondarena_corpus as B, strable_corpus as S, multabench_corpus as M
 
     dataset = entry["dataset"]
     if suite == "beyondarena":
@@ -108,7 +108,7 @@ def source_test_labels(suite, manifest, entry, cache):
     original = frame.iloc[indices][target]
     pooled = frame.iloc[pool_indices][target]
     if suite == "multabench":
-        from icllm.data.label_corrections import corrected
+        from tabgym.data.label_corrections import corrected
 
         family = entry["source_family_id"]
         original = original.map(lambda value: corrected(family, value))

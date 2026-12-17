@@ -18,7 +18,7 @@ Four independently selectable axes (`AnonymizeSpec`):
   - `classes`: class label values become `k0, k1, ...`. A bijection, so
     AUC/accuracy is unchanged.
 
-`anonymize_xy` rewrites a frame for the tabular baselines. The icllm renderer
+`anonymize_xy` rewrites a frame for the tabular baselines. The tabgym renderer
 does not rewrite anything: it looks values up by their originals and prints the
 replacement, through `feature_name_map`, `column_value_map` and
 `class_value_map`, so an anonymized corpus renders the same cells of the same

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from icllm.evaluation.episode_baselines import (
+from tabgym.benchmark.episode_baselines import (
     EXECUTION_CONTRACTS,
     LOGREG_REGRESSION_NA_MESSAGE,
     build_model,

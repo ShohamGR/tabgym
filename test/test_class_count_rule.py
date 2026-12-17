@@ -1,6 +1,6 @@
 import pandas as pd
 
-from icllm.reporting.class_count_rule import MIN_SHOT, class_counts, drop_fewer_shots_than_classes
+from tabgym.leaderboard.class_count_rule import MIN_SHOT, class_counts, drop_fewer_shots_than_classes
 
 
 def _row(dataset, shot, task_type="classification"):

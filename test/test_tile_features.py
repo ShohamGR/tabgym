@@ -1,4 +1,4 @@
-"""TILE features for Causilo from cached cell embeddings (icllm/evaluation/tile_features.py)."""
+"""TILE features for Causilo from cached cell embeddings (tabgym/benchmark/tile_features.py)."""
 
 import hashlib
 
@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("tile")
 
-from icllm.evaluation import tile_features as tf  # noqa: E402
+from tabgym.benchmark import tile_features as tf  # noqa: E402
 
 HIDDEN = 16
 

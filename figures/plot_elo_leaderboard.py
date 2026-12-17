@@ -58,7 +58,11 @@ LATEST = (
 #: Models rated only through their real-target cells.
 ARM_ONLY = {"tabsieve-8b-native", "tabxllm-8b-native"}
 #: Jev has no MulTaBench cells and enters with the tables of the other two suites.
-PARTIAL = {"jev-1.13-native"}
+#: TabXLLM-8B has BeyondArena cells only up to k=8 (classification: k=4). At a larger k it enters with
+#: the STRABLE and MulTaBench tables.
+PARTIAL = {"jev-1.13-native", "tabxllm-8b-native"}
+#: The models of ``PARTIAL`` with a regression row.
+PARTIAL_REGRESSION = {"tabxllm-8b-native"}
 #: The fitted baselines with the TILE or CASE text features. Their cells cover only the semantic tables.
 #: A numeric table has no text column, so there each one plays with the cells of its e5 model
 #: (``_with_numeric_stand_ins``).
@@ -139,10 +143,10 @@ ENTRIES = (
 )
 OURS = "tg-qwen-27b"
 #: What an entry covers, where that is less than the board: the page and the figures show it in the row.
-#: TabuLa-8B has classification cells only, up to k=32. TabXLLM-8B has cells on all three suites only
-#: up to k=8 (classification: k=4). Kumo-TLP has classification cells only, and no cell for a task
+#: TabuLa-8B has classification cells only, up to k=32. TabXLLM-8B has cells up to k=32, and its
+#: BeyondArena cells stop at k=8 (classification: k=4). Kumo-TLP has classification cells only, and no cell for a task
 #: with more than 8 classes.
-NOTES = {"tabula-8b": "classification, k \u2264 32", "tabxllm-8b": "k \u2264 8",
+NOTES = {"tabula-8b": "classification, k \u2264 32", "tabxllm-8b": "k \u2264 32, BeyondArena k \u2264 8",
          "kumo-tlp": "classification, \u2264 8 classes"}
 #: Entries with one task type that still get a row on a board of both task types.
 ONE_TASK = {"tabula-8b", "kumo-tlp"}
@@ -193,8 +197,8 @@ def _with_numeric_stand_ins(frame: pd.DataFrame, is_text) -> pd.DataFrame:
 def _pooled(frame: pd.DataFrame, text: bool | None, partial=()) -> pd.DataFrame:
     """``frame`` with the pooled rows of the semantic tables, the numeric tables or (``None``) all tables."""
 
-    from icllm.data.text_tables import is_text_table
-    from icllm.reporting.aggregate_suites import AGGREGATE_SUITES, pool_suites
+    from tabgym.data.text_tables import is_text_table
+    from tabgym.leaderboard.aggregate_suites import AGGREGATE_SUITES, pool_suites
 
     group = frame["dataset_group"].where(frame["dataset_group"].notna(), frame["dataset"])
     is_text = is_text_table(group)
@@ -250,7 +254,7 @@ def regression_rows(base: pd.DataFrame, text: bool | None = None) -> pd.DataFram
     base = base.drop(index=old)
     kept = key.index.difference(old)
     base.loc[kept, "model"] = step.loc[kept, "run"] + "-latest"
-    frame = P.restore_full_support(_pooled(base, text), P.AGGREGATE)
+    frame = P.restore_full_support(_pooled(base, text, PARTIAL_REGRESSION), P.AGGREGATE)
     frame, _ = P.drop_fully_masked(frame, P.AGGREGATE)
     for arm in REGRESSION_ARMS:
         frame, _ = P.drop_fully_masked(frame, f"{P.AGGREGATE}-{arm}")
@@ -269,8 +273,8 @@ def tabula_rows() -> pd.DataFrame:
     import json
     import tempfile
 
-    from icllm.evaluation.predictions import iter_prediction_rows, load_prediction_manifest
-    from icllm.reporting.explorer_data import _baseline_rows_for_path
+    from tabgym.benchmark.predictions import iter_prediction_rows, load_prediction_manifest
+    from tabgym.leaderboard.explorer_data import _baseline_rows_for_path
     from tools.tabula_rows import KEEP, ROOT
 
     rows = []
@@ -324,7 +328,7 @@ def board(base: pd.DataFrame, text: bool | None, task: str, bootstrap: int) -> p
     """
 
     import figures.plot_elo_vs_k as P
-    from icllm.reporting.rating_table import elo_bootstrap
+    from tabgym.leaderboard.rating_table import elo_bootstrap
 
     parts = []
     if task != "regression":

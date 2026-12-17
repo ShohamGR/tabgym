@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from icllm.reporting import rating_table as rt
+from tabgym.leaderboard import rating_table as rt
 
 
 def _scores(seed: int) -> pd.DataFrame:

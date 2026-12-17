@@ -8,7 +8,7 @@ nor in the frozen validation split is rendered once under the same natural-v2
 contract, and the two sets are written as one corpus.
 
   prepare   select the delta tables, write their manifest, split and
-            materialization config (then run ``do_icllm.py materialize``)
+            materialization config (then run ``tabgym materialize``)
   compose   append the rendered delta to the frozen classification episodes
 
 Usage:
@@ -23,11 +23,11 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from icllm.artifacts import write_json_atomic
-from icllm.ids import stable_id
-from icllm.manifests import TableRecord, TableSplitManifest
-from icllm.targets import TaskType
-from icllm.training.materialize import (
+from tabgym.artifacts import write_json_atomic
+from tabgym.ids import stable_id
+from tabgym.manifests import TableRecord, TableSplitManifest
+from tabgym.targets import TaskType
+from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )
 
@@ -109,7 +109,7 @@ def prepare(output: Path, exclude: Path | None = None) -> None:
     }
     write_json_atomic(output / "materialize.json", config)
     print(f"prepared {output}: {len(candidates)} classification tables; now run "
-          f"python do_icllm.py materialize --config {output / 'materialize.json'}")
+          f"tabgym materialize --config {output / 'materialize.json'}")
 
 
 def compose(output: Path, corpus: Path) -> None:

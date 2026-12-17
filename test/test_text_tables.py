@@ -1,6 +1,6 @@
 import pandas as pd
 
-from icllm.data.text_tables import beyondarena_text_datasets, is_text_table
+from tabgym.data.text_tables import beyondarena_text_datasets, is_text_table
 
 
 def test_upstream_flags_sixteen_beyondarena_text_datasets():
@@ -16,7 +16,7 @@ def test_every_strable_and_multabench_table_is_text():
 
 
 def test_same_task_copies_share_one_pooled_group():
-    from icllm.reporting.aggregate_suites import pooled_rows
+    from tabgym.leaderboard.aggregate_suites import pooled_rows
 
     rows = []
     for suite, group in (("beyondarena", "ba-kickstarter"), ("strable", "st-kickstarter-projects"),

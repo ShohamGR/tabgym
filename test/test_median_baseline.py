@@ -1,6 +1,6 @@
 import pandas as pd
 
-from icllm.evaluation.episode_baselines import (
+from tabgym.benchmark.episode_baselines import (
     MEAN_CLASSIFICATION_NA_MESSAGE,
     MEDIAN_CLASSIFICATION_NA_MESSAGE,
     ensure_model_supports_task,

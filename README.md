@@ -9,18 +9,26 @@ a distribution over 100 bins for regression.
 
 The project page is in `docs/` (open `docs/index.html` in a browser).
 
-## Contents
+## Layout
 
-| Part | Location |
-|---|---|
-| Corpora, prompt rendering, training, scoring and reports | `icllm/` |
-| Preprocessing, metrics and the dataset registry | `tabgym/` |
-| Command-line entry point | `do_icllm.py` |
-| Training recipes and evaluation renders of the paper | `configs/icllm/` |
-| Figure scripts | `figures/` |
-| Writers of configs and corpora, and analysis scripts | `tools/` |
-| Elo ratings of the paper | `results/leaderboard/elo.csv` |
-| Tests | `test/` |
+```
+tabgym/                 the Python package
+    post_training/      LoRA post-training: trainer, schedule, the `tabgym` command
+    benchmark/          scorers for LLMs and tabular baselines, metrics, Elo fit
+    leaderboard/        rating tables and reports
+    data/               corpora, few-shot sampling, table descriptions
+    prompting/          prompt templates and tokenization
+    registry/           dataset ids and download
+    preprocessing/      column types, nulls, dates, splits
+    baselines/          base class of the fitted models
+    utils/              small helpers
+configs/                training recipes and evaluation renders of the paper
+figures/                figure scripts
+tools/                  writers of configs and corpora, analysis scripts
+results/elo.csv         Elo ratings of the paper
+docs/                   the project page
+test/                   tests
+```
 
 ## Install
 
@@ -60,32 +68,32 @@ A task is a dataset with one train and test split. Labeled rows come only from t
 query rows come only from the test split.
 
 ```bash
-python -m icllm.data.beyondarena_corpus --output results/corpora/beyondarena-core
-python -m icllm.data.evaluation_split --corpus results/corpora/beyondarena-core/manifest.json \
+python -m tabgym.data.beyondarena_corpus --output results/corpora/beyondarena-core
+python -m tabgym.data.evaluation_split --corpus results/corpora/beyondarena-core/manifest.json \
     --output results/corpora/beyondarena-core/split.json \
     --generation-version beyondarena-evaluation-v1
 
-python -m icllm.data.strable_corpus --output results/corpora/strable-core
-python -m icllm.data.evaluation_split --corpus results/corpora/strable-core/manifest.json \
+python -m tabgym.data.strable_corpus --output results/corpora/strable-core
+python -m tabgym.data.evaluation_split --corpus results/corpora/strable-core/manifest.json \
     --output results/corpora/strable-core/split.json --generation-version strable-evaluation-v1
 
-python -m icllm.data.multabench_corpus --output results/corpora/multabench-core
-python -m icllm.data.evaluation_split --corpus results/corpora/multabench-core/manifest.json \
+python -m tabgym.data.multabench_corpus --output results/corpora/multabench-core
+python -m tabgym.data.evaluation_split --corpus results/corpora/multabench-core/manifest.json \
     --output results/corpora/multabench-core/split.json --generation-version multabench-evaluation-v1
 ```
 
 ## Render, train and score
 
-`do_icllm.py` has one subcommand for each stage.
+The `tabgym` command has one subcommand for each stage (`python -m tabgym` is the same command).
 
 ```bash
-python do_icllm.py materialize --config <render config>      # prompts of a corpus
-python do_icllm.py train --config <training config>          # LoRA post-training
-python do_icllm.py evaluate --config <evaluation config>     # score a checkpoint
-python do_icllm.py aggregate --config <aggregation config>   # metrics for each table
+tabgym materialize --config <render config>      # prompts of a corpus
+tabgym train --config <training config>          # LoRA post-training
+tabgym evaluate --config <evaluation config>     # score a checkpoint
+tabgym aggregate --config <aggregation config>   # metrics for each table
 ```
 
-The configs of the paper are in `configs/icllm/`:
+The configs of the paper are in `configs/`:
 
 - `*_scale_end_256k_kmix128.json` and `*_kmix128_nested_wsds.json` are the classification recipes
   for each model.
@@ -95,19 +103,19 @@ The configs of the paper are in `configs/icllm/`:
 - `t4_validation_v2_*.json` are the renders of the validation set.
 
 `tools/make_evaluation_job.py` writes the evaluation config of a checkpoint.
-`python -m icllm.evaluation.episode_baselines` scores a tabular baseline on the prompts of a
-render, and `python -m icllm.evaluation.episode_llm` scores an LLM that has no adapter.
+`python -m tabgym.benchmark.episode_baselines` scores a tabular baseline on the prompts of a
+render, and `python -m tabgym.benchmark.episode_llm` scores an LLM that has no adapter.
 
 ## Metrics and ratings
 
 Each task has one metric: ROC AUC for binary classification, log loss for multiclass
-classification, and normalized RMSE for regression (`icllm/evaluation/protocols.py`). The Elo
+classification, and normalized RMSE for regression (`tabgym/benchmark/protocols.py`). The Elo
 ratings come from one Bradley-Terry fit over all pairs of models, with one game for each table
-(`icllm/reporting/rating_table.py`).
+(`tabgym/leaderboard/rating_table.py`).
 
 ## Leaderboard
 
-`results/leaderboard/elo.csv` holds the Elo of each model for each table type, task and number of
+`results/elo.csv` holds the Elo of each model for each table type, task and number of
 labeled rows. To add a model to the page, add its rows to this file and run:
 
 ```bash

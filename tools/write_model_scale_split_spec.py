@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 
 import tools.export_model_explorer as ex
-from icllm.reporting.rating_table import BOOTSTRAP_REPLICATES, absolute_elo_bootstrap
+from tabgym.leaderboard.rating_table import BOOTSTRAP_REPLICATES, absolute_elo_bootstrap
 from tools.export_clean_explorer import with_shared_baselines
 
 #: (family label, [(parameters in billions, model id), ...] from the smallest model).
