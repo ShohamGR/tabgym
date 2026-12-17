@@ -9,7 +9,7 @@ from tabgym.data.label_corrections import compose_corrected_render, correct_epis
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )

@@ -31,7 +31,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from tabgym.config import ATTENTION_AND_MLP, MULTIMODAL_TOWERS
+from tabgym.core.config import ATTENTION_AND_MLP, MULTIMODAL_TOWERS
 
 TEMPLATE = Path("configs/post_training/qwen35_scale_end_256k_kmix128.json")
 AUDITS = Path("results/family-token-audit")
@@ -126,7 +126,7 @@ def config_for(model: Model, template: dict) -> dict:
             adapter["exclude_modules"] = MULTIMODAL_TOWERS
         config["adapter"] = adapter
     if model.family == "gemma":
-        # 40 of the 48 layers of Gemma 4 12B are sliding-window layers; see tabgym/sliding_flex_attention.py.
+        # 40 of the 48 layers of Gemma 4 12B are sliding-window layers; see tabgym/core/sliding_flex_attention.py.
         config["sft"]["runtime"]["attn_implementation"] = "sdpa_sliding_flex"
     if model.family == "olmo":
         # 24 of the 32 layers of OLMo 3 7B are sliding-window layers. The kernel is 2.1x faster at 16k tokens.

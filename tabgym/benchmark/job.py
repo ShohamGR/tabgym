@@ -17,19 +17,19 @@ from typing import TYPE_CHECKING, Any, Callable, ClassVar, Literal, Sequence
 if TYPE_CHECKING:
     from tabgym.benchmark.regression_decoding import RegressionDecoding
 
-from tabgym import safe_stop
+from tabgym.core import safe_stop
 from tabgym.benchmark import dataset_shards, gpu_sleep
-from tabgym.artifacts import checkpoint_weights_sha256, read_json, write_json_atomic
+from tabgym.core.artifacts import checkpoint_weights_sha256, read_json, write_json_atomic
 from tabgym.benchmark.aggregate import AggregationJobConfig
 from tabgym.benchmark.predictions import materialize_prediction_rows
 from tabgym.benchmark.task_metrics import (
     aggregate_prediction_rows, evaluate_rendered_examples, is_reasoning_prompt,
 )
-from tabgym.ids import canonical_json, stable_id
+from tabgym.core.ids import canonical_json, stable_id
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 from tabgym.post_training.wsd_schedule import ANNEALED_DIR
-from tabgym.paths import identity_artifact_path, resolve_path_fields
+from tabgym.core.paths import identity_artifact_path, resolve_path_fields
 
 
 #: The end of the benchmark label of a probe cell (``EvaluationJobConfig.probe``).
@@ -270,7 +270,7 @@ def load_base_model(name_or_path: str, revision: str | None, *, bf16: bool = Tru
     import torch
     from transformers import AutoModelForCausalLM, AutoModelForImageTextToText
 
-    from tabgym.sliding_flex_attention import PADDED_NAME, resolve_attn_implementation
+    from tabgym.core.sliding_flex_attention import PADDED_NAME, resolve_attn_implementation
 
     model_class = (
         AutoModelForImageTextToText
@@ -563,7 +563,7 @@ def _init_evaluation_wandb(training: TrainingJobConfig, config: EvaluationJobCon
         return None
     try:
         # The W&B service starts with SIGTERM ignored, so a stop of the unit
-        # leaves it alive to close the run (tabgym.safe_stop.tracking_survives_stop).
+        # leaves it alive to close the run (tabgym.core.safe_stop.tracking_survives_stop).
         with safe_stop.tracking_survives_stop():
             run = wandb.init(
                 project=training.wandb.project,

@@ -3,7 +3,7 @@ import types
 import pytest
 import torch
 
-from tabgym import sliding_flex_attention as sfa
+from tabgym.core import sliding_flex_attention as sfa
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="flex attention needs a GPU here")
 

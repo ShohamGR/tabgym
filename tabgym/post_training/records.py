@@ -12,9 +12,9 @@ from typing import Any, Literal, TYPE_CHECKING
 from collections.abc import Iterable, Iterator
 
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.artifacts import forked_map
-from tabgym.ids import stable_id
-from tabgym.targets import ANSWER_TRANSFORMS, AnswerTransform, TaskType, parse_numeric
+from tabgym.core.artifacts import forked_map
+from tabgym.core.ids import stable_id
+from tabgym.core.targets import ANSWER_TRANSFORMS, AnswerTransform, TaskType, parse_numeric
 from tabgym.post_training.rewards import extract_final_answer
 
 if TYPE_CHECKING:
@@ -283,7 +283,7 @@ class RenderedTrainingExample:
     #: rendered before the field existed, which were all symbol-encoded.
     label_to_answer: tuple[tuple[str, str], ...] | None = None
     #: The regression answer transform of the rendering (RenderingConfig
-    #: .target_transform, one of tabgym.targets.ANSWER_TRANSFORMS). "" on every
+    #: .target_transform, one of tabgym.core.targets.ANSWER_TRANSFORMS). "" on every
     #: record rendered before the field existed, which all wrote the raw target.
     #: The scorer inverts a parsed answer with it before measuring error.
     answer_transform: str = ""

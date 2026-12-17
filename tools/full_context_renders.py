@@ -25,7 +25,7 @@ evaluation scores each task one time.
 
 from __future__ import annotations
 
-from tabgym.artifacts import open_shard_text
+from tabgym.core.artifacts import open_shard_text
 
 import argparse
 import json
@@ -36,8 +36,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tabgym.data.hf_shared_release import SHOTS, SUITES, support_sets  # noqa: E402
-from tabgym.manifests import TableSplitManifest  # noqa: E402
-from tabgym.paths import resolve_artifact_path  # noqa: E402
+from tabgym.core.manifests import TableSplitManifest  # noqa: E402
+from tabgym.core.paths import resolve_artifact_path  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 CONFIGS = REPO / "configs" / "benchmark"
@@ -293,10 +293,10 @@ def rest(suite: str, k: int) -> Path:
     without the cut tasks and without the classification tasks. The episodes,
     the prompts and the episode ids are those of the 64k render.
     """
-    from tabgym.artifacts import load_typed_json, write_json_atomic
+    from tabgym.core.artifacts import load_typed_json, write_json_atomic
     from tabgym.data.materialize import materialize_source_episodes
     from tabgym.data.pipeline import MaterializationJobConfig
-    from tabgym.ids import stable_seed
+    from tabgym.core.ids import stable_seed
     from tabgym.post_training.materialize import (
         iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
     )

@@ -8,8 +8,8 @@ import math
 from typing import Any
 from collections.abc import Sequence
 
-from tabgym.ids import stable_id
-from tabgym.targets import TaskType
+from tabgym.core.ids import stable_id
+from tabgym.core.targets import TaskType
 
 
 @dataclass(frozen=True)

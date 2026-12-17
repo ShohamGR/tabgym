@@ -9,8 +9,8 @@ import random
 from typing import Any
 from collections.abc import Callable, Sequence
 
-from tabgym.config import AdapterConfig, GRPOStageConfig, SFTStageConfig
-from tabgym.sliding_flex_attention import resolve_attn_implementation
+from tabgym.core.config import AdapterConfig, GRPOStageConfig, SFTStageConfig
+from tabgym.core.sliding_flex_attention import resolve_attn_implementation
 from tabgym.post_training.distributed import is_main_process, resolve_gradient_accumulation, world_size
 from tabgym.post_training.latent import LATENT_MASK_KEY
 from tabgym.post_training.wsd_schedule import WSD_S, wsd_s_trainer_class

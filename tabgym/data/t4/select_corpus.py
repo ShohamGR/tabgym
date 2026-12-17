@@ -33,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import sys
 from pathlib import Path
 
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 from tabgym.data.t4.content_overlap import (
     COLUMN_MATCH_THRESHOLD,
     MIN_MATCHING_COLUMNS,

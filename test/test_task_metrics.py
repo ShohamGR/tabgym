@@ -5,8 +5,8 @@ import pytest
 
 import tabgym.benchmark.task_metrics as evaluation
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.inference import CandidateScoringResult
-from tabgym.targets import TaskType
+from tabgym.core.inference import CandidateScoringResult
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import RenderedTrainingExample
 
 

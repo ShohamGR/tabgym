@@ -37,7 +37,7 @@ import json
 from pathlib import Path
 
 from tabgym.data.beyondarena_corpus import MAX_MULTICLASS_CLASSES, stratified_positions
-from tabgym.artifacts import read_json
+from tabgym.core.artifacts import read_json
 
 REPO = "inria-soda/STRABLE-benchmark"
 REPO_SHA = "335c0a77595d4a9ddd86f46dc9c3b414f63a09a8"

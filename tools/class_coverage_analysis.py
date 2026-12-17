@@ -30,8 +30,8 @@ sys.path.insert(0, str(REPO))
 import numpy as np
 import pandas as pd
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.paths import artifact_root, resolve_artifact_path
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.paths import artifact_root, resolve_artifact_path
 from tools.class_frequency_robustness import read_predictions
 
 GROUPS = ("all", "all_classes_represented", "some_class_absent", "query_class_absent",

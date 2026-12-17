@@ -47,7 +47,7 @@ def test_index_reports_the_card_and_the_gpu_time(tmp_path):
 
 
 def test_run_directory_is_reported_portably(tmp_path, monkeypatch):
-    from tabgym.paths import ARTIFACT_ROOT_ENV, ARTIFACT_ROOT_TOKEN
+    from tabgym.core.paths import ARTIFACT_ROOT_ENV, ARTIFACT_ROOT_TOKEN
 
     monkeypatch.setenv(ARTIFACT_ROOT_ENV, str(tmp_path))
     _run(tmp_path, "recipe/run-a")

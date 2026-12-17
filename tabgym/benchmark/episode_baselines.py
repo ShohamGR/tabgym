@@ -18,7 +18,7 @@ so both go through the existing aggregation stage rather than a parallel one.
 
 from __future__ import annotations
 
-from tabgym.artifacts import list_shards, open_shard_text
+from tabgym.core.artifacts import list_shards, open_shard_text
 
 import argparse
 import functools
@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from tabgym.benchmark.episode_tracking import EpisodeTracker, add_tracking_arguments
-from tabgym.finished_index import finished_header, stub_payload
+from tabgym.core.finished_index import finished_header, stub_payload
 
 warnings.filterwarnings("ignore")
 
@@ -1226,7 +1226,7 @@ def build_contexttab_model(seed: int, task_type: str):
     import numpy as np
     from sap_rpt_oss import SAP_RPT_OSS_Classifier, SAP_RPT_OSS_Regressor
 
-    from tabgym.constants import HF_TOKEN
+    from tabgym.core.constants import HF_TOKEN
 
     if HF_TOKEN:
         os.environ["HF_TOKEN"] = HF_TOKEN
@@ -1987,7 +1987,7 @@ def embed_text_columns(support, query, text_positions, feature_ids=None, rofe=No
     import pandas as pd
     from sklearn.decomposition import PCA
 
-    from tabgym.constants import SEED
+    from tabgym.core.constants import SEED
 
     if not text_positions:
         return support, query
@@ -2074,7 +2074,7 @@ def embed_image_columns(support, query, image_positions, image_root, feature_ids
     from sklearn.preprocessing import StandardScaler
 
     from tabgym.data.images import image_ref_sha
-    from tabgym.constants import SEED
+    from tabgym.core.constants import SEED
 
     if not image_positions:
         return support, query
@@ -2852,10 +2852,10 @@ def main() -> int:
     if args.reuse_full_support and not args.realized_support:
         parser.error("--reuse-full-support needs --realized-support")
 
-    from tabgym.artifacts import load_typed_json, write_json_atomic
+    from tabgym.core.artifacts import load_typed_json, write_json_atomic
     from tabgym.data.materialize import iter_source_episodes
     from tabgym.data.tables import load_manifest_tables
-    from tabgym.manifests import TableSplitManifest
+    from tabgym.core.manifests import TableSplitManifest
 
     split_manifest = load_typed_json(args.split_manifest, TableSplitManifest.from_dict)
 

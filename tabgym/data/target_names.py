@@ -31,8 +31,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.ids import stable_id
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.ids import stable_id
 
 REFERENCE = Path(__file__).resolve().parent / "reference"
 #: The shared map. Its STRABLE names are the raw upstream column names, which
@@ -254,7 +254,7 @@ def rerender(plain_dir: Path, config_path: Path, from_map_id: str = "") -> None:
     cards = old_cards = None
     if arm.table_card_manifest:
         from tabgym.data.table_cards import TableCardManifest
-        from tabgym.paths import resolve_artifact_path
+        from tabgym.core.paths import resolve_artifact_path
         from tabgym.prompting.render import load_table_cards
 
         cards = load_table_cards(arm)

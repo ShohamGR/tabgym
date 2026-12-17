@@ -30,12 +30,12 @@ def main() -> None:
 
     from dataclasses import replace
 
-    from tabgym.artifacts import load_typed_json, write_json_atomic
+    from tabgym.core.artifacts import load_typed_json, write_json_atomic
     from tabgym.benchmark.budget_reuse import SUBSET_RECORD
     from tabgym.data.materialize import iter_source_episodes, materialize_source_episodes
     from tabgym.data.pipeline import MaterializationJobConfig
-    from tabgym.ids import stable_seed
-    from tabgym.manifests import TableSplitManifest
+    from tabgym.core.ids import stable_seed
+    from tabgym.core.manifests import TableSplitManifest
     from tabgym.post_training.materialize import (
         iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
     )

@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Iterable, Iterator
 
-from tabgym.artifacts import jsonl_lines as _jsonl_lines
-from tabgym.artifacts import file_sha256, forked_map, load_typed_json, read_shard, write_json_atomic, write_text_atomic
+from tabgym.core.artifacts import jsonl_lines as _jsonl_lines
+from tabgym.core.artifacts import file_sha256, forked_map, load_typed_json, read_shard, write_json_atomic, write_text_atomic
 from tabgym.data.materialize import EpisodeShard
-from tabgym.ids import canonical_json, stable_id
-from tabgym.targets import TaskType
+from tabgym.core.ids import canonical_json, stable_id
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import RenderedTrainingExample
 
 

@@ -2,7 +2,7 @@
 
 import pytest
 
-from tabgym import artifacts
+from tabgym.core import artifacts
 
 
 def test_compressed_shard_reads_back_and_keeps_its_checksum(tmp_path):

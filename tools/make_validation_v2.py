@@ -55,9 +55,9 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from tabgym.artifacts import write_json_atomic  # noqa: E402
-from tabgym.manifests import TableRecord, TableSplitManifest  # noqa: E402
-from tabgym.targets import TaskType  # noqa: E402
+from tabgym.core.artifacts import write_json_atomic  # noqa: E402
+from tabgym.core.manifests import TableRecord, TableSplitManifest  # noqa: E402
+from tabgym.core.targets import TaskType  # noqa: E402
 from tools.compose_classification_scale_ladder import EVAL_FINGERPRINTS  # noqa: E402
 from tools.regression_target_tails import TAIL_CAP, tail_ratio  # noqa: E402
 

@@ -86,7 +86,7 @@ def write_correction_marker(corpus: str | Path, files: list[str], note: str = ""
     corrected class names; `episode_baselines.full_train_label_names` reads it.
     """
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
 
     marker = Path(corpus) / f"label-correction-{CORRECTION_VERSION}.json"
     write_json_atomic(marker, {
@@ -232,10 +232,10 @@ def render_corrected_subset(render_config: str | Path, output_dir: str | Path | 
     original render kept, and the dropped rows must be the same.
     """
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
     from tabgym.data.pipeline import MaterializationJobConfig, build_token_counter
     from tabgym.data.t4.tables import load_packaged_table
-    from tabgym.ids import stable_id
+    from tabgym.core.ids import stable_id
     from tabgym.prompting.render import render_training_example
     from tabgym.post_training.materialize import (
         iter_rendered_examples,
@@ -324,7 +324,7 @@ def compose_corrected_render(rendered_output_dir: str | Path, output_dir: str | 
     manifest names the original set as its parent.
     """
 
-    from tabgym.ids import stable_id
+    from tabgym.core.ids import stable_id
     from tabgym.post_training.materialize import (
         iter_rendered_examples,
         load_rendered_manifest,
@@ -376,7 +376,7 @@ def cell_copies(cell: str | Path) -> list[Path]:
     `scale-end-v1/runs/tables-256k/evaluations/multabench/k16`.
     """
 
-    from tabgym.paths import artifact_root, repo_root
+    from tabgym.core.paths import artifact_root, repo_root
 
     relative = Path(cell)
     candidates = [Path(artifact_root()) / relative, Path(repo_root()) / "results" / "aggregations" / relative]
@@ -394,7 +394,7 @@ def _local_path(recorded: str) -> str:
     config written in another checkout is looked up in this one.
     """
 
-    from tabgym.paths import repo_root, resolve_artifact_path
+    from tabgym.core.paths import repo_root, resolve_artifact_path
 
     text = resolve_artifact_path(recorded)
     candidates = [text]
@@ -417,7 +417,7 @@ def find_render_config(eval_artifact_dir: str) -> Path:
     """The MulTaBench render config whose rendered corpus a cell was scored on."""
 
     from tabgym.data.pipeline import MaterializationJobConfig
-    from tabgym.paths import repo_root
+    from tabgym.core.paths import repo_root
 
     matches = [
         path for path in sorted((Path(repo_root()) / "configs" / "benchmark").glob("multabench_*k[0-9]*.json"))
@@ -448,7 +448,7 @@ def write_correction_job(cell: str | Path, render_config: str | Path | None = No
             and Path(json.loads(existing.read_text())["training_config_path"]).exists()):
         return existing
 
-    from tabgym.artifacts import read_json, write_json_atomic
+    from tabgym.core.artifacts import read_json, write_json_atomic
     from tabgym.data.pipeline import MaterializationJobConfig
     from tabgym.benchmark.job import EvaluationJobConfig
     from tabgym.post_training.materialize import load_rendered_manifest
@@ -486,7 +486,7 @@ def merged_aggregation(cell_aggregation: dict[str, Any], correction_rows: list[d
     """The cell's aggregation with the corrected tables' metrics in place of the old ones."""
 
     from tabgym.benchmark.aggregate import _summarize_aggregation
-    from tabgym.ids import stable_id
+    from tabgym.core.ids import stable_id
 
     config = cell_aggregation["config"]
     old_tables = {row["table_id"] for row in cell_aggregation["table_metrics"]
@@ -522,7 +522,7 @@ def merge_cell(cell: str | Path) -> dict[str, Any] | None:
     Returns None when each copy already carries this correction.
     """
 
-    from tabgym.artifacts import read_json, write_json_atomic
+    from tabgym.core.artifacts import read_json, write_json_atomic
     from tabgym.benchmark.aggregate import aggregate_predictions
     from tabgym.benchmark.predictions import iter_prediction_rows
 
@@ -571,7 +571,7 @@ def merge_episode_file(path: str | Path, correction: str | Path) -> int:
     place; the old file is kept next to it with a `.pre-label-correction` suffix.
     """
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
 
     path, correction = Path(path), Path(correction)
     payload = json.loads(path.read_text())
@@ -611,7 +611,7 @@ def _episode_list_key(payload: dict[str, Any]) -> str:
 def episode_file_copies(name: str) -> list[Path]:
     """Every copy of an episode file on this machine; the explorer reads both roots."""
 
-    from tabgym.paths import artifact_root, repo_root
+    from tabgym.core.paths import artifact_root, repo_root
 
     candidates = [Path(artifact_root()) / "episode-llm" / name, Path(repo_root()) / "results" / "episode-llm" / name]
     return [path for path in candidates if path.exists()]
@@ -652,7 +652,7 @@ def rescore_episode_file(name: str, *, python: str = "python") -> Path:
             "--prompt-format", header.get("prompt_format") or "plain",
         ]
     if not out.exists():
-        from tabgym.paths import repo_root
+        from tabgym.core.paths import repo_root
 
         environment = {**os.environ, "PYTHONPATH": str(repo_root())}
         subprocess.run(command, check=True, cwd=repo_root(), env=environment,
@@ -668,7 +668,7 @@ def rescore_episode_file(name: str, *, python: str = "python") -> Path:
 def episode_id_map() -> dict[str, str]:
     """Old to corrected episode ids, from every corrected render on this machine."""
 
-    from tabgym.paths import artifact_root
+    from tabgym.core.paths import artifact_root
 
     mapping: dict[str, str] = {}
     for audit in Path(artifact_root()).glob(f"*/*-{DIRECTORY_SUFFIX}/rendered/label-correction.json"):
@@ -684,7 +684,7 @@ def rename_baseline_labels(path: str | Path, ids: dict[str, str]) -> int:
     a corrected render on this machine maps it.
     """
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
 
     path = Path(path)
     payload = json.loads(path.read_text())

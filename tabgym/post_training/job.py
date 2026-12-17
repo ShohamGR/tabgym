@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any, ClassVar, Literal
 
-from tabgym.config import (
+from tabgym.core.config import (
     AdapterConfig,
     DistillationConfig,
     GRPOStageConfig,
@@ -15,8 +15,8 @@ from tabgym.config import (
     TrainerRuntimeConfig,
     WandbConfig,
 )
-from tabgym.ids import stable_id
-from tabgym.paths import identity_artifact_path, resolve_path_fields
+from tabgym.core.ids import stable_id
+from tabgym.core.paths import identity_artifact_path, resolve_path_fields
 from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT, SUPPORTED_PROMPT_FORMATS
 
 

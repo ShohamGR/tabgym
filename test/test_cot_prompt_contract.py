@@ -20,7 +20,7 @@ from tabgym.prompting.render import (
     RenderingConfig,
     render_training_example,
 )
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import RenderedTrainingExample, grpo_prompt
 from tabgym.post_training.rewards import extract_final_answer
 

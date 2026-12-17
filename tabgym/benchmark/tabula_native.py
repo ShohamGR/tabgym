@@ -11,7 +11,7 @@ from dataclasses import replace
 import json
 import re
 
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 from tabgym.prompting.prompt_format import PromptFormatter
 
 TABULA_REVISION = "7fab8a2b4ccc856536c9d6b4d87524501145f579"

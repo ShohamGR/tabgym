@@ -3,7 +3,7 @@ import threading
 import time
 from pathlib import Path
 
-from tabgym import safe_stop
+from tabgym.core import safe_stop
 from tabgym.benchmark import gpu_sleep
 
 

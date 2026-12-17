@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import numpy as np
 import torch
-from tabgym.inference import (
+from tabgym.core.inference import (
     choice_letter_token_ids,
     score_choices,
     score_values_with_metadata,

@@ -43,7 +43,7 @@ from tabgym.benchmark.vllm_scoring import split_query
 #: the scores do not change beyond rounding.
 PREFILL_CHUNK = int(os.environ.get("TABGYM_FORK_PREFILL_CHUNK", "8192"))
 #: Placement of the model over two or more GPUs of the process: ``balanced`` (an equal
-#: share of the layers on each visible GPU) or ``0:24GiB,1:44GiB`` (``tabgym.model_split``).
+#: share of the layers on each visible GPU) or ``0:24GiB,1:44GiB`` (``tabgym.core.model_split``).
 #: Unset, the model is on one GPU. The placement does not enter ``evaluation_id``.
 EVAL_SPLIT_ENV = "TABGYM_EVAL_SPLIT_MAX_MEMORY"
 #: The largest number of query suffixes in one forward pass.
@@ -280,7 +280,7 @@ class ForkScorer:
         if image_text is None:
             image_text = uses_image_text_class(model)
         cls = AutoModelForImageTextToText if image_text else AutoModelForCausalLM
-        from tabgym.model_split import placement, set_device_per_layer
+        from tabgym.core.model_split import placement, set_device_per_layer
 
         split = os.environ.get(EVAL_SPLIT_ENV, "").strip()
         where = placement(split) if split else {"device_map": device}
@@ -462,8 +462,8 @@ class ForkScorer:
 
         from tabgym.benchmark.task_metrics import _answer_symbols, _classification_prediction
         from tabgym.benchmark.vllm_scoring import bin_token_tree, expected_bin_row
-        from tabgym.inference import CandidateScoringResult
-        from tabgym.targets import TaskType, bin_centres, is_bin_transform
+        from tabgym.core.inference import CandidateScoringResult
+        from tabgym.core.targets import TaskType, bin_centres, is_bin_transform
 
         special = formatter.add_special_tokens
         encoded: dict[str, list[int]] = {}
@@ -487,7 +487,7 @@ class ForkScorer:
             else:
                 raise ValueError("the fork scorer scores classification and bin-ruler regression episodes only")
         tree = bin_token_tree(encode) if "bins100" in kinds else None
-        # Each bin ruler has its own centres (tabgym.targets.BIN_TRANSFORMS).
+        # Each bin ruler has its own centres (tabgym.core.targets.BIN_TRANSFORMS).
         centres = {example.answer_transform: bin_centres(example.answer_transform)
                    for example in examples if is_bin_transform(example.answer_transform)}
 

@@ -1,13 +1,38 @@
 # TabGym
 
+[![GitHub stars](https://img.shields.io/github/stars/ShohamGR/tabgym?style=social)](https://github.com/ShohamGR/tabgym/stargazers)
+[![Project page](https://img.shields.io/badge/project-page-1f77b4)](https://shohamgr.github.io/tabgym/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Code for the paper **TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models**.
+
+![A table, its prompt and the class probabilities that the LLM gives in one forward pass](docs/static/images/method.png)
 
 TabGym is a framework for post-training and evaluation of open-weight LLMs on few-shot tabular
 prediction. A table becomes a text prompt that holds the labeled rows and one query row. The model
 gives the answer of the query row in one forward pass: class probabilities for classification, and
 a distribution over 100 bins for regression.
 
-The project page is in `docs/` (open `docs/index.html` in a browser).
+The project page is https://shohamgr.github.io/tabgym/ (source in `docs/`).
+
+## Results
+
+Elo by number of labeled rows, for classification and regression on tables with text columns
+(semantic) and tables without them (numeric). TG-Qwen-27B is the best model of the paper.
+
+![Elo by number of labeled rows in four panels](docs/static/images/results.png)
+
+Classification Elo against the number of training tables (Qwen3.5-2B) and against model size
+(Qwen3.5 models).
+
+![Classification Elo against training tables and model size](docs/static/images/scaling.png)
+
+For regression, the model predicts one of 100 bins of the standardized target, and the prediction
+is the expected value of its distribution over the bins.
+
+![Regression with 100 bins of the standardized target](docs/static/images/regression.png)
+
+`results/elo.csv` holds the ratings of each model.
 
 ## Layout
 
@@ -22,6 +47,7 @@ tabgym/                 the Python package
     preprocessing/      column types, nulls, dates, splits
     baselines/          base class of the fitted models
     utils/              small helpers
+    core/               configs, paths, ids, artifacts, answer targets
 configs/
     post_training/      training recipes of the paper, renders of the validation set
     benchmark/          evaluation renders of the paper

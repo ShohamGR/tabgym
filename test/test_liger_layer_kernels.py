@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training import trl_trainers
 from tabgym.post_training.trl_trainers import (

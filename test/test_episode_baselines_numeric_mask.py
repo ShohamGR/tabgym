@@ -18,7 +18,7 @@ from tabgym.benchmark.episode_baselines import (
     preprocessing_version,
 )
 from tabgym.prompting.render import NUMERIC_MASK_TOKEN, RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.benchmark.episode_baselines import EXECUTION_CONTRACTS
 
 ROW_IDS = tuple(f"r{i}" for i in range(4))

@@ -38,7 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
-from tabgym.artifacts import read_json
+from tabgym.core.artifacts import read_json
 from pathlib import Path
 
 REPO = "TabArena/BeyondArena"

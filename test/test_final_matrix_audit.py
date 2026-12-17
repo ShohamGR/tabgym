@@ -14,7 +14,7 @@ from tools.audit_final_matrix import (
     selected_labels,
     validate_sft_handoff,
 )
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 
 
 SIZES = (2000, 4000, 8000, 16000, 32000)

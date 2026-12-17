@@ -231,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         RANGES_PATH.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n")
         print(f"{RANGES_PATH}: {len(payload['ranges'])} tables")
         return 0
-    from tabgym.paths import artifact_root
+    from tabgym.core.paths import artifact_root
 
     root = args.root or artifact_root()
     print(f"{write_cell_sidecars(root, args.out_root, args.force)} sidecars written under {args.out_root or root}")

@@ -5,7 +5,7 @@ import pytest
 import torch
 
 import tabgym.post_training.trl_trainers as adapters
-from tabgym.config import GRPOStageConfig, SFTStageConfig, TrainerRuntimeConfig
+from tabgym.core.config import GRPOStageConfig, SFTStageConfig, TrainerRuntimeConfig
 
 
 class _Args:

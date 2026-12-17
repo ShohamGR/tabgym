@@ -14,9 +14,9 @@ from tabgym.data.splits import (
     build_table_split,
     run_frozen_catalog_split_job,
 )
-from tabgym.artifacts import write_json_atomic
-from tabgym.manifests import TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.manifests import TableSplitManifest
+from tabgym.core.targets import TaskType
 from tabgym.registry.objects import SupervisedTask
 
 

@@ -3,7 +3,7 @@ import os
 from sentence_transformers import SentenceTransformer
 from sklearn.decomposition import PCA
 
-from tabgym.constants import SEED
+from tabgym.core.constants import SEED
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"  # Suppresses warning, avoids deadlock
 from typing import Dict, Set, Optional, List

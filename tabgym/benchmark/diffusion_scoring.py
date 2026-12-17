@@ -4,7 +4,7 @@ A masked diffusion model (LLaDA family) does not predict the next token. It
 predicts the token under a mask token. This module puts a mask token after
 the prompt, runs one forward pass and reads the logits at that mask position.
 It keeps only the logits of the candidate answer tokens and normalizes them
-again, so the result has the shape of :func:`tabgym.inference.score_single_token_values_batch`.
+again, so the result has the shape of :func:`tabgym.core.inference.score_single_token_values_batch`.
 
 The vocabulary of these models is large (126k to 157k tokens), so the full
 (batch, length, vocab) logits of a long prompt do not fit in GPU memory. The
@@ -26,7 +26,7 @@ from tabgym.prompting.prompt_format import PLAIN_FORMATTER, PromptFormatter
 if TYPE_CHECKING:
     import torch
 
-    from tabgym.inference import CandidateScoringResult
+    from tabgym.core.inference import CandidateScoringResult
 
 DiffusionAttention = Literal["block-causal", "bidirectional"]
 #: How the scorer gets logits at the mask positions only.
@@ -178,7 +178,7 @@ def _score_masked_answer_batch(
 ) -> list[CandidateScoringResult]:
     import torch
 
-    from tabgym.inference import CandidateScoringResult, _sync_device
+    from tabgym.core.inference import CandidateScoringResult, _sync_device
 
     if not prompts or len(prompts) != len(choice_values):
         raise ValueError("prompts and choice_values must be non-empty and aligned")

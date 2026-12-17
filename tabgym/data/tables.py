@@ -9,8 +9,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from tabgym.ids import stable_id, stable_seed
-from tabgym.targets import TaskType
+from tabgym.core.ids import stable_id, stable_seed
+from tabgym.core.targets import TaskType
 
 
 def canonical_cell(value: Any) -> dict[str, Any]:

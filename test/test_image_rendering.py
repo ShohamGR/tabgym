@@ -8,7 +8,7 @@ from tabgym.data.pipeline import build_token_counter
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 BASE = dict(template_version="tabgym-natural-v2")
 BUDGET64K = dict(

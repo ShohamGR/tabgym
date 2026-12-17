@@ -127,7 +127,7 @@ def embed_tables_for_render(tables, corpus_dir, row_partitions, components):
     from sklearn.preprocessing import StandardScaler
 
     from tabgym.data.images import image_columns, image_ref_sha
-    from tabgym.constants import SEED
+    from tabgym.core.constants import SEED
 
     vectors_by_sha = None
     result = []

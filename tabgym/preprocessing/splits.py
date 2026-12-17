@@ -5,7 +5,7 @@ import pandas as pd
 from pandas import DataFrame, Series
 from sklearn.model_selection import train_test_split
 
-from tabgym.constants import SEED
+from tabgym.core.constants import SEED
 
 VAL_RATIO = 0.1
 MAX_VAL_SIZE = 1000

@@ -30,8 +30,8 @@ import json
 from pathlib import Path
 
 from tabgym.data.t4.tables import ROLE_COLUMN
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
 
 
 #: Rough prompt cost of one feature in a serialized demonstration, measured on

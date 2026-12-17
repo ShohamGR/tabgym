@@ -7,7 +7,7 @@ RMSE-optimal point: on the sampling spike of 2026-10-23 (9B chat regression
 the samples beat the greedy string on R² by +0.056 at k=32 and +0.115 at k=4.
 ``sample_median`` draws ``samples`` answers at ``temperature`` and takes the
 median of the parsed values. The median commutes with the monotone answer
-transforms (tabgym.targets.AnswerTransform), so it is taken in the answer space
+transforms (tabgym.core.targets.AnswerTransform), so it is taken in the answer space
 and inverted once. ``expected_bin`` is for the bins100 transform only: it scores
 the 100 bin strings as candidates and takes the expectation of the bin centres
 under the softmax, the Bayes estimate for the squared-error metric.

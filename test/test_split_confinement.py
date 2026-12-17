@@ -13,8 +13,8 @@ import pytest
 
 from tabgym.data.sampling import EvaluationSamplingConfig, sample_evaluation_corpus
 from tabgym.data.tables import NormalizedTable
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
 
 TRAIN = [f"r{i}" for i in range(60)]
 TEST = [f"r{i}" for i in range(60, 120)]

@@ -11,7 +11,7 @@ from tabgym.benchmark.task_metrics import (
     is_latent_prompt, latent_steps_of, predict_rendered_examples,
     predict_rendered_examples_batched,
 )
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.latent_model import LatentWrapper, latent_answer_marker_ids
 from tabgym.post_training.records import RenderedTrainingExample
 

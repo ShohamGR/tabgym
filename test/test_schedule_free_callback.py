@@ -8,7 +8,7 @@ evaluation before it holds the gradient point, which is not the trained model.
 import pytest
 import torch
 
-from tabgym.config import TrainerRuntimeConfig
+from tabgym.core.config import TrainerRuntimeConfig
 from tabgym.post_training.schedule_free_callback import build_schedule_free_callback
 
 

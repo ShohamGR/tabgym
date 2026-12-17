@@ -18,7 +18,7 @@ import pytest
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _words(text: str) -> int:

@@ -31,7 +31,7 @@ import re
 from collections.abc import Iterator
 
 from tabgym.prompting.render import RenderingConfig
-from tabgym.targets import AnswerTransform, TaskType, parse_numeric
+from tabgym.core.targets import AnswerTransform, TaskType, parse_numeric
 from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 from collections.abc import Sequence
 
-from tabgym.artifacts import load_typed_json
+from tabgym.core.artifacts import load_typed_json
 from tabgym.data.materialize import EpisodeManifest, materialize_source_episodes
 from tabgym.data.sampling import (
     EpisodeSamplingConfig,
@@ -18,10 +18,10 @@ from tabgym.data.sampling import (
     sample_source_corpus,
 )
 from tabgym.data.tables import NormalizedTable, load_manifest_tables
-from tabgym.manifests import TableSplitManifest
+from tabgym.core.manifests import TableSplitManifest
 from tabgym.prompting.render import RenderingConfig, render_training_corpus
 from tabgym.post_training.materialize import RenderedExampleManifest, materialize_rendered_examples
-from tabgym.paths import resolve_path_fields
+from tabgym.core.paths import resolve_path_fields
 
 
 def build_token_counter(rendering: RenderingConfig):
@@ -162,7 +162,7 @@ def build_episode_artifacts(
         # Episodes are sampled from the untouched tables, so the manifest id
         # matches the one of the `img` and `noimg` renders.
         from tabgym.data.image_embeddings import embed_tables_for_render
-        from tabgym.paths import resolve_artifact_path
+        from tabgym.core.paths import resolve_artifact_path
 
         if not row_partitions:
             raise ValueError("the embedding render needs the train/test row partitions")

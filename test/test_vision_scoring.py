@@ -15,7 +15,7 @@ from tabgym.benchmark.vision_scoring import (
     linearize_patch_convs,
     score_image_prompts_batch,
 )
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import RenderedTrainingExample
 
 REV = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"

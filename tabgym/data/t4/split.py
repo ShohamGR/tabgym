@@ -18,9 +18,9 @@ import argparse
 import json
 from pathlib import Path
 
-from tabgym.ids import stable_seed
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.ids import stable_seed
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
 
 
 def build_t4_split(

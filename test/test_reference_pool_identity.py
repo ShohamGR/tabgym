@@ -6,7 +6,7 @@ becoming a different job. Only when ``metric_for_best_model`` reads the rating
 does the pool decide what is exported, and then it is part of the identity.
 """
 
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.benchmark import reference_pool
 from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
@@ -83,7 +83,7 @@ def test_base_llm_prediction_identity_includes_chat_format():
     )
     assert plain != chat
     # Plain keeps the id every existing base-LLM artifact was written under.
-    from tabgym.ids import stable_id
+    from tabgym.core.ids import stable_id
     assert plain == stable_id("base-llm-predictions", {
         "base_model": "m", "revision": "r", "eval_manifest_id": "e",
         "task_types": ["classification"], "scoring_version": reference_pool.SCORING_VERSION,

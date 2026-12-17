@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from tabgym.data.tables import NormalizedTable
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _clean_columns(frame) -> None:

@@ -7,7 +7,7 @@ from tabgym.data.materialize import (
     materialize_source_episodes,
 )
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _classification(index=0):

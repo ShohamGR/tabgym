@@ -12,7 +12,7 @@ from tabgym.benchmark.task_metrics import (
     _generate_numbers_batch,
     _recover_from_oom,
 )
-from tabgym.inference import score_single_token_values_batch, score_values_with_metadata
+from tabgym.core.inference import score_single_token_values_batch, score_values_with_metadata
 
 
 class Encoding(dict):

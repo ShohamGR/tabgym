@@ -2,7 +2,7 @@ import pytest
 
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.prompting.prompt_format import PLAIN_FORMATTER, build_prompt_formatter
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import GRPORecord, RenderedTrainingExample, SFTRecord, trl_rows
 
 
@@ -293,7 +293,7 @@ class _ChatTemplateOnlyTokenizer:
 
 
 def test_chat_prompt_format_rejects_a_non_default_dataset_builder():
-    from tabgym.config import SFTStageConfig, TrainerRuntimeConfig
+    from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig
     from tabgym.post_training.job import TrainingJobConfig
     from tabgym.post_training.records import to_hf_dataset
     from tabgym.post_training.runner import _sft_datasets

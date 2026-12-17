@@ -2,7 +2,7 @@ from dataclasses import asdict, replace
 
 import pytest
 
-from tabgym.config import DistillationConfig
+from tabgym.core.config import DistillationConfig
 from tabgym.post_training.job import TrainingJobConfig
 
 PLAIN_2B = "configs/post_training/qwen35_2b_kmix128_nested_wsds.json"

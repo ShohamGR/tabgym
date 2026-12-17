@@ -51,7 +51,7 @@ def _config(path: str):
 
 
 def _run_dir(config) -> Path:
-    from tabgym.paths import resolve_artifact_path
+    from tabgym.core.paths import resolve_artifact_path
 
     return Path(resolve_artifact_path(config.output_dir))
 
@@ -141,7 +141,7 @@ def score(args) -> int:
 
     from importlib.metadata import version
 
-    from tabgym.artifacts import read_json, write_json_atomic
+    from tabgym.core.artifacts import read_json, write_json_atomic
     from tabgym.benchmark.job import evaluate_with_vllm, load_vllm_scorer
     from tabgym.benchmark.reference_pool import (
         load_reference_pool, rating_metrics, verify_pool_against_corpus,

@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tabgym import safe_stop
+from tabgym.core import safe_stop
 
 
 def _ignores_sigterm(pid: int) -> bool:

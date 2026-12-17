@@ -112,7 +112,7 @@ def write_rows(output_dir: Path, dataset_id: str, evaluation_id: str,
                rows: Sequence[dict[str, Any]]) -> Path:
     """Write the rows of a finished dataset in one rename."""
 
-    from tabgym.ids import canonical_json
+    from tabgym.core.ids import canonical_json
 
     path = rows_path(output_dir, dataset_id, evaluation_id)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -134,7 +134,7 @@ def append_part(output_dir: Path, dataset_id: str, evaluation_id: str, owner: st
                 rows: Sequence[dict[str, Any]]) -> Path:
     """Append the rows of one chunk to the part file of `owner`."""
 
-    from tabgym.ids import canonical_json
+    from tabgym.core.ids import canonical_json
 
     path = part_path(output_dir, dataset_id, evaluation_id, owner)
     path.parent.mkdir(parents=True, exist_ok=True)

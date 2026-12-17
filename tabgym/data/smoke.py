@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig
 from tabgym.data.pipeline import MaterializationJobConfig, build_episode_artifacts
 from tabgym.data.sampling import EpisodeSamplingConfig
 from tabgym.data.tables import normalize_table
-from tabgym.manifests import TableRecord, TableSplitManifest
+from tabgym.core.manifests import TableRecord, TableSplitManifest
 from tabgym.prompting.render import RenderingConfig
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.job import TrainingJobConfig
 
 

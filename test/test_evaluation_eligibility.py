@@ -18,7 +18,7 @@ from tabgym.data.splits import (
     evaluation_eligibility_config,
 )
 from tabgym.data.tables import subsample_rows
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def test_feature_count_never_excludes_an_evaluation_table():
@@ -106,7 +106,7 @@ def test_regression_subsample_is_deterministic_and_capped():
 
 
 def test_manifest_carries_the_cap_so_loading_is_reproducible():
-    from tabgym.manifests import TableRecord, TableSplitManifest
+    from tabgym.core.manifests import TableRecord, TableSplitManifest
 
     record = TableRecord(
         table_id="t", source_family_id="t", task_type=TaskType.CLASSIFICATION,
@@ -121,7 +121,7 @@ def test_manifest_carries_the_cap_so_loading_is_reproducible():
 
 
 def test_manifests_frozen_before_subsampling_keep_their_identity():
-    from tabgym.manifests import TableRecord, TableSplitManifest
+    from tabgym.core.manifests import TableRecord, TableSplitManifest
 
     record = TableRecord(
         table_id="t", source_family_id="t", task_type=TaskType.CLASSIFICATION,

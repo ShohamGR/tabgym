@@ -19,7 +19,7 @@ import pytest
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 # The characters that both (a) str.splitlines() treats as a line break and
 # (b) survive rendering literally into the payload. JSON escapes everything

@@ -1,5 +1,5 @@
 import tyro
-from tabgym.config import (
+from tabgym.core.config import (
     ExperimentConfig,
     PolicyInitConfig,
     PromptConfig,

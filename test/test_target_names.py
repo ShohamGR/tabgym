@@ -11,7 +11,7 @@ from tabgym.data.target_names import (
     MAP_PATH, build_target_names, load_target_names, rerender, swap_target_name, target_name_map_id,
 )
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import iter_rendered_examples, materialize_rendered_examples
 
 FAMILY = "ba-healthcare_insurance_expenses"

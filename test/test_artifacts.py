@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from tabgym.artifacts import load_typed_json, write_json_atomic
-from tabgym.ids import canonical_json, stable_id, stable_seed
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.artifacts import load_typed_json, write_json_atomic
+from tabgym.core.ids import canonical_json, stable_id, stable_seed
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
 
 
 def _records():

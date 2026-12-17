@@ -28,7 +28,7 @@ import pandas as pd
 
 from tabgym.data.t4.select_corpus import MAX_FEATURES, _is_classification_target
 from tabgym.data.t4.tables import _clean_columns
-from tabgym.paths import resolve_artifact_path as expand_path
+from tabgym.core.paths import resolve_artifact_path as expand_path
 
 AUDIT_SEED = 20261014
 #: Rows sampled from a table before the cross-validated fits.

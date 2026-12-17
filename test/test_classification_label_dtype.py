@@ -21,7 +21,7 @@ import pytest
 
 from tabgym.data.tables import NormalizedTable
 from tabgym.data.t4.tables import load_t4_table
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _table(target_values):

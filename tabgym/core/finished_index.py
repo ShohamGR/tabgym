@@ -18,8 +18,8 @@ A line holds the path relative to the artifact root and a header:
 
 This module uses the standard library only, so the Cluster login node can run it.
 
-    python -m tabgym.finished_index build --results results --out FILE [--also ARTIFACT_ROOT]
-    python -m tabgym.finished_index merge --out FILE INDEX [INDEX ...]
+    python -m tabgym.core.finished_index build --results results --out FILE [--also ARTIFACT_ROOT]
+    python -m tabgym.core.finished_index merge --out FILE INDEX [INDEX ...]
 """
 
 from __future__ import annotations

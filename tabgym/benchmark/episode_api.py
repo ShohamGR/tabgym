@@ -691,7 +691,7 @@ def main() -> int:
     if not api_key and not args.dry_run:
         raise RuntimeError(f"API key environment variable is missing: {args.api_key_env}")
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
     from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     manifest = load_rendered_manifest(args.rendered)
@@ -708,7 +708,7 @@ def main() -> int:
     if args.support_sets:
         # Draw s of a task has the episode seed stable_seed(global_seed, task, s) in
         # every corpus of one sampling config (tools/subset_shared_render.py).
-        from tabgym.ids import stable_seed
+        from tabgym.core.ids import stable_seed
 
         seeds: dict[str, set[int]] = {}
 

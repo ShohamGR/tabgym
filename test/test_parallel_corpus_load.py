@@ -8,7 +8,7 @@ from tabgym.post_training import materialize
 def _corpus(tmp_path, shard_size=4):
     """A rendered corpus of 12 examples in shards of ``shard_size`` examples."""
 
-    from tabgym.targets import TaskType
+    from tabgym.core.targets import TaskType
     from tabgym.post_training.records import RenderedTrainingExample, SourceEpisode
 
     examples = []

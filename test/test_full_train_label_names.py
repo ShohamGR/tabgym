@@ -15,7 +15,7 @@ import pytest
 import tabgym.benchmark.episode_baselines as eb
 from tabgym.data.label_corrections import CORRECTION_VERSION
 from tabgym.data.tables import NormalizedTable
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 FAMILY = "mt-product-sentiment"
 TABLE = "mt-product-sentiment-f0"

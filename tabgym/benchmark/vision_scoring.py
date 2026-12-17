@@ -17,7 +17,7 @@ from typing import Any
 import torch
 
 from tabgym.data.images import load_cached_image
-from tabgym.inference import CandidateScoringResult, score_last_position_batch
+from tabgym.core.inference import CandidateScoringResult, score_last_position_batch
 from tabgym.prompting.prompt_format import PLAIN_FORMATTER
 
 #: The text of one image before the processor expands the pad token to one

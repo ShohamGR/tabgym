@@ -14,11 +14,11 @@ from collections.abc import Sequence
 import numpy as np
 
 from tabgym.benchmark.regression_decoding import RegressionDecoding
-from tabgym.inference import (
+from tabgym.core.inference import (
     score_single_token_values_batch, score_token_sequences, score_values_with_metadata,
 )
 from tabgym.prompting.prompt_format import PLAIN_FORMATTER, PromptFormatter
-from tabgym.targets import BIN_COUNT, AnswerTransform, TaskType, bin_centres, is_bin_transform
+from tabgym.core.targets import BIN_COUNT, AnswerTransform, TaskType, bin_centres, is_bin_transform
 from tabgym.post_training.records import ANSWER_MARKER, REASONING_MARKER, RenderedTrainingExample
 from tabgym.post_training.rewards import extract_final_answer
 

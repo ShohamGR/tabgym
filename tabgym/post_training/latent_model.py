@@ -174,7 +174,7 @@ def batch_loop_difference(model: Any, tokenizer: Any, examples: list[Any], devic
 
     import numpy as np
 
-    from tabgym.inference import score_single_token_values_batch
+    from tabgym.core.inference import score_single_token_values_batch
 
     prompts = [example.prompt for example in examples]
     choices = [list(example.answer_choices) for example in examples]
@@ -199,7 +199,7 @@ def train_infer_difference(model: LatentWrapper, tokenizer: Any, examples: list[
     maximum absolute difference of the two logit vectors.
     """
 
-    from tabgym.targets import TaskType
+    from tabgym.core.targets import TaskType
     from tabgym.post_training.latent import LATENT_MASK_KEY
     from tabgym.post_training.records import SFTRecord
 

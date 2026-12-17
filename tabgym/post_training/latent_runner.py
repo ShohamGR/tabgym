@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Callable, Sequence
 
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.post_training.distributed import world_size
 from tabgym.post_training.runner import _finite_metrics, _last_checkpoint, _sft_datasets
 

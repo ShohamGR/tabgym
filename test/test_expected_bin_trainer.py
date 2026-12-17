@@ -10,8 +10,8 @@ import torch
 from tabgym.benchmark import reference_pool
 from tabgym.benchmark.regression_decoding import RegressionDecoding
 from tabgym.benchmark.task_metrics import BIN_STRINGS, predict_rendered_examples
-from tabgym.inference import score_token_sequences
-from tabgym.targets import TaskType, bin_centres
+from tabgym.core.inference import score_token_sequences
+from tabgym.core.targets import TaskType, bin_centres
 from tabgym.post_training.job import TrainingJobConfig
 
 

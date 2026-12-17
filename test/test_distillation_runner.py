@@ -8,13 +8,13 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from tabgym.config import DistillationConfig, SFTStageConfig, TrainerRuntimeConfig
+from tabgym.core.config import DistillationConfig, SFTStageConfig, TrainerRuntimeConfig
 from tabgym.post_training import runner
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training.records import SFTRecord, to_tokenized_sft_dataset
 from tabgym.post_training.teacher_logprobs import TeacherManifest, TeacherStore
 from tabgym.post_training.trl_trainers import DistillingCollator
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _config(tmp_path, *, milestones=(16, 32, 48), max_steps=48, **runtime):

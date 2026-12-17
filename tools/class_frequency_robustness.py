@@ -38,9 +38,9 @@ sys.path.insert(0, str(REPO))
 import numpy as np
 import pandas as pd
 
-from tabgym.artifacts import open_shard_text, write_json_atomic
+from tabgym.core.artifacts import open_shard_text, write_json_atomic
 from tabgym.benchmark.class_frequency import frequency_log_loss
-from tabgym.paths import artifact_root, resolve_artifact_path
+from tabgym.core.paths import artifact_root, resolve_artifact_path
 
 
 def source_test_labels(suite, manifest, entry, cache):

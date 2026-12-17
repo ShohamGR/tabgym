@@ -23,7 +23,7 @@ from tabgym.benchmark.aggregate import (
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training.runner import require_reference_pool, run_training_job
 from tabgym.post_training.run_claim import RunOwnedElsewhere
-from tabgym.safe_stop import RUN_OWNED_ELSEWHERE_EXIT
+from tabgym.core.safe_stop import RUN_OWNED_ELSEWHERE_EXIT
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "evaluate-base-comparison":
         from tabgym.benchmark.base_job import run_base_comparison
-        from tabgym.paths import resolve_artifact_path
+        from tabgym.core.paths import resolve_artifact_path
         run_base_comparison(args.render_config, resolve_artifact_path(args.output),
                             benchmark=args.benchmark, support_size=args.support_size,
                             native=args.native_tabula)

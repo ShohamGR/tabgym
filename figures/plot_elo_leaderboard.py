@@ -147,11 +147,11 @@ OURS = "tg-qwen-27b"
 #: BeyondArena cells stop at k=8 (classification: k=4). Kumo-TLP has classification cells only, and no cell for a task
 #: with more than 8 classes.
 NOTES = {"tabula-8b": "classification, k \u2264 32", "tabxllm-8b": "k \u2264 32, BeyondArena k \u2264 8",
-         "kumo-tlp": "classification, \u2264 8 classes"}
+         "kumo-tlp": "\u2264 8 classes"}
 #: Entries with one task type that still get a row on a board of both task types.
 ONE_TASK = {"tabula-8b", "kumo-tlp"}
 #: The drawn models; the strongest of ``GBDTS`` joins them.
-DRAWN = (OURS, "causilo", "kumo", "tabpfnv3p5", "realmlp", "tabxllm-8b", "tabula-8b")
+DRAWN = (OURS, "causilo", "kumo", "kumo-tlp", "tabpfnv3p5", "realmlp", "tabxllm-8b", "tabula-8b")
 #: Model -> (name, kind tag, bar colour).
 COLOURS = {"Tabular LLM (ours)": "tab:blue", "Tabular foundation model": "tab:orange",
            "Gradient-boosted trees": "tab:green", "Neural network": "tab:purple", "Other tabular LLM": "tab:pink",

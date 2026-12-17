@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Callable, Iterable, Mapping
 
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.data.materialize import iter_source_episodes, load_episode_manifest
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.benchmark.aggregate import _protocol_metric
@@ -36,8 +36,8 @@ from tabgym.benchmark.rating import (
     to_elo,
 )
 from tabgym.benchmark.task_metrics import table_metric
-from tabgym.ids import stable_id
-from tabgym.paths import portable_artifact_path, resolve_artifact_path
+from tabgym.core.ids import stable_id
+from tabgym.core.paths import portable_artifact_path, resolve_artifact_path
 from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT, build_prompt_formatter
 from tabgym.post_training.materialize import RenderedExampleManifest, load_rendered_manifest
 

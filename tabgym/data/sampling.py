@@ -9,9 +9,9 @@ import numpy as np
 
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
-from tabgym.ids import stable_id, stable_seed
-from tabgym.manifests import TableSplitManifest
-from tabgym.targets import TaskType, regression_reference, render_numeric
+from tabgym.core.ids import stable_id, stable_seed
+from tabgym.core.manifests import TableSplitManifest
+from tabgym.core.targets import TaskType, regression_reference, render_numeric
 
 
 @dataclass(frozen=True)

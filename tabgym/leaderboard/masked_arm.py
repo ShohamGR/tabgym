@@ -18,7 +18,7 @@ models were actually shown, and cached next to the corpus.
 
 from __future__ import annotations
 
-from tabgym.artifacts import list_shards, open_shard_text
+from tabgym.core.artifacts import list_shards, open_shard_text
 
 import json
 import re

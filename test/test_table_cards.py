@@ -11,7 +11,7 @@ from tabgym.data.table_cards import (
 )
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _example():

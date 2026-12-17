@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training.latent_model import LatentWrapper
 from tabgym.post_training.latent_runner import (

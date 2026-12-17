@@ -29,7 +29,7 @@ from tabgym.benchmark.episode_baselines import (
     TABPFNV3_EXECUTION_VERSION,
     TABPFNV35_EXECUTION_VERSION,
 )
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 from tabgym.leaderboard.explorer_data import (
     TIDY_COLUMNS,
     _table_log_loss,

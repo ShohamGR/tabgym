@@ -15,7 +15,7 @@ from dataclasses import asdict
 
 import pytest
 
-from tabgym.config import TrainerRuntimeConfig
+from tabgym.core.config import TrainerRuntimeConfig
 
 SCHEDULE_FIELDS = (
     "optim", "lr_scheduler_type", "warmup_ratio", "weight_decay",

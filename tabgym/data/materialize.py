@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tabgym.artifacts import read_shard
+from tabgym.core.artifacts import read_shard
 
 from dataclasses import asdict, dataclass
 from hashlib import sha256
@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Iterable, Iterator
 
-from tabgym.artifacts import jsonl_lines as _jsonl_lines
-from tabgym.artifacts import load_typed_json, write_json_atomic, write_text_atomic
+from tabgym.core.artifacts import jsonl_lines as _jsonl_lines
+from tabgym.core.artifacts import load_typed_json, write_json_atomic, write_text_atomic
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.ids import canonical_json, stable_id
-from tabgym.targets import TaskType
+from tabgym.core.ids import canonical_json, stable_id
+from tabgym.core.targets import TaskType
 
 
 @dataclass(frozen=True)

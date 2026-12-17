@@ -8,7 +8,7 @@ from tabgym.data.table_cards import GENERIC_TASK_LINE, TableCardManifest
 from tabgym.data.table_cards_job import TableCardJobConfig, run_table_card_job
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import materialize_rendered_examples
 
 

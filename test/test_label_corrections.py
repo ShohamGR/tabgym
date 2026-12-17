@@ -9,7 +9,7 @@ from tabgym.data.label_corrections import (
 )
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 FAMILY = "mt-product-sentiment"
 CHOICES = ("Cannot Say", "Negative", "No Sentiment", "Positive")

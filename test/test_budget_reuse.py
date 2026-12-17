@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.benchmark.budget_reuse import (
     PartialReuse,
@@ -15,7 +15,7 @@ from tabgym.benchmark.budget_reuse import (
 )
 from tabgym.benchmark.job import EvaluationJobConfig, run_evaluation_job
 from tabgym.benchmark.predictions import iter_prediction_rows
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.job import TrainingJobConfig
 from tabgym.post_training.materialize import materialize_rendered_examples
 from tabgym.post_training.records import RenderedTrainingExample

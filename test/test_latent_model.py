@@ -2,7 +2,7 @@ import pytest
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
 
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.latent import LATENT_MASK_KEY
 from tabgym.post_training.latent_model import LatentWrapper, latent_hidden_source
 from tabgym.post_training.records import SFTRecord

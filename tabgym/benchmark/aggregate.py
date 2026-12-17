@@ -20,15 +20,15 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.benchmark.utility import METRIC_IS_HIGHER_BETTER
 from tabgym.data.splits import DatasetCatalog
 from tabgym.benchmark.predictions import iter_prediction_rows, load_prediction_manifest
 from tabgym.benchmark.protocols import protocol_family
 from tabgym.benchmark.protocols import protocol_metric as _benchmark_protocol_metric
 from tabgym.benchmark.task_metrics import cross_set_auc, has_shared_support_sets, per_support_set, table_metric
-from tabgym.ids import stable_id, stable_seed
-from tabgym.paths import resolve_path_fields
+from tabgym.core.ids import stable_id, stable_seed
+from tabgym.core.paths import resolve_path_fields
 
 
 @dataclass(frozen=True)

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from tabgym.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
+from tabgym.core.config import SFTStageConfig, TrainerRuntimeConfig, WandbConfig
 from tabgym.post_training.job import TrainingJobConfig
 
 

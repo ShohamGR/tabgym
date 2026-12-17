@@ -11,7 +11,7 @@ import tempfile
 from typing import Any, TypeVar
 from collections.abc import Callable
 
-from tabgym.ids import canonical_json
+from tabgym.core.ids import canonical_json
 
 
 T = TypeVar("T")

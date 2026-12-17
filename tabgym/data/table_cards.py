@@ -17,8 +17,8 @@ import random
 import re
 from collections.abc import Callable
 
-from tabgym.artifacts import read_json, write_json_atomic
-from tabgym.ids import stable_id
+from tabgym.core.artifacts import read_json, write_json_atomic
+from tabgym.core.ids import stable_id
 from tabgym.post_training.records import RenderedTrainingExample
 
 #: The default instruction, so the existing card configs keep their job ids.
@@ -547,7 +547,7 @@ def main(argv: list[str] | None = None) -> int:
         from transformers import AutoTokenizer
 
         from tabgym.data.target_names import STRABLE_MAP_PATH
-        from tabgym.paths import portable_artifact_path
+        from tabgym.core.paths import portable_artifact_path
 
         source = TableCardManifest.load(args.manifest)
         tokenizer = AutoTokenizer.from_pretrained(source.header["card_tokenizer_name"],
@@ -563,7 +563,7 @@ def main(argv: list[str] | None = None) -> int:
         from transformers import AutoTokenizer
 
         from tabgym.data.target_names import MAP_PATH
-        from tabgym.paths import portable_artifact_path
+        from tabgym.core.paths import portable_artifact_path
 
         source = TableCardManifest.load(args.manifest)
         map_id = json.loads(MAP_PATH.read_text(encoding="utf-8"))["map_id"]

@@ -12,7 +12,7 @@ from tabgym.preprocessing.nulls import raise_if_null_target
 from tabgym.preprocessing.sparse import densify_objects
 from sklearn.model_selection import train_test_split as _sk_train_test_split
 
-from tabgym.constants import SEED
+from tabgym.core.constants import SEED
 from tabgym.preprocessing.splits import do_split
 from tabgym.utils.metrics import calculate_metric, Metrics
 
@@ -22,7 +22,7 @@ from tabgym.preprocessing.feat_types import classify_semantic_features
 from tabgym.preprocessing.numerical import fit_numerical_median, transform_numerical_features
 from tabgym.preprocessing.target import transform_preprocess_y, fit_preprocess_y
 from tabgym.preprocessing.text_embeddings import fit_text_encoders, transform_text_features
-from tabgym.constants import CPU
+from tabgym.core.constants import CPU
 from tabgym.registry.objects import SupervisedTask
 from tabgym.utils.warnings import silence_baselines_prints
 

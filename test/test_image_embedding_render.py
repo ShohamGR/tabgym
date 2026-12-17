@@ -8,7 +8,7 @@ import pytest
 
 from tabgym.data.image_embeddings import embedding_paths, embed_tables_for_render
 from tabgym.data.tables import NormalizedTable
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 ROWS = tuple(f"r{i}" for i in range(6))
 SHAS = [f"{i:016x}" for i in range(6)]

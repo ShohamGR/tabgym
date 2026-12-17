@@ -58,7 +58,7 @@ def repo_root() -> Path:
     declared = os.environ.get(REPO_ROOT_ENV, "").strip()
     if declared:
         return Path(declared).expanduser()
-    return Path(__file__).resolve().parents[1]
+    return Path(__file__).resolve().parents[2]
 
 
 def artifact_root() -> Path:

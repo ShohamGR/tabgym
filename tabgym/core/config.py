@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 import math
 from typing import Literal
 
-from tabgym.targets import RegressionTargetConfig
+from tabgym.core.targets import RegressionTargetConfig
 
 
 @dataclass
@@ -174,7 +174,7 @@ class TrainerRuntimeConfig:
     model_dtype: Literal["bfloat16", "float16", "float32"] = "bfloat16"
     #: Attention kernel. "sdpa" dispatches to flash/memory-efficient backends when
     #: dtype and shape allow; "flash_attention_2" requires the flash-attn package;
-    #: "sdpa_sliding_flex" (tabgym/sliding_flex_attention.py) runs sliding-window
+    #: "sdpa_sliding_flex" (tabgym/core/sliding_flex_attention.py) runs sliding-window
     #: layers through flex attention and the other layers through SDPA.
     attn_implementation: str = "sdpa"
     #: The kernel that ``job_id`` records in place of ``attn_implementation``, or

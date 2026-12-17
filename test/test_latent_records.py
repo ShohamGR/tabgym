@@ -1,4 +1,4 @@
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.latent import curriculum_completion
 from tabgym.post_training.records import SFTRecord
 

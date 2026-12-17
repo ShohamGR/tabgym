@@ -7,7 +7,7 @@ import re
 from typing import Any
 from collections.abc import Sequence
 
-from tabgym.targets import TaskType, parse_numeric
+from tabgym.core.targets import TaskType, parse_numeric
 
 #: An answer line of a completion: the word Answer, a colon, then the answer.
 ANSWER_LINE = re.compile(r"(?im)^[\t ]*Answer[\t ]*:[\t ]*")

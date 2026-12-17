@@ -147,7 +147,7 @@ DLM_MODEL = "inclusionAI/LLaDA2.0-mini"
 
 def _dlm_examples(task_types=("classification", "classification")):
     from tabgym.data.source_episodes import SourceEpisode
-    from tabgym.targets import TaskType
+    from tabgym.core.targets import TaskType
     from tabgym.post_training.records import RenderedTrainingExample
 
     examples = []
@@ -208,7 +208,7 @@ def _score_dlm(monkeypatch, tmp_path, *, attention=None, label="llada2-mini"):
 
     from tabgym.benchmark import budget_reuse, diffusion_scoring
     from tabgym.benchmark.episode_llm import score
-    from tabgym.inference import CandidateScoringResult
+    from tabgym.core.inference import CandidateScoringResult
     from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT
 
     calls = {}
@@ -282,7 +282,7 @@ def test_a_taken_claim_pulls_the_cluster_partial(monkeypatch, tmp_path):
     monkeypatch.setattr(episode_llm.subprocess, "run", run)
     out = tmp_path / "episode-llm" / "x.json"
     assert episode_llm.CellClaim(out).take()
-    actions = [call[3] if call[1:3] == ["-m", "tabgym.cell_guard"] else Path(call[0]).name for call in calls]
+    actions = [call[3] if call[1:3] == ["-m", "tabgym.core.cell_guard"] else Path(call[0]).name for call in calls]
     assert actions == ["check", "claim", "pull_cluster_partial.sh"]
     assert calls[-1][1] == str(out)
 

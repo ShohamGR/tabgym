@@ -20,7 +20,7 @@ import numpy as np
 import pytest
 import torch
 
-from tabgym.inference import score_values_with_metadata
+from tabgym.core.inference import score_values_with_metadata
 
 
 class _FakeTokenizer:

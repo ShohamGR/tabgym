@@ -22,7 +22,7 @@ without the renders. Rebuild it on the machine that holds the renders:
 
 from __future__ import annotations
 
-from tabgym.artifacts import list_shards, open_shard_text
+from tabgym.core.artifacts import list_shards, open_shard_text
 
 import argparse
 import glob

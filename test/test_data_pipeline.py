@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from tabgym.artifacts import write_json_atomic
+from tabgym.core.artifacts import write_json_atomic
 from tabgym.data.pipeline import (
     MaterializationJobConfig,
     build_episode_artifacts,
@@ -11,9 +11,9 @@ from tabgym.data.pipeline import (
 )
 from tabgym.data.sampling import EpisodeSamplingConfig, EvaluationSamplingConfig
 from tabgym.data.tables import load_registered_table
-from tabgym.manifests import TableRecord, TableSplitManifest
+from tabgym.core.manifests import TableRecord, TableSplitManifest
 from tabgym.prompting.render import RenderingConfig
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.registry.objects import SupervisedTask
 
 

@@ -1,7 +1,7 @@
 import pytest
 
 from tabgym.data.source_episodes import SourceEpisode
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import iter_rendered_examples, materialize_rendered_examples
 from tabgym.post_training.records import RenderedTrainingExample
 
@@ -52,7 +52,7 @@ def _embedding_fixture(tmp_path):
 
     from tabgym.data.image_embeddings import embedding_paths
     from tabgym.data.tables import NormalizedTable
-    from tabgym.manifests import TableRecord, TableSplitManifest
+    from tabgym.core.manifests import TableRecord, TableSplitManifest
 
     rows = tuple(f"r{i}" for i in range(12))
     shas = [f"{i:016x}" for i in range(12)]

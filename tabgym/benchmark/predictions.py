@@ -11,8 +11,8 @@ import tempfile
 from typing import Any
 from collections.abc import Iterable, Iterator
 
-from tabgym.artifacts import load_typed_json, write_json_atomic
-from tabgym.ids import canonical_json, stable_id
+from tabgym.core.artifacts import load_typed_json, write_json_atomic
+from tabgym.core.ids import canonical_json, stable_id
 
 
 @dataclass(frozen=True)

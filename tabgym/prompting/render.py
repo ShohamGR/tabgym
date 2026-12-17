@@ -14,9 +14,9 @@ from collections.abc import Callable, Sequence
 from tabgym.data.images import image_columns, image_ref_sha
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable, canonical_cell
-from tabgym.ids import stable_id
-from tabgym.paths import resolve_artifact_path
-from tabgym.targets import (
+from tabgym.core.ids import stable_id
+from tabgym.core.paths import resolve_artifact_path
+from tabgym.core.targets import (
     ANSWER_TRANSFORMS, NUMERIC_NOTATIONS, AnswerTransform, RegressionTargetConfig, TaskType,
     render_numeric,
 )
@@ -251,7 +251,7 @@ class RenderingConfig:
     #: recognizes a table by its published column order scores higher on
     #: "original" (tabgym.data.column_order).
     column_order: str = ""
-    #: Regression answer arm, one of tabgym.targets.ANSWER_TRANSFORMS. "" writes
+    #: Regression answer arm, one of tabgym.core.targets.ANSWER_TRANSFORMS. "" writes
     #: the raw target under the digit rule above. "zscore" writes the target in
     #: support units ((value - support median) / support scale, two decimals),
     #: "bins100" the index of the nearest of 100 sinh-spaced centres of that z,

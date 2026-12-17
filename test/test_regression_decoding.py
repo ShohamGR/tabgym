@@ -13,7 +13,7 @@ from tabgym.benchmark.regression_decoding import (
     RegressionDecoding, combine_samples, sample_seed,
 )
 from tabgym.benchmark.vllm_scoring import VllmScorer
-from tabgym.targets import TaskType, bin_centres
+from tabgym.core.targets import TaskType, bin_centres
 
 
 def test_greedy_is_the_default_and_adds_nothing_to_an_identity():

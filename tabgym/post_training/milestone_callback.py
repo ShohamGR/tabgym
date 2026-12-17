@@ -70,14 +70,14 @@ def build_resume_save_callback(every: int | str | None):
 def build_safe_stop_callback():
     """Save a checkpoint and stop the run at the step end after a safe-stop request.
 
-    The callback asks all ranks at each step end (`tabgym.safe_stop`), so all
+    The callback asks all ranks at each step end (`tabgym.core.safe_stop`), so all
     ranks save and stop at the same step. Put it before the schedule-free
     callback, which reads the should_save that this callback sets.
     """
 
     from transformers import TrainerCallback
 
-    from tabgym import safe_stop
+    from tabgym.core import safe_stop
 
     class SafeStopCallback(TrainerCallback):
         def on_step_end(self, args, state, control, **kwargs):

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Iterator
 
-from tabgym.paths import artifact_root, portable_artifact_path
+from tabgym.core.paths import artifact_root, portable_artifact_path
 
 #: Columns of the printed table, in order.
 COLUMNS = (

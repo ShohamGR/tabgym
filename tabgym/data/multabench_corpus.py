@@ -52,7 +52,7 @@ import json
 from pathlib import Path
 
 from tabgym.data.beyondarena_corpus import MAX_MULTICLASS_CLASSES, stratified_positions
-from tabgym.artifacts import read_json
+from tabgym.core.artifacts import read_json
 
 KAGGLE_OWNER = "chico89"
 UPSTREAM_REPO = "alanarazi7/MulTaBench"

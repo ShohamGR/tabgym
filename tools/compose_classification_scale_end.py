@@ -23,10 +23,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.ids import stable_id
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.ids import stable_id
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import (
     iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples,
 )

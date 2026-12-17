@@ -18,7 +18,7 @@ from tabgym.data.t4.target_selection import (
     _summarize_column,
 )
 from tabgym.data.t4.tables import load_t4_table, t4_table_loader
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _write(tmp_path, frame, name="t.parquet"):

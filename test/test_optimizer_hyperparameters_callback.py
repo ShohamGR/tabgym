@@ -7,7 +7,7 @@ back after the load.
 
 import torch
 
-from tabgym.config import TrainerRuntimeConfig
+from tabgym.core.config import TrainerRuntimeConfig
 from tabgym.post_training.optimizer_hyperparameters_callback import (
     build_optimizer_hyperparameters_callback, set_optimizer_hyperparameters,
 )

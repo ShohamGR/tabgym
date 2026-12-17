@@ -54,7 +54,7 @@ from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.table_cards import GENERIC_TASK_LINE, TableCard, TableCardManifest
 from tabgym.data.tables import NormalizedTable
 from tabgym.prompting.render import load_table_cards, render_training_example
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 CARD = "Table: Accounts.\nColumns:\n- age: age in years\nTarget: churned or not"
 

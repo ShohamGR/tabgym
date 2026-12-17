@@ -18,15 +18,15 @@ import time
 from typing import Any
 from collections.abc import Callable, Iterable
 
-from tabgym import safe_stop
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core import safe_stop
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.benchmark import evaluate_rendered_examples
 from tabgym.benchmark.reference_pool import (
     load_reference_pool, reference_metrics, require_current_baselines, verify_pool_against_corpus,
     with_rating_metrics,
 )
-from tabgym.paths import ARTIFACT_ROOT_TOKEN, artifact_root, identity_artifact_path
-from tabgym.sliding_flex_attention import resolve_attn_implementation
+from tabgym.core.paths import ARTIFACT_ROOT_TOKEN, artifact_root, identity_artifact_path
+from tabgym.core.sliding_flex_attention import resolve_attn_implementation
 from tabgym.post_training.distributed import (
     barrier, broadcast_object, is_main_process, resolve_gradient_accumulation, world_size,
 )
@@ -144,7 +144,7 @@ TRAIN_SPLIT_ENV = "TABGYM_TRAIN_SPLIT_MAX_MEMORY"
 def _split_placement() -> dict[str, Any]:
     """The ``from_pretrained`` placement arguments of TRAIN_SPLIT_ENV, or none."""
 
-    from tabgym.model_split import placement
+    from tabgym.core.model_split import placement
 
     spec = os.environ.get(TRAIN_SPLIT_ENV, "").strip()
     if not spec:
@@ -156,9 +156,9 @@ def _split_placement() -> dict[str, Any]:
 
 
 def _set_device_per_layer(model) -> None:
-    """Make the GPU of each module of a split model the current CUDA device (``tabgym.model_split``)."""
+    """Make the GPU of each module of a split model the current CUDA device (``tabgym.core.model_split``)."""
 
-    from tabgym.model_split import set_device_per_layer
+    from tabgym.core.model_split import set_device_per_layer
 
     set_device_per_layer(model)
 
@@ -191,7 +191,7 @@ def _same_artifact(recorded: str, adapter_path: Path) -> bool:
     stage_meta.json records the absolute path where the parent trained. Synced
     to another machine the adapter sits at the same artifact-root-relative
     path under a different mount, and that relative position is the identity
-    (see tabgym.paths.identity_artifact_path); the prefix is the machine's.
+    (see tabgym.core.paths.identity_artifact_path); the prefix is the machine's.
     """
 
     if not recorded:
@@ -1342,7 +1342,7 @@ def _load_examples(config: TrainingJobConfig, train_manifest, eval_manifest,
 def open_teacher_store(config: TrainingJobConfig):
     """Open the teacher store of an answer distillation job."""
 
-    from tabgym.paths import resolve_artifact_path
+    from tabgym.core.paths import resolve_artifact_path
     from tabgym.post_training.teacher_logprobs import TeacherStore
 
     return TeacherStore.open(Path(resolve_artifact_path(config.sft.distillation.teacher_logprobs_dir)))

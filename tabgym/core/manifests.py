@@ -6,8 +6,8 @@ from dataclasses import asdict, dataclass
 from typing import Literal
 from collections.abc import Sequence
 
-from tabgym.ids import stable_id
-from tabgym.targets import TaskType
+from tabgym.core.ids import stable_id
+from tabgym.core.targets import TaskType
 
 
 Split = Literal["train", "validation", "evaluation", "excluded"]

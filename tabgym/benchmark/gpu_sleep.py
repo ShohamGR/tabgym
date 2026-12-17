@@ -20,7 +20,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from tabgym import safe_stop
+from tabgym.core import safe_stop
 
 SLEEP_FILE = ".gpu-sleep"
 POLL_SECONDS = 10

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tabgym.paths import resolve_artifact_path
+from tabgym.core.paths import resolve_artifact_path
 
 #: The cap: every suite regression dataset is below it.
 TAIL_CAP = 100.0

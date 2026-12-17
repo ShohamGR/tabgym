@@ -4,14 +4,14 @@ from pathlib import Path
 import json
 import warnings
 
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.data.pipeline import MaterializationJobConfig, run_materialization_job
 from tabgym.benchmark.aggregate import AggregationJobConfig, run_aggregation_job
 from tabgym.benchmark.job import evaluation_wandb_settings, load_base_model
 from tabgym.benchmark.predictions import load_prediction_manifest, materialize_prediction_rows, iter_prediction_rows
 from tabgym.benchmark.tabula_native import TABULA_REVISION, TabulaFormatter, native_example
 from tabgym.benchmark.task_metrics import evaluate_rendered_examples
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 from tabgym.prompting.prompt_format import PLAIN_FORMATTER
 from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest, materialize_rendered_examples
 

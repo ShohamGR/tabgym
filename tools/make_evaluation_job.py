@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         state = json.loads((checkpoint / "trainer_state.json").read_text())
         if state["global_step"] != args.checkpoint_step:
             raise SystemExit(f"{checkpoint} is at step {state['global_step']}")
-        from tabgym.artifacts import checkpoint_weights_sha256
+        from tabgym.core.artifacts import checkpoint_weights_sha256
 
         checkpoint_sha256 = checkpoint_weights_sha256(checkpoint)
 
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cross_engine_reuse:
         payload["cross_engine_reuse"] = True
     if args.content_match_source:
-        from tabgym.paths import portable_artifact_path
+        from tabgym.core.paths import portable_artifact_path
 
         payload["content_match_sources"] = tuple(
             portable_artifact_path(str(Path(source).resolve())) for source in args.content_match_source)

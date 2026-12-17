@@ -7,8 +7,8 @@ from tabgym.data.sampling import (
     sample_source_corpus, sample_table_episode, _classification_support,
 )
 from tabgym.data.tables import normalize_table
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType, regression_reference
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType, regression_reference
 
 
 def _classification(table_id="cls"):

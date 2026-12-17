@@ -10,12 +10,12 @@ from pathlib import Path
 from typing import Any, Literal
 from collections.abc import Callable, Sequence
 
-from tabgym.artifacts import read_json, write_json_atomic
+from tabgym.core.artifacts import read_json, write_json_atomic
 from tabgym.data.tables import from_tabgym_dataset
-from tabgym.ids import stable_id, stable_seed
-from tabgym.manifests import TableRecord, TableSplitManifest
-from tabgym.targets import TaskType
-from tabgym.paths import resolve_path_fields
+from tabgym.core.ids import stable_id, stable_seed
+from tabgym.core.manifests import TableRecord, TableSplitManifest
+from tabgym.core.targets import TaskType
+from tabgym.core.paths import resolve_path_fields
 
 
 @dataclass(frozen=True)

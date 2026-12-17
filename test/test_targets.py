@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from tabgym.targets import (
+from tabgym.core.targets import (
     RegressionTargetConfig,
     parse_numeric,
     regression_reference,

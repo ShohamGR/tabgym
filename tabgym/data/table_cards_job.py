@@ -12,14 +12,14 @@ import time
 from typing import Any, ClassVar
 from collections.abc import Callable
 
-from tabgym.artifacts import read_json
+from tabgym.core.artifacts import read_json
 from tabgym.data.table_cards import (
     CARD_INSTRUCTION_VERSION, TableCard, TableCardManifest, TableSchema,
     blocked_name_set, build_card_request, card_group, check_card, drop_unknown_columns, parse_card,
     render_card, schema_from_example, schema_from_examples, sha256_text, truncate_card,
 )
-from tabgym.ids import stable_id
-from tabgym.paths import resolve_artifact_path
+from tabgym.core.ids import stable_id
+from tabgym.core.paths import resolve_artifact_path
 from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 from tabgym.post_training.teacher import openai_chat_completion
 

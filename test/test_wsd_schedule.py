@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from tabgym.config import TrainerRuntimeConfig
+from tabgym.core.config import TrainerRuntimeConfig
 from tabgym.post_training.wsd_schedule import (
     ANNEALED_DIR, build_annealed_callback, wsd_s_lr_factor, wsd_s_trainer_class,
 )

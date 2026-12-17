@@ -12,7 +12,7 @@ accident.
 
 import pytest
 
-from tabgym.config import ATTENTION_AND_MLP, AdapterConfig, TrainerRuntimeConfig
+from tabgym.core.config import ATTENTION_AND_MLP, AdapterConfig, TrainerRuntimeConfig
 
 
 def _runtime(**kw):

@@ -46,14 +46,14 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-from tabgym.artifacts import write_json_atomic
+from tabgym.core.artifacts import write_json_atomic
 from tabgym.data.pipeline import MaterializationJobConfig, build_token_counter
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.benchmark.aggregate import AggregationJobConfig, run_aggregation_job
 from tabgym.benchmark.episode_tracking import EpisodeTracker, add_tracking_arguments
 from tabgym.benchmark.predictions import load_prediction_manifest, materialize_prediction_rows
-from tabgym.ids import stable_id
-from tabgym.paths import resolve_artifact_path
+from tabgym.core.ids import stable_id
+from tabgym.core.paths import resolve_artifact_path
 from tabgym.data.materialize import iter_source_episodes, load_episode_manifest
 from tabgym.post_training.materialize import (
     iter_rendered_examples,
@@ -207,9 +207,9 @@ def build(render_config: str, output: Path, *, chunk: int, every: int, partition
     map), in the bag and in its union controls alike: there a chunk cannot hold
     all its rows either."""
 
-    from tabgym.artifacts import load_typed_json
+    from tabgym.core.artifacts import load_typed_json
     from tabgym.data.t4.tables import t4_table_loader
-    from tabgym.manifests import TableSplitManifest
+    from tabgym.core.manifests import TableSplitManifest
     from tabgym.prompting.render import render_training_example
 
     cfg = MaterializationJobConfig.from_json(render_config)

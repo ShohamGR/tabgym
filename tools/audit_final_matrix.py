@@ -11,8 +11,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tabgym.artifacts import write_json_atomic
-from tabgym.ids import stable_id
+from tabgym.core.artifacts import write_json_atomic
+from tabgym.core.ids import stable_id
 from tabgym.leaderboard.wide_tables import drop_too_wide
 from tabgym.leaderboard.explorer_data import (
     combine,

@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from tabgym.artifacts import write_json_atomic
+from tabgym.core.artifacts import write_json_atomic
 from tabgym.data.materialize import materialize_source_episodes
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.benchmark.predictions import materialize_prediction_rows
@@ -20,7 +20,7 @@ from tabgym.benchmark.reference_pool import (
     write_reference_pool,
 )
 from tabgym.benchmark.task_metrics import table_metric
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.materialize import load_rendered_manifest, materialize_rendered_examples
 from tabgym.post_training.records import RenderedTrainingExample
 

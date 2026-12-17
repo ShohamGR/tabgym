@@ -10,7 +10,7 @@ and a Slurm job reads the claims on its own file system.
 It reports the cell as owned elsewhere if one of these is true:
 
 - The local mirror (`results/aggregations`) has a complete `evaluation.json`.
-- The box-a index of finished results (`tabgym/finished_index.py`) lists the cell.
+- The box-a index of finished results (`tabgym/core/finished_index.py`) lists the cell.
 - Cluster (or, on Cluster, the local tree) has a complete `evaluation.json`.
 - A claim from another host or process has a heartbeat younger than
   `--stale-after` seconds.
@@ -276,7 +276,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     # Cluster has no results/ mirror, and the archive removes finished cells there.
     # The box-a index of finished results covers both.
     sys.path.insert(0, str(args.repo))
-    from tabgym.finished_index import finished_header
+    from tabgym.core.finished_index import finished_header
     indexed = args.cell.removesuffix(".claim") if episode else f"{args.cell}/evaluation.json"
     header = finished_header(args.artifact_root / indexed, args.artifact_root)
     if header:
@@ -378,7 +378,7 @@ def finished_line(root: Path, cell: str, repo: Path) -> dict | None:
     """The finished-index line of the result of `cell` on this host, or None if it has none."""
 
     sys.path.insert(0, str(repo))
-    from tabgym.finished_index import episode_header
+    from tabgym.core.finished_index import episode_header
 
     if cell.endswith(".claim"):
         relative = cell.removesuffix(".claim")
@@ -406,7 +406,7 @@ def main() -> int:
     parser.add_argument("action", choices=("check", "claim", "release"))
     parser.add_argument("--artifact-root", type=Path, required=True)
     parser.add_argument("--cell", required=True, help="cell directory relative to the artifact root")
-    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument(
         "--owner",
         help="claim owner; it must not change when the same job restarts (default: host plus Slurm job or parent PID)",

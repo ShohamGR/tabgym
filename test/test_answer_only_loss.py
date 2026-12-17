@@ -20,7 +20,7 @@ from tabgym.prompting.render import (
 )
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.data.tables import NormalizedTable
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 
 def _episode(task=TaskType.CLASSIFICATION):
@@ -65,7 +65,7 @@ def test_completion_is_the_answer_alone():
 
 
 def test_completion_matches_the_continuation_evaluation_scores():
-    # tabgym.inference scores `" " + value` for each candidate symbol, so the
+    # tabgym.core.inference scores `" " + value` for each candidate symbol, so the
     # trained completion must be byte-identical to that continuation.
     table, episode = _episode()
     example = render_training_example(table, episode, RenderingConfig())

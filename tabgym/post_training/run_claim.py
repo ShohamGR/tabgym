@@ -7,7 +7,7 @@ only if one of these is true:
 
 - The claim file is missing.
 - The claim names the same owner. The same Slurm job on another node is the
-  same owner (`tabgym.cell_guard.same_owner`).
+  same owner (`tabgym.core.cell_guard.same_owner`).
 - The Slurm job of the owner left the queue.
 - The owner is no Slurm job, and the heartbeat is older than `STALE_AFTER`
   seconds. A claim of a Slurm job in the queue is never stale.
@@ -33,8 +33,8 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Callable
 
-from tabgym.artifacts import write_text_atomic
-from tabgym.cell_guard import owner_id, same_owner, slurm_job_alive
+from tabgym.core.artifacts import write_text_atomic
+from tabgym.core.cell_guard import owner_id, same_owner, slurm_job_alive
 
 RUN_CLAIM = ".run-claim.json"
 # The same limit as the evaluation cell guard.

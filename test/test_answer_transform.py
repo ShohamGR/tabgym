@@ -9,7 +9,7 @@ import tabgym.benchmark.task_metrics as evaluation
 from tabgym.data.sampling import EpisodeSamplingConfig, sample_table_episode
 from tabgym.data.source_episodes import SourceEpisode
 from tabgym.prompting.render import RenderingConfig, render_training_example
-from tabgym.targets import (
+from tabgym.core.targets import (
     ANSWER_TRANSFORMS, BIN_CLIP, BIN_COUNT, AnswerTransform, TaskType, bin_centres, parse_numeric,
 )
 from tabgym.post_training.records import RenderedTrainingExample
@@ -199,7 +199,7 @@ def test_scorer_inverts_the_parsed_answer_and_keeps_the_fallback_for_a_parse_fai
 def test_bin_rulers_share_the_ends_and_differ_in_the_middle():
     import numpy as np
 
-    from tabgym.targets import BIN_TRANSFORMS, bin_centres
+    from tabgym.core.targets import BIN_TRANSFORMS, bin_centres
 
     widths = {}
     for name in BIN_TRANSFORMS:

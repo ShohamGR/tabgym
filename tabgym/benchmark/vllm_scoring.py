@@ -1,6 +1,6 @@
 """Scoring of rendered episodes with vLLM.
 
-Classification follows ``tabgym.inference.score_values_with_metadata`` for
+Classification follows ``tabgym.core.inference.score_values_with_metadata`` for
 single-token answers: one next-token distribution at the end of the formatted
 prompt, the raw log-probabilities (log-softmax over the whole vocabulary, before
 any sampling processor) read at the candidate tokens, the option mass as their
@@ -39,9 +39,9 @@ from typing import Any, Callable, Sequence
 import numpy as np
 
 from tabgym.benchmark.regression_decoding import RegressionDecoding, combine_samples, sample_seed
-from tabgym.inference import CandidateScoringResult
+from tabgym.core.inference import CandidateScoringResult
 from tabgym.prompting.prompt_format import PromptFormatter
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 from tabgym.post_training.records import RenderedTrainingExample
 
 ENGINE = "vllm"
@@ -501,7 +501,7 @@ class VllmScorer:
         classification row.
         """
 
-        from tabgym.targets import bin_centres, is_bin_transform
+        from tabgym.core.targets import bin_centres, is_bin_transform
 
         for example in examples:
             if not is_bin_transform(example.answer_transform):
@@ -511,7 +511,7 @@ class VllmScorer:
         width = len(prefixes)
         requests = [ids + list(prefix) for ids in prompts for prefix in prefixes]
         params = prefix_params * len(prompts)
-        # Each bin ruler has its own centres (tabgym.targets.BIN_TRANSFORMS).
+        # Each bin ruler has its own centres (tabgym.core.targets.BIN_TRANSFORMS).
         centres = {name: bin_centres(name) for name in {example.answer_transform for example in examples}}
 
         def finish(outputs, seconds):
@@ -538,7 +538,7 @@ def bin_token_tree(encode: Callable[[str], list[int]]):
     ``following[prefix]`` the tokens read after each.
     """
 
-    from tabgym.targets import BIN_COUNT
+    from tabgym.core.targets import BIN_COUNT
 
     candidates = [f"{index:02d}" for index in range(BIN_COUNT)]
     token_ids = [tuple(encode(text)) for text in candidates]

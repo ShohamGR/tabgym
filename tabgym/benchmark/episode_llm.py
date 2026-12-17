@@ -41,15 +41,15 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from tabgym import safe_stop
+from tabgym.core import safe_stop
 from tabgym.benchmark import gpu_sleep
 from tabgym.benchmark.episode_tracking import EpisodeTracker, add_tracking_arguments
-from tabgym.artifacts import file_sha256
+from tabgym.core.artifacts import file_sha256
 from tabgym.benchmark.regression_decoding import (
     DEFAULT_SAMPLES, DEFAULT_TEMPERATURE, REGRESSION_DECODINGS, RegressionDecoding,
 )
-from tabgym.finished_index import finished_header, stub_payload
-from tabgym.sliding_flex_attention import PADDED_NAME, resolve_attn_implementation
+from tabgym.core.finished_index import finished_header, stub_payload
+from tabgym.core.sliding_flex_attention import PADDED_NAME, resolve_attn_implementation
 from tabgym.prompting.prompt_format import DEFAULT_SYSTEM_PROMPT, build_prompt_formatter
 
 
@@ -508,7 +508,7 @@ def score_cell(args, family, scorers: dict[str, Any]) -> int:
 class CellClaim:
     """Ownership of one output file across Cluster and the boxes.
 
-    tabgym/cell_guard.py keeps the claim in the directory `<out>.claim`
+    tabgym/core/cell_guard.py keeps the claim in the directory `<out>.claim`
     under the artifact root. A box also writes it on Cluster, so a Slurm job and
     a box unit never score the same file at once. An output outside the
     artifact root (a smoke run) takes no claim.
@@ -517,7 +517,7 @@ class CellClaim:
     REFRESH_SECONDS = 300
 
     def __init__(self, out: Path):
-        from tabgym.finished_index import artifact_root, relative_path
+        from tabgym.core.finished_index import artifact_root, relative_path
 
         self.root = artifact_root()
         relative = relative_path(out, self.root)
@@ -539,7 +539,7 @@ class CellClaim:
 
     def guard(self, action: str) -> int:
         return subprocess.run(
-            [sys.executable, "-m", "tabgym.cell_guard", action, "--artifact-root", str(self.root),
+            [sys.executable, "-m", "tabgym.core.cell_guard", action, "--artifact-root", str(self.root),
              "--cell", self.cell, *self.owner()],
         ).returncode
 
@@ -613,11 +613,11 @@ def score(args, manifest, examples, out: Path, claim: CellClaim,
     import torch
     from transformers import AutoModelForCausalLM, AutoModelForImageTextToText
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
     from tabgym.benchmark.budget_reuse import reusable_episode_records
     from tabgym.benchmark.diffusion_scoring import diffusion_family
     from tabgym.benchmark.job import uses_image_text_class
-    from tabgym.paths import portable_artifact_path
+    from tabgym.core.paths import portable_artifact_path
     from tabgym.prompting.tokenizer_loading import load_tokenizer
     from tabgym.benchmark.task_metrics import predict_rendered_examples_batched
 

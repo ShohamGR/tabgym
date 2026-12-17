@@ -120,7 +120,7 @@ def corrected_prediction_rows(cell: str | Path, rows: dict[str, dict[str, Any]])
     if allow_uncorrected() or not any(is_corrected_family(_family(row)) for row in rows.values()):
         return rows
     from tabgym.data.label_corrections import DIRECTORY_SUFFIX, correction_root
-    from tabgym.paths import artifact_root
+    from tabgym.core.paths import artifact_root
 
     cell = Path(cell)
     if cell.name == "predictions":
@@ -242,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     audit_parser = commands.add_parser("audit")
     audit_parser.add_argument("roots", nargs="*")
     args = parser.parse_args(argv)
-    from tabgym.paths import artifact_root, repo_root
+    from tabgym.core.paths import artifact_root, repo_root
 
     roots = args.roots or [Path(repo_root()) / "results", Path(artifact_root())]
     found = audit(roots)

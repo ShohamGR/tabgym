@@ -58,8 +58,8 @@ from collections.abc import Iterable, Iterator
 
 from functools import cache
 
-from tabgym.ids import canonical_json
-from tabgym.paths import artifact_root, portable_artifact_path, resolve_artifact_path
+from tabgym.core.ids import canonical_json
+from tabgym.core.paths import artifact_root, portable_artifact_path, resolve_artifact_path
 
 #: Name suffix of a 64k-budget render root and of its benchmark label.
 BUDGET64K_SUFFIX = "-budget64k"
@@ -477,7 +477,7 @@ def _synced_from_another_host(output_dir: Path) -> bool:
     would be newer and replace it at the next sync.
     """
 
-    from tabgym.paths import repo_root
+    from tabgym.core.paths import repo_root
 
     portable = portable_artifact_path(str(output_dir))
     if not portable or not portable.startswith("${TABGYM_ARTIFACT_ROOT}/"):
@@ -489,7 +489,7 @@ def _synced_from_another_host(output_dir: Path) -> bool:
 def backfill_evaluation(cell: Path, *, dry_run: bool) -> str:
     """Write the 64k twin of one finished 16k evaluation cell when every episode is identical."""
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
     from tabgym.benchmark.aggregate import AggregationJobConfig, run_aggregation_job
     from tabgym.benchmark.job import EvaluationJobConfig, run_evaluation_job
     from tabgym.post_training.materialize import load_rendered_manifest
@@ -524,7 +524,7 @@ def backfill_evaluation(cell: Path, *, dry_run: bool) -> str:
     if not training_config.exists():
         # A cell scored from a dated snapshot checkout on another machine: the
         # same config file is in this checkout.
-        from tabgym.paths import repo_root
+        from tabgym.core.paths import repo_root
 
         recorded["training_config_path"] = str(repo_root() / "configs" / "post_training" / training_config.name)
     config = EvaluationJobConfig(**{
@@ -552,7 +552,7 @@ def backfill_evaluation(cell: Path, *, dry_run: bool) -> str:
 def backfill_episode_file(path: Path, *, dry_run: bool) -> str:
     """Write the 64k twin of one finished `episode_llm` file when every episode is identical."""
 
-    from tabgym.artifacts import write_json_atomic
+    from tabgym.core.artifacts import write_json_atomic
     from tabgym.post_training.materialize import iter_rendered_examples, load_rendered_manifest
 
     payload = json.loads(path.read_text(encoding="utf-8"))

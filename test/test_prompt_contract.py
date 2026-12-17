@@ -27,7 +27,7 @@ from tabgym.prompting.render import (
     RenderingConfig,
     render_training_example,
 )
-from tabgym.targets import TaskType
+from tabgym.core.targets import TaskType
 
 EXPECTED_TEMPLATE_VERSION = "tabgym-row-causal-v3"
 

@@ -26,8 +26,8 @@ from pathlib import Path
 from typing import Any
 from collections.abc import Mapping, Sequence
 
-from tabgym import safe_stop
-from tabgym.ids import stable_id
+from tabgym.core import safe_stop
+from tabgym.core.ids import stable_id
 
 #: A corpus directory names its suite and support size, e.g.
 #: `.../beyondarena-core/k128/rendered`. A render variant of a support size
@@ -104,7 +104,7 @@ def _run_path(out: str | Path) -> str:
     that moves between Cluster and a box reopens its own run. A path outside the
     root stays absolute."""
 
-    from tabgym.finished_index import artifact_root, relative_path
+    from tabgym.core.finished_index import artifact_root, relative_path
 
     return relative_path(out, artifact_root()) or str(Path(out).resolve())
 

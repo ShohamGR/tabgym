@@ -29,12 +29,12 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from tabgym.artifacts import write_json_atomic
+from tabgym.core.artifacts import write_json_atomic
 from tabgym.data.label_corrections import is_corrected_family
 from tabgym.benchmark.aggregate import AggregationJobConfig, run_aggregation_job
 from tabgym.benchmark.predictions import materialize_prediction_rows
 from tabgym.benchmark.task_metrics import aggregate_prediction_rows
-from tabgym.ids import stable_id
+from tabgym.core.ids import stable_id
 
 NAME = re.compile(r"^(?P<benchmark>.+)-k(?P<k>\d+)-(?P<model>.+)-(?P<task>classification|regression)\.json$")
 
