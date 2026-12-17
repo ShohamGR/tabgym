@@ -17,15 +17,14 @@ The project page is https://shohamgr.github.io/tabgym/ (source in `docs/`).
 
 ## Results
 
-Elo over all tasks: classification and regression, tables with and without text columns, 4 to 256
-labeled rows. The numbers at the right are the 95% interval.
+Elo over all tasks: classification and regression, tables with and without text columns. The
+numbers at the right are the 95% interval. The first board rates each model over 4 to 256 labeled
+rows. The second board covers only 4 to 32 labeled rows, the range of the earlier tabular LLMs, so
+it can include them.
 
-<p align="center"><img src="docs/static/images/leaderboard.png" alt="Elo leaderboard over all tasks" width="620"></p>
+<p align="center"><img src="docs/static/images/leaderboard.png" alt="Elo leaderboard over all tasks, up to 256 labeled rows" width="620"></p>
 
-Elo by number of labeled rows, for classification and regression on tables with text columns
-(semantic) and tables without them (numeric). TG-Qwen-27B is the best model of the paper.
-
-![Elo by number of labeled rows in four panels](docs/static/images/results.png)
+<p align="center"><img src="docs/static/images/leaderboard-k32.png" alt="Elo leaderboard over all tasks, up to 32 labeled rows" width="620"></p>
 
 Classification Elo against the number of training tables (Qwen3.5-2B) and against model size
 (Qwen3.5 models).

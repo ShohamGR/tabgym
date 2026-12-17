@@ -19,6 +19,12 @@ all tables, and three panels side by side (semantic, numeric and all tables). It
 writes every board to ``elo-leaderboard-aggregate.csv`` next to the figures, and
 ``--redraw`` draws from that file without a new fit.
 
+``--readme DIR`` writes the two boards of the release README into ``DIR`` and no
+other file. ``leaderboard.png`` is the board over all tables up to k=256 from the
+CSV, with only the models that have cells at k=256. ``leaderboard-k32.png`` is a
+new fit over the k of ``LOW_SHOTS``, the range of the earlier tabular LLMs, with
+every model of ``DRAWN``.
+
 Usage: .venv/bin/python -m figures.plot_elo_leaderboard [--bootstrap N] [--redraw] [--theme dark|light]
 """
 
@@ -40,6 +46,8 @@ from figures.figure_paths import output_path
 NAME = "elo-leaderboard-aggregate.png"
 SPLIT_NAME = "elo-leaderboard-aggregate-table-kinds.png"
 SHOTS = (4, 8, 16, 32, 64, 128, 256)
+#: The k of the README board up to k=32: no tabular LLM before this work has cells above it.
+LOW_SHOTS = (4, 8, 16, 32)
 CLASSIFICATION_ARM = "real-target-budget64k"
 REGRESSION_ARMS = ("budget64k", "bins100-expected-real-target-budget64k")
 _RT = f" @ {CLASSIFICATION_ARM}"
@@ -319,8 +327,8 @@ def base_frame(results: Path) -> pd.DataFrame:
     return _without_known(rows).reset_index(drop=True)
 
 
-def board(base: pd.DataFrame, text: bool | None, task: str, bootstrap: int) -> pd.DataFrame:
-    """The Elo of each entry of ``ENTRIES`` on one choice of tables and task type, per k and pooled.
+def board(base: pd.DataFrame, text: bool | None, task: str, bootstrap: int, shots=SHOTS) -> pd.DataFrame:
+    """The Elo of each entry of ``ENTRIES`` on one choice of tables and task type, per k of ``shots`` and pooled.
 
     ``text`` is True for the semantic tables, False for the numeric tables and None for all tables;
     ``task`` is ``classification``, ``regression`` or ``all``. Every model with cells is a player of the
@@ -341,8 +349,8 @@ def board(base: pd.DataFrame, text: bool | None, task: str, bootstrap: int) -> p
         names = {player: entry for entry, _, _, _, player, _ in ENTRIES if player}
         parts.append(rows.assign(model=rows["model"].astype(str).replace(names)))
     frame = pd.concat(parts, ignore_index=True)
-    boot = elo_bootstrap(frame, replicates=bootstrap, shots=SHOTS, anchor_models=P.ELO_ANCHOR_MODELS,
-                         benchmark=P.AGGREGATE, scope="all", models=None, pooled=True, pooled_shots=SHOTS)
+    boot = elo_bootstrap(frame, replicates=bootstrap, shots=shots, anchor_models=P.ELO_ANCHOR_MODELS,
+                         benchmark=P.AGGREGATE, scope="all", models=None, pooled=True, pooled_shots=shots)
     table = boot.table() if bootstrap else boot.point
     types = frame.groupby("model")["task_type"].nunique()
     wanted = 2 if task == "all" else 1
@@ -355,10 +363,9 @@ SUBSETS = (("semantic", "Semantic tables", True), ("numeric", "Numeric tables", 
 TASKS = ("all", "classification", "regression")
 
 
-def boards(results: Path, bootstrap: int) -> pd.DataFrame:
+def boards(base: pd.DataFrame, bootstrap: int) -> pd.DataFrame:
     """The table of every board: one fit per table choice of ``SUBSETS`` and task type of ``TASKS``."""
 
-    base = base_frame(results)
     parts = []
     for subset, _, text in SUBSETS:
         for task in TASKS:
@@ -374,19 +381,30 @@ def pooled(table: pd.DataFrame, subset: str, task: str = "all") -> pd.DataFrame:
     return rows.set_index("model")
 
 
-def ranked(table: pd.DataFrame) -> list[str]:
-    """The drawn models and the strongest GBDT, from the strongest to the weakest."""
+def covering(table: pd.DataFrame, subset: str, shot: int, task: str = "all") -> set[str]:
+    """The entries with a rating at k=``shot`` on one board."""
+
+    rows = table[table["subset"].eq(subset) & table["task"].eq(task) & table["shot"].astype(str).eq(str(shot))]
+    return set(rows["model"])
+
+
+def ranked(table: pd.DataFrame, drawn=DRAWN) -> list[str]:
+    """The models of ``drawn`` and the strongest GBDT, from the strongest to the weakest."""
 
     best_gbdt = max(GBDTS, key=lambda model: (table.at[model, "elo"], model))
-    return sorted((*DRAWN, best_gbdt), key=lambda model: (-table.at[model, "elo"], ROWS[model][0]))
+    return sorted((*drawn, best_gbdt), key=lambda model: (-table.at[model, "elo"], ROWS[model][0]))
 
 
-def draw(panels: list[tuple[str, pd.DataFrame]], output: Path, theme: str, panel_width: float) -> None:
-    """Draw one ranked panel per (title, pooled table), side by side on one Elo scale."""
+def draw(panels: list[tuple[str, pd.DataFrame]], output: Path, theme: str, panel_width: float,
+         drawn: list | None = None) -> None:
+    """Draw one ranked panel per (title, pooled table), side by side on one Elo scale.
+
+    ``drawn`` gives the models of each panel; the default is ``DRAWN`` for each one.
+    """
 
     face, row_face, line, ink, muted, on_bar = THEMES[theme]
     plt.rcParams.update({"font.family": "DejaVu Sans"})
-    rows = [ranked(table) for _, table in panels]
+    rows = [ranked(table, DRAWN if drawn is None else drawn[index]) for index, (_, table) in enumerate(panels)]
     values = [table.at[model, "elo"] for (_, table), models in zip(panels, rows) for model in models]
     # Inches from the left edge of a panel: rank, name, bar start, bar end, interval.
     rank_x, name_x, left, right = 0.29, 0.61, (3.0 if panel_width > 6 else 2.3), panel_width - 1.0
@@ -395,7 +413,7 @@ def draw(panels: list[tuple[str, pd.DataFrame]], output: Path, theme: str, panel
     span = max(values) - min(values)
     floor = min(values) - max(330.0, span * share / (1 - share))
     gap = 0.25
-    count = len(rows[0])
+    count = max(len(models) for models in rows)
     fig = plt.figure(figsize=(panel_width * len(panels) + gap * (len(panels) - 1), 0.62 * count + 0.75),
                      facecolor=face)
     width = fig.get_figwidth()
@@ -440,12 +458,24 @@ def main() -> int:
     parser.add_argument("--redraw", action="store_true", help="draw from the CSV of the last fits")
     parser.add_argument("--theme", choices=tuple(THEMES), default="dark")
     parser.add_argument("--scratch", type=Path, default=None, help="write the figures to this directory")
+    parser.add_argument("--readme", type=Path, default=None,
+                        help="write only the two boards of the release README to this directory")
     args = parser.parse_args()
     csv = output_path(None, NAME, args.results).with_suffix(".csv")
+    if args.readme:
+        table = pd.read_csv(csv)
+        low = board(base_frame(args.results), None, "all", args.bootstrap, LOW_SHOTS).assign(subset="all", task="all")
+        full_range = [model for model in DRAWN if model in covering(table, "all", max(SHOTS))]
+        args.readme.mkdir(parents=True, exist_ok=True)
+        draw([("Elo over all tasks, up to 256 labeled rows", pooled(table, "all"))], args.readme / "leaderboard.png",
+             args.theme, 7.2, [full_range])
+        draw([("Previously explored TLM range: up to 32 labeled rows", pooled(low, "all"))],
+             args.readme / "leaderboard-k32.png", args.theme, 7.2)
+        return 0
     if args.redraw:
         table = pd.read_csv(csv)
     else:
-        table = boards(args.results, args.bootstrap)
+        table = boards(base_frame(args.results), args.bootstrap)
         csv.parent.mkdir(parents=True, exist_ok=True)
         table.to_csv(csv, index=False)
 
