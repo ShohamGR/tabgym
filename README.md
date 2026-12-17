@@ -56,7 +56,7 @@ test/                   tests
 
 ## Install
 
-The project needs Python 3.11 to 3.13. The core install has 16 direct dependencies.
+The project needs Python 3.11 to 3.13. The core install has 14 direct dependencies.
 
 ```bash
 pip install -e .
