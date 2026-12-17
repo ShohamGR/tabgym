@@ -15,7 +15,7 @@ rows with `do_split(..., fold=f)` and then splits it with the same function so
 the test side is `min(0.1 n, 2000)` rows and the train side at most 10,000.
 `do_split` seeds `train_test_split` with `42 + fold`, stratifies classification
 and reserves one row per class for a binary task's test side. The identical
-function is `tabgym.preprocessing.splits.do_split`, so the fold is reproduced
+function is `tabgym.data.row_splits.do_split`, so the fold is reproduced
 from our own code, and the corpus carries it as a `__role__` partition:
 **support may only come from the train side and queries only from the test
 side**. The paper reports five seeds; folds 0..4 are packaged.
@@ -210,7 +210,7 @@ def fold_positions(frame, target: str, is_cls: bool, fold: int):
 
     import numpy as np
     import pandas as pd
-    from tabgym.preprocessing.splits import do_split
+    from tabgym.data.row_splits import do_split
 
     x = frame.drop(columns=[target])
     y = pd.Series(frame[target], index=x.index)

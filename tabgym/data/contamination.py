@@ -31,7 +31,9 @@ reviewer can audit them without re-deriving the mapping.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from collections.abc import Iterable
 
 LLMTABBENCH_COMMIT = "5d9235acf2ff51e468fae316f5a2f57a5e792c3e"
@@ -249,6 +251,18 @@ def llmtabbench_exclusion_reasons() -> dict[str, str]:
     return reasons
 
 
+def _registry_held_out() -> dict:
+    """The held-out tables whose ids come from the dataset registry.
+
+    `reference/registry_held_out.json` holds them, so this module needs no
+    registry. `python -m tabgym.data.registry_catalog write-held-out` writes the
+    file from the registry, and `test/test_registry_held_out.py` compares the two.
+    """
+
+    path = Path(__file__).resolve().parent / "reference" / "registry_held_out.json"
+    return json.loads(path.read_text())
+
+
 def tabarena_excluded_table_ids() -> tuple[str, ...]:
     """Registered tables barred from training because BeyondArena contains them.
 
@@ -265,9 +279,7 @@ def tabarena_excluded_table_ids() -> tuple[str, ...]:
     which produced false pairs like `diabetes` against `diabetes_130_us`.
     """
 
-    from tabgym.registry.benchmarks.tabarena import TABARENA
-
-    return tuple(sorted(dataset.name for dataset in TABARENA))
+    return tuple(sorted(_registry_held_out()["tabarena"]))
 
 
 #: STRABLE folders whose source table is registered here, confirmed by column
@@ -340,25 +352,7 @@ def multabench_exclusion_reasons() -> dict[str, str]:
     stripping is reported and left out rather than guessed at.
     """
 
-    import re
-
-    from tabgym.utils.datasets import dataset_from_name
-
-    from tabgym.data.multabench_corpus import load_reference
-
-    infix = re.compile(r"^(BIN|MUL|REG)_TEXT_")
-    tasks = load_reference()
-    reasons: dict[str, str] = {}
-    for row in tasks.itertuples(index=False):
-        raw = str(row.dataset_id)
-        candidate = infix.sub(r"\1_", raw) if infix.match(raw) else raw
-        try:
-            dataset_from_name(candidate)
-        except ValueError:
-            print(f"multabench: {row.slug} dataset_id {raw!r} does not resolve in the registry; excluded")
-            continue
-        reasons[candidate] = str(row.slug)
-    return reasons
+    return dict(_registry_held_out()["multabench"])
 
 
 def multabench_image_excluded_table_ids() -> tuple[str, ...]:
@@ -377,23 +371,7 @@ def multabench_image_exclusion_reasons() -> dict[str, str]:
     none resolves, because the registry holds no image tables.
     """
 
-    import re
-
-    from tabgym.utils.datasets import dataset_from_name
-
-    from tabgym.data.multabench_corpus import IMAGE_REGISTRY_IDS, IMAGE_TASKS_CSV, load_reference
-
-    infix = re.compile(r"^(BIN|MUL|REG)_IMAGE_")
-    reasons: dict[str, str] = {}
-    for row in load_reference(IMAGE_TASKS_CSV).itertuples(index=False):
-        for raw in {str(row.dataset_id), IMAGE_REGISTRY_IDS.get(str(row.slug), "")} - {""}:
-            candidate = infix.sub(r"\1_", raw)
-            try:
-                dataset_from_name(candidate)
-            except ValueError:
-                continue
-            reasons[candidate] = str(row.slug)
-    return reasons
+    return dict(_registry_held_out()["multabench-image"])
 
 
 #: Suites whose member tables may never enter a training or validation corpus.

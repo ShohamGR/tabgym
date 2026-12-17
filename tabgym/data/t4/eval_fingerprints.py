@@ -197,44 +197,12 @@ def main() -> int:
     from tabgym.data.contamination import held_out_table_ids as _held
     test_set = set(_held(("tabarena", "llmtabbench", "strable", "multabench", "multabench-image")))
 
-    from tabgym.registry.benchmarks.llm_benchmark import LLM_BENCHMARK
-    from tabgym.registry.benchmarks.tabarena import TABARENA
-    from tabgym.registry.benchmarks.text_benchmarks import TEXT_BENCHMARK
-    from tabgym.registry.downloading import download_dataset
-    from tabgym.utils.datasets import dataset_from_name
-
-    from tabgym.data.contamination import held_out_table_ids
-
-    # The benchmark-suite union is not sufficient on its own: several tables that
-    # LLMTabBench evaluates (adult, audit, compas, steel, tae, ...) are registered
-    # but sit outside llm_benchmark/tabarena/text_benchmark. Add the held-out set
-    # explicitly so every test table is fingerprinted regardless of suite
-    # membership, otherwise a T4 copy of one would pass undetected.
-    registry = {d.name: d for d in list(TABARENA) + list(LLM_BENCHMARK) + list(TEXT_BENCHMARK)}
-    for name in held_out_table_ids(("tabarena", "llmtabbench")):
-        if name not in registry:
-            try:
-                registry[name] = dataset_from_name(name)
-            except Exception as error:
-                print(f"  cannot resolve held-out table {name}: {error}", flush=True)
     if args.skip_registry:
-        registry = {}
-    print(f"registry evaluation tables to fingerprint: {len(registry)}", flush=True)
+        print("registry evaluation tables to fingerprint: 0", flush=True)
+    else:
+        from tabgym.data.t4.registry_fingerprints import registry_fingerprints
 
-    for index, (name, dataset_id) in enumerate(sorted(registry.items()), start=1):
-        try:
-            dataset = download_dataset(dataset_id)
-            frame = dataset.x
-            tables.append({
-                "table_id": name, "source": "registry",
-                "is_test_set": name in test_set,
-                "row_count": int(len(frame)),
-                "schema": schema_signature(frame.columns),
-                "columns": column_signatures(frame),
-            })
-            print(f"  [{index}/{len(registry)}] {name}", flush=True)
-        except Exception as error:
-            print(f"  [{index}/{len(registry)}] FAILED {name}: {type(error).__name__}", flush=True)
+        tables.extend(registry_fingerprints(test_set))
 
     if args.llmtabbench_data:
         root = Path(args.llmtabbench_data)

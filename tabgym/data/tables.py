@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from tabgym.core.ids import stable_id, stable_seed
+from tabgym.core.ids import stable_id
 from tabgym.core.targets import TaskType
 
 
@@ -205,89 +205,3 @@ def subsample_rows(features, target, *, max_rows: int, seed: int, task_type):
     else:
         keep = sorted(int(x) for x in rng.choice(len(features), size=max_rows, replace=False))
     return features.iloc[keep], target.iloc[keep]
-
-
-def from_tabgym_dataset(
-    dataset: Any,
-    *,
-    table_id: str,
-    source_family_id: str,
-    max_rows: int | None = None,
-    subsample_seed: int = 0,
-) -> NormalizedTable:
-    """Adapt a curated ``tabgym`` dataset without coupling core schemas to its enums."""
-
-    from tabgym.registry.objects import SupervisedTask
-
-    task_type = (
-        TaskType.REGRESSION
-        if dataset.task_type == SupervisedTask.REGRESSION
-        else TaskType.CLASSIFICATION
-    )
-    features, target = dataset.x, dataset.y
-    if max_rows is not None:
-        # Seeded by the table too, so two tables capped in one run do not share a
-        # draw and the same table always yields the same rows.
-        features, target = subsample_rows(
-            features, target, max_rows=max_rows,
-            seed=stable_seed(subsample_seed, "row-subsample", table_id),
-            task_type=task_type,
-        )
-    return normalize_table(
-        table_id=table_id,
-        source_family_id=source_family_id,
-        task_type=task_type,
-        features=features,
-        target=target,
-    )
-
-
-def load_registered_table(
-    record: Any, *, resolver=None, downloader=None,
-    max_rows: int | None = None, subsample_seed: int = 0,
-) -> NormalizedTable:
-    """Load and validate one registry table against its frozen manifest record."""
-
-    if resolver is None:
-        from tabgym.utils.datasets import dataset_from_name
-
-        resolver = dataset_from_name
-    if downloader is None:
-        from tabgym.registry.downloading import download_dataset
-
-        downloader = download_dataset
-    dataset = downloader(resolver(record.table_id))
-    table = from_tabgym_dataset(
-        dataset, table_id=record.table_id, source_family_id=record.source_family_id,
-        max_rows=max_rows, subsample_seed=subsample_seed,
-    )
-    if table.task_type != record.task_type:
-        raise ValueError(f"task type changed since split manifest: {record.table_id}")
-    if len(table.features) != record.row_count or len(table.features.columns) != record.feature_count:
-        raise ValueError(f"table shape changed since split manifest: {record.table_id}")
-    if table.task_type == TaskType.CLASSIFICATION and len(table.class_choices) != record.class_count:
-        raise ValueError(f"class count changed since split manifest: {record.table_id}")
-    return table
-
-
-def load_manifest_tables(
-    manifest: Any,
-    *,
-    split: str,
-    resolver=None,
-    downloader=None,
-) -> list[NormalizedTable]:
-    records = [record for record in manifest.records if record.split == split]
-    if not records:
-        raise ValueError(f"split manifest has no records for {split!r}")
-    # The cap travels on the manifest so a corpus is reproducible from the
-    # manifest alone: a caller cannot silently load different rows than the ones
-    # whose counts the manifest records and validates against.
-    cap = getattr(manifest, "row_subsample_cap", None)
-    return [
-        load_registered_table(
-            record, resolver=resolver, downloader=downloader,
-            max_rows=cap, subsample_seed=getattr(manifest, "seed", 0),
-        )
-        for record in records
-    ]

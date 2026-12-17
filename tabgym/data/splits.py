@@ -3,15 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-import gc
 import json
 from collections import Counter
 from pathlib import Path
 from typing import Any, Literal
-from collections.abc import Callable, Sequence
 
 from tabgym.core.artifacts import read_json, write_json_atomic
-from tabgym.data.tables import from_tabgym_dataset
 from tabgym.core.ids import stable_id, stable_seed
 from tabgym.core.manifests import TableRecord, TableSplitManifest
 from tabgym.core.targets import TaskType
@@ -251,168 +248,6 @@ def _shape_exclusion_reason(
     return None
 
 
-def build_dataset_catalog(
-    dataset_ids: Sequence[Any],
-    config: DatasetEligibilityConfig | None = None,
-    *,
-    downloader: Callable[[Any], Any] | None = None,
-    source_family_resolver: Callable[[Any], str] | None = None,
-    diagnostic_sink: list[dict[str, str]] | None = None,
-    shape_preflight: Callable[[Any], tuple[int | None, int | None] | None] | None = None,
-    row_cap: int | None = None,
-    subsample_seed: int = 0,
-) -> DatasetCatalog:
-    """Inspect candidates once and retain failures as auditable exclusions.
-
-    ``row_cap`` subsamples oversized tables instead of excluding them, and the
-    recorded row_count is the capped one so it matches what a loader applying the
-    same cap will produce.
-    """
-
-    cfg = config or DatasetEligibilityConfig()
-    cfg.validate()
-    if downloader is None:
-        from tabgym.registry.downloading import download_dataset
-
-        downloader = download_dataset
-    family = source_family_resolver or (lambda dataset_id: dataset_id.name)
-    entries: list[CatalogEntry] = []
-    seen: set[str] = set()
-    for dataset_id in dataset_ids:
-        table_id = str(dataset_id.name)
-        if table_id in seen:
-            raise ValueError(f"duplicate catalog candidate: {table_id}")
-        seen.add(table_id)
-        source_family_id = str(family(dataset_id))
-        if any(fragment in table_id for fragment in cfg.exclude_name_fragments):
-            entries.append(CatalogEntry(
-                table_id, source_family_id, None, None, None, None, False,
-                "excluded_name_pattern",
-            ))
-            continue
-        if shape_preflight is not None:
-            try:
-                shape = shape_preflight(dataset_id)
-                if shape is not None:
-                    row_count, feature_count = shape
-                    reason = None
-                    if row_count is not None and row_count < cfg.min_rows:
-                        reason = "too_few_rows"
-                    elif row_count is not None and row_count > cfg.max_rows:
-                        reason = "too_many_rows"
-                    elif feature_count is not None and feature_count > cfg.max_features:
-                        reason = "too_many_features"
-                    if reason is not None:
-                        task_type = (
-                            TaskType.REGRESSION
-                            if table_id.startswith("REG_")
-                            else TaskType.CLASSIFICATION
-                        )
-                        entries.append(CatalogEntry(
-                            table_id=table_id,
-                            source_family_id=source_family_id,
-                            task_type=task_type,
-                            row_count=row_count,
-                            feature_count=feature_count,
-                            class_count=None,
-                            eligible=False,
-                            exclusion_reason=f"preflight:{reason}",
-                        ))
-                        continue
-            except Exception as error:
-                if diagnostic_sink is not None:
-                    diagnostic_sink.append({
-                        "table_id": table_id,
-                        "error_type": f"preflight:{type(error).__name__}",
-                        "error_message": str(error),
-                    })
-        try:
-            from tabgym.registry.objects import SupervisedTask
-
-            dataset = downloader(dataset_id)
-            task_type = (
-                TaskType.REGRESSION
-                if dataset.task_type == SupervisedTask.REGRESSION
-                else TaskType.CLASSIFICATION
-            )
-            features, target = dataset.x, dataset.y
-            if row_cap is not None and len(features) > row_cap:
-                from tabgym.data.tables import subsample_rows
-
-                features, target = subsample_rows(
-                    features, target, max_rows=row_cap,
-                    seed=stable_seed(subsample_seed, "row-subsample", table_id),
-                    task_type=task_type,
-                )
-            row_count = len(features)
-            feature_count = len(features.columns)
-            reason = _shape_exclusion_reason(table_id, row_count, feature_count, cfg)
-            class_metadata: dict[str, Any] = {}
-            class_reason: str | None = None
-            if task_type == TaskType.CLASSIFICATION:
-                # Profiled after capping so class counts describe the rows a
-                # loader will actually see.
-                class_metadata, class_reason = _classification_metadata(target, cfg)
-            if reason is not None:
-                entries.append(CatalogEntry(
-                    table_id=table_id,
-                    source_family_id=source_family_id,
-                    task_type=task_type,
-                    row_count=row_count,
-                    feature_count=feature_count,
-                    class_count=len(class_metadata["class_counts"]) if class_metadata else None,
-                    eligible=False,
-                    exclusion_reason=reason,
-                    **class_metadata,
-                ))
-                continue
-            table = from_tabgym_dataset(
-                dataset, table_id=table_id,
-                source_family_id=source_family_id,
-                max_rows=row_cap, subsample_seed=subsample_seed,
-            )
-            reason = class_reason
-            benchmark_tier = (
-                "challenge" if reason is not None and reason.startswith("challenge:")
-                else "primary" if reason is None else None
-            )
-            entries.append(CatalogEntry(
-                table_id=table_id,
-                source_family_id=source_family_id,
-                task_type=table.task_type,
-                row_count=len(table.features),
-                feature_count=len(table.features.columns),
-                class_count=(
-                    len(table.class_choices)
-                    if table.task_type == TaskType.CLASSIFICATION else None
-                ),
-                eligible=reason is None,
-                exclusion_reason=reason,
-                benchmark_tier=benchmark_tier,
-                **class_metadata,
-            ))
-        except Exception as error:
-            if diagnostic_sink is not None:
-                diagnostic_sink.append({
-                    "table_id": table_id,
-                    "error_type": type(error).__name__,
-                    "error_message": str(error),
-                })
-            entries.append(CatalogEntry(
-                table_id, source_family_id, None, None, None, None, False,
-                f"load_error:{type(error).__name__}",
-            ))
-        finally:
-            # Curated tables can contain large text columns. Release each candidate
-            # before inspecting the next one instead of retaining a process-wide peak.
-            if "dataset" in locals():
-                del dataset
-            if "table" in locals():
-                del table
-            gc.collect()
-    catalog = DatasetCatalog(tuple(entries), cfg.config_id)
-    catalog.validate()
-    return catalog
 
 
 def summarize_dataset_catalog(catalog: DatasetCatalog) -> dict[str, Any]:
@@ -491,168 +326,12 @@ class DatasetCatalogJobConfig:
         return config
 
 
-def _catalog_suites() -> dict[str, Sequence[Any]]:
-    """Named candidate pools the catalog audit may draw from.
-
-    ``all_registered`` is the complete ``TabularDatasetID`` registry. It is a
-    candidate pool only: the audit deliberately makes no train/validation/evaluation
-    assignment, so including evaluation-suite tables here is correct. Test-suite
-    membership is enforced later, when a split is frozen.
-    """
-
-    from tabgym.registry.benchmarks.llm_benchmark import LLM_BENCHMARK
-    from tabgym.registry.benchmarks.tabarena import TABARENA
-    from tabgym.registry.benchmarks.text_benchmarks import TEXT_BENCHMARK
-    from tabgym.registry.all_datasets import ALL_DATASETS
-
-    return {
-        "llm_benchmark": LLM_BENCHMARK,
-        "tabarena": TABARENA,
-        "text_benchmark": TEXT_BENCHMARK,
-        "all_registered": ALL_DATASETS,
-    }
 
 
-def _resolve_catalog_candidates(config: DatasetCatalogJobConfig) -> list[Any]:
-    from tabgym.utils.datasets import dataset_from_name
-
-    suites: dict[str, Sequence[Any]] = {}
-    if config.benchmark_suites:
-        suites = _catalog_suites()
-    unknown = sorted(set(config.benchmark_suites) - set(suites))
-    if unknown:
-        raise ValueError(f"unknown benchmark suites: {', '.join(unknown)}")
-    by_name = {dataset.name: dataset for name in config.benchmark_suites for dataset in suites[name]}
-    for name in config.dataset_ids:
-        by_name[name] = dataset_from_name(name)
-    return [by_name[name] for name in sorted(by_name)]
 
 
-def _catalog_suite_membership(config: DatasetCatalogJobConfig) -> dict[str, list[str]]:
-    if not config.benchmark_suites:
-        return {name: ["explicit"] for name in config.dataset_ids}
-    suites = _catalog_suites()
-    membership: dict[str, list[str]] = {}
-    for suite_name in config.benchmark_suites:
-        for dataset in suites[suite_name]:
-            membership.setdefault(dataset.name, []).append(suite_name)
-    for name in config.dataset_ids:
-        membership.setdefault(name, []).append("explicit")
-    return {name: sorted(set(names)) for name, names in sorted(membership.items())}
 
 
-def run_dataset_catalog_job(config: DatasetCatalogJobConfig) -> DatasetCatalog:
-    config.validate()
-    overrides = dict(config.source_family_overrides)
-    shape_overrides = {
-        name: (row_count, feature_count)
-        for name, row_count, feature_count in config.shape_overrides
-    }
-    load_errors: list[dict[str, str]] = []
-    root = Path(config.output_dir)
-    checkpoint_root = root / "entry-checkpoints"
-    candidates = _resolve_catalog_candidates(config)
-    entries: list[CatalogEntry] = []
-    for index, dataset_id in enumerate(candidates, start=1):
-        checkpoint = checkpoint_root / f"{dataset_id.name}.json"
-        if checkpoint.exists():
-            payload = read_json(checkpoint)
-            if payload.get("eligibility_config_id") != config.eligibility.config_id:
-                raise ValueError(f"stale catalog checkpoint: {checkpoint}")
-            entry_payload = dict(payload["entry"])
-            entry_payload["task_type"] = (
-                None if entry_payload["task_type"] is None
-                else TaskType(entry_payload["task_type"])
-            )
-            entry_payload["class_counts"] = tuple(
-                tuple(item) for item in entry_payload.get("class_counts", ())
-            )
-            entry = CatalogEntry(**entry_payload)
-            entry.validate()
-            retry = any(
-                (entry.exclusion_reason or "").startswith(prefix)
-                for prefix in config.retry_exclusion_prefixes
-            )
-            if not retry:
-                entries.append(entry)
-                load_errors.extend(payload.get("diagnostics", ()))
-                print(
-                    f"catalog [{index}/{len(candidates)}] resume {dataset_id.name}",
-                    flush=True,
-                )
-                continue
-            print(
-                f"catalog [{index}/{len(candidates)}] retry {dataset_id.name}",
-                flush=True,
-            )
-        diagnostics: list[dict[str, str]] = []
-
-        def preflight(candidate: Any) -> tuple[int | None, int | None] | None:
-            if candidate.name in shape_overrides:
-                return shape_overrides[candidate.name]
-            from tabgym.registry.all_datasets import OpenMLDatasetID
-
-            if not isinstance(candidate, OpenMLDatasetID):
-                return None
-            import openml
-
-            metadata = openml.datasets.get_dataset(
-                candidate.value,
-                download_data=False,
-                download_qualities=True,
-                download_features_meta_data=False,
-            )
-            qualities = metadata.qualities or {}
-            rows = qualities.get("NumberOfInstances")
-            features = qualities.get("NumberOfFeatures")
-            return (
-                None if rows is None else int(rows),
-                None if features is None else int(features),
-            )
-
-        print(f"catalog [{index}/{len(candidates)}] inspect {dataset_id.name}", flush=True)
-        single = build_dataset_catalog(
-            [dataset_id], config.eligibility,
-            source_family_resolver=lambda candidate: overrides.get(
-                candidate.name, candidate.name
-            ),
-            diagnostic_sink=diagnostics,
-            shape_preflight=preflight,
-            row_cap=config.row_cap,
-            subsample_seed=config.subsample_seed,
-        )
-        entry = single.entries[0]
-        write_json_atomic(checkpoint, {
-            "eligibility_config_id": config.eligibility.config_id,
-            "entry": asdict(entry),
-            "diagnostics": diagnostics,
-        })
-        entries.append(entry)
-        load_errors.extend(diagnostics)
-    catalog = DatasetCatalog(tuple(entries), config.eligibility.config_id)
-    catalog.validate()
-    write_json_atomic(root / "catalog.json", catalog.to_dict())
-    write_json_atomic(root / "catalog_summary.json", summarize_dataset_catalog(catalog))
-    families: dict[str, list[str]] = {}
-    for entry in catalog.entries:
-        families.setdefault(entry.source_family_id, []).append(entry.table_id)
-    write_json_atomic(root / "catalog_diagnostics.json", {
-        "catalog_id": catalog.catalog_id,
-        "suite_membership": _catalog_suite_membership(config),
-        "multi_table_source_families": {
-            family: sorted(table_ids) for family, table_ids in sorted(families.items())
-            if len(table_ids) > 1
-        },
-        "load_errors": sorted(load_errors, key=lambda row: row["table_id"]),
-        "challenge_tables": sorted(
-            entry.table_id for entry in catalog.entries if entry.benchmark_tier == "challenge"
-        ),
-        "excluded_tables": sorted(
-            entry.table_id for entry in catalog.entries
-            if not entry.eligible and entry.benchmark_tier != "challenge"
-        ),
-    })
-    return catalog
 
 
 @dataclass(frozen=True)
@@ -822,20 +501,6 @@ class CatalogSplitJobConfig:
         )
 
 
-def run_catalog_split_job(config: CatalogSplitJobConfig) -> tuple[DatasetCatalog, TableSplitManifest]:
-    from tabgym.utils.datasets import dataset_from_name
-
-    dataset_ids = [dataset_from_name(name) for name in config.dataset_ids]
-    overrides = dict(config.source_family_overrides)
-    catalog = build_dataset_catalog(
-        dataset_ids, config.eligibility,
-        source_family_resolver=lambda dataset_id: overrides.get(dataset_id.name, dataset_id.name),
-    )
-    split = build_table_split(catalog, config.split_policy)
-    root = Path(config.output_dir)
-    write_json_atomic(root / "catalog.json", catalog.to_dict())
-    write_json_atomic(root / "split.json", split.to_dict())
-    return catalog, split
 
 
 @dataclass(frozen=True)

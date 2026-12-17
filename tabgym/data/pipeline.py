@@ -17,7 +17,7 @@ from tabgym.data.sampling import (
     sample_evaluation_corpus,
     sample_source_corpus,
 )
-from tabgym.data.tables import NormalizedTable, load_manifest_tables
+from tabgym.data.tables import NormalizedTable
 from tabgym.core.manifests import TableSplitManifest
 from tabgym.prompting.render import RenderingConfig, render_training_corpus
 from tabgym.post_training.materialize import RenderedExampleManifest, materialize_rendered_examples
@@ -188,14 +188,25 @@ def build_episode_artifacts(
 def run_materialization_job(
     config: MaterializationJobConfig,
     *,
-    table_loader=load_manifest_tables,
+    table_loader=None,
 ) -> tuple[EpisodeManifest, RenderedExampleManifest]:
+    """Build the episodes and prompts of one config.
+
+    The tables come from the packaged corpus of `t4_corpus_manifest`. A config
+    with no corpus manifest reads its tables from the dataset registry, unless
+    the caller gives a `table_loader`.
+    """
+
     config.validate()
     split_manifest = load_typed_json(config.split_manifest_path, TableSplitManifest.from_dict)
     if config.t4_corpus_manifest:
         from tabgym.data.t4.tables import t4_table_loader
 
         table_loader = t4_table_loader(config.t4_corpus_manifest)
+    elif table_loader is None:
+        from tabgym.data.registry_tables import load_manifest_tables
+
+        table_loader = load_manifest_tables
     tables = table_loader(split_manifest, split=config.split)
     # Populated by the loader only for a corpus that ships a predefined split.
     partitions = getattr(table_loader, "row_partitions", None) or None

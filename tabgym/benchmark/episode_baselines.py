@@ -2854,7 +2854,6 @@ def main() -> int:
 
     from tabgym.core.artifacts import load_typed_json, write_json_atomic
     from tabgym.data.materialize import iter_source_episodes
-    from tabgym.data.tables import load_manifest_tables
     from tabgym.core.manifests import TableSplitManifest
 
     split_manifest = load_typed_json(args.split_manifest, TableSplitManifest.from_dict)
@@ -2927,6 +2926,8 @@ def main() -> int:
 
         loader = t4_table_loader(args.corpus_manifest)
     else:
+        from tabgym.data.registry_tables import load_manifest_tables
+
         loader = load_manifest_tables
     tables = {t.table_id: t for t in loader(split_manifest, split=args.split)}
     #: The tables whose episodes resolve only under their upstream class names.

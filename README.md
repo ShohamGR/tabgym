@@ -43,10 +43,6 @@ tabgym/                 the Python package
     leaderboard/        rating tables and reports
     data/               corpora, few-shot sampling, table descriptions
     prompting/          prompt templates and tokenization
-    registry/           dataset ids and download
-    preprocessing/      column types, nulls, dates, splits
-    baselines/          base class of the fitted models
-    utils/              small helpers
     core/               configs, paths, ids, artifacts, answer targets
 configs/
     post_training/      training recipes of the paper, renders of the validation set

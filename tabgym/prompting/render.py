@@ -25,7 +25,7 @@ from tabgym.post_training.records import (
     REASONING_MARKER,
     RenderedTrainingExample,
 )
-from tabgym.utils.anonymize import (
+from tabgym.prompting.anonymize import (
     AnonymizeSpec, class_value_map, column_value_map, feature_name_map,
 )
 
